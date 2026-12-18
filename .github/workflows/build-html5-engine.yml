@@ -969,7 +969,7 @@ jobs:
         run: python3 patches/apply_html5_song_script_loading.py engine/source/states/PlayState.hx
 
       - name: Enable browser-native fan-mod cutscenes
-        run: python3 patches/apply_html5_video_support.py engine/source/states/PlayState.hx engine/source/cutscenes/WebVideoCutscene.hx engine/source/objects/VideoSprite.hx
+        run: python3 patches/apply_html5_video_support.py engine/source/states/PlayState.hx engine/source/cutscenes/WebVideoCutscene.hx engine/source/objects/VideoSprite.hx engine/source/backend/Paths.hx
 
       - name: Validate HTML5 performance patch scripts
         run: |
