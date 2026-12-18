@@ -982,6 +982,7 @@ jobs:
             patches/apply_runtime_diagnostics.py \
             patches/apply_sonicexe_menu_music.py \
             patches/apply_custom_options_ui.py \
+            patches/import_sonicexe_song_data.py \
             patches/import_sonicexe_expanded_content.py \
             patches/prepare_sonicexe_asset_checkout.py \
             patches/apply_pack_song_script_resolution.py \
