@@ -458,6 +458,16 @@ def main() -> None:
                 raise SystemExit(f"Could not copy original cutscene: {source}")
             copied_videos += 1
 
+            # Story Mode stage scripts in this engine call Paths.video() with
+            # just the filename (for example, "fake intro"). Keep root aliases
+            # for those six clips so they still resolve if the active pack name
+            # has not been set by the story menu yet.
+            if pack.casefold() == "story mode":
+                root_alias = output_assets / "videos" / relative
+                if not copy_file(source, root_alias):
+                    raise SystemExit(f"Could not create Story Mode video alias: {source}")
+                copied_videos += 1
+
     print(f"Imported original fan-mod video files: {copied_videos}.")
 
     # Original Freeplay background, frame, spike strip, and every supplied song cover.
