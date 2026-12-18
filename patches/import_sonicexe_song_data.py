@@ -168,6 +168,20 @@ def main() -> None:
 
     source_assets = Path(sys.argv[1])
     output_assets = Path(sys.argv[2])
+
+    # Keep all original fan-mod video assets beside the HTML5 runtime, including
+    # any source-project intro/cutscene clips in assets/videos.
+    video_extensions = {".mp4", ".webm", ".m4v", ".mov"}
+    source_video_root = source_assets / "videos"
+    copied_source_videos = 0
+    if source_video_root.is_dir():
+        for video in sorted(source_video_root.rglob("*")):
+            if not video.is_file() or video.suffix.casefold() not in video_extensions:
+                continue
+            relative = video.relative_to(source_video_root)
+            if copy_file(video, output_assets / "videos" / relative):
+                copied_source_videos += 1
+    print(f"Imported primary fan-mod video files: {copied_source_videos}.")
     source_weeks = source_assets / "weeks"
     data_root = source_assets / "data"
     songs_root = source_assets / "songs"
