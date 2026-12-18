@@ -34,16 +34,19 @@ class WebVideoCutscene
 {
     public var element(default, null):VideoElement;
     public var completed(default, null):Bool = false;
+    public var source(default, null):String;
 
-    private var completeCallback:Void->Void;
+    private static var activePlayer:WebVideoCutscene = null;
+    private var completeCallbacks:Array<Void->Void> = [];
     private var endedHandler:Event->Void;
     private var errorHandler:Event->Void;
     private var clickHandler:Event->Void;
     private var keyHandler:Event->Void;
 
-    public function new(source:String, onComplete:Void->Void)
+    public function new(source:String)
     {
-        completeCallback = onComplete;
+        this.source = source;
+        activePlayer = this;
         element = cast Browser.document.createElement("video");
         element.preload = "auto";
         element.autoplay = true;
@@ -90,9 +93,25 @@ class WebVideoCutscene
 
     public static function start(source:String, onComplete:Void->Void):WebVideoCutscene
     {
-        var player = new WebVideoCutscene(source, onComplete);
+        if (activePlayer != null && !activePlayer.completed && activePlayer.source == source)
+        {
+            activePlayer.onComplete(onComplete);
+            return activePlayer;
+        }
+
+        if (activePlayer != null && !activePlayer.completed)
+            activePlayer.cancel();
+
+        var player = new WebVideoCutscene(source);
+        player.onComplete(onComplete);
         player.play();
         return player;
+    }
+
+    public function onComplete(callback:Void->Void):Void
+    {
+        if (callback != null && !completed)
+            completeCallbacks.push(callback);
     }
 
     public function play():Void
@@ -143,18 +162,24 @@ class WebVideoCutscene
 
     public function stop():Void
     {
-        finish();
+        finish(true);
+    }
+
+    public function cancel():Void
+    {
+        finish(false);
     }
 
     public function destroy():Void
     {
-        finish();
+        cancel();
     }
 
-    private function finish():Void
+    private function finish(notify:Bool):Void
     {
         if (completed) return;
         completed = true;
+        if (activePlayer == this) activePlayer = null;
 
         if (element != null) {
             element.pause();
@@ -167,9 +192,10 @@ class WebVideoCutscene
             element = null;
         }
 
-        var callback = completeCallback;
-        completeCallback = null;
-        if (callback != null) callback();
+        var callbacks = completeCallbacks.copy();
+        completeCallbacks = [];
+        if (notify)
+            for (callback in callbacks) if (callback != null) callback();
     }
 }
 #end
@@ -236,7 +262,9 @@ class VideoSprite extends FlxSpriteGroup
     public function play():Void
     {
         if (videoPath == null || videoPath.length == 0) return;
-        if (player != null) player.destroy();
+        if (player != null && player.isPlaying() && player.source == videoPath)
+            return;
+        if (player != null) player.cancel();
 
         initialConductTime = Conductor.songPosition;
         player = WebVideoCutscene.start(videoPath, function():Void {
@@ -262,7 +290,7 @@ class VideoSprite extends FlxSpriteGroup
     {
         var current = player;
         player = null;
-        if (current != null) current.stop();
+        if (current != null) current.cancel();
     }
 
     public function isPlaying():Bool
@@ -351,14 +379,15 @@ class VideoSprite extends FlxSpriteGroup
 
 
 def main() -> None:
-    if len(sys.argv) != 4:
+    if len(sys.argv) != 5:
         raise SystemExit(
-            "Usage: apply_html5_video_support.py PlayState.hx WebVideoCutscene.hx VideoSprite.hx"
+            "Usage: apply_html5_video_support.py PlayState.hx WebVideoCutscene.hx VideoSprite.hx Paths.hx"
         )
 
     play_state_path = Path(sys.argv[1])
     web_video_path = Path(sys.argv[2])
     video_sprite_path = Path(sys.argv[3])
+    paths_path = Path(sys.argv[4])
 
     source = play_state_path.read_text(encoding="utf-8")
     source = replace_once(
@@ -368,12 +397,18 @@ def main() -> None:
         "WebVideoCutscene import",
     )
 
-    # Expose the compatibility object referenced by custom fan-mod HScript.
+    # Expose the compatibility objects referenced by the fan-mod's HScript.
     source = replace_once(
         source,
         "\tpublic var inCutscene:Bool = false;",
         "\tpublic var inCutscene:Bool = false;\n#if web\n\tpublic var videoCutscene:objects.VideoSprite = null;\n#end",
         "videoCutscene field",
+    )
+    source = replace_once(
+        source,
+        "\tpublic var camOther:FlxCamera;",
+        "\tpublic var camOther:FlxCamera;\n#if web\n\tpublic var camVideo(get, never):FlxCamera;\n\tinline function get_camVideo():FlxCamera return camOther;\n#end",
+        "camVideo compatibility alias",
     )
 
     start_marker = "\tpublic function startVideo(name:String)\n\t{"
@@ -421,7 +456,26 @@ def main() -> None:
     video_sprite_path.parent.mkdir(parents=True, exist_ok=True)
     video_sprite_path.write_text(VIDEO_SPRITE, encoding="utf-8")
 
-    print("Enabled browser-native MP4 playback and the fan-mod VideoSprite compatibility API.")
+    paths_source = paths_path.read_text(encoding="utf-8")
+    paths_source = replace_once(
+        paths_source,
+        "\tstatic public function video(key:String)\n\t{",
+        "\tstatic public function video(key:String)\n\t{\n#if web\n\t\tvar currentPack:String = Mods.currentModDirectory;\n\t\tif (currentPack != null && currentPack.length > 0) {\n\t\t\tvar packKey:String = currentPack.toLowerCase().split(' ').join('-');\n\t\t\tvar packPath:String = 'assets/videos/' + packKey + '/' + key + '.$VIDEO_EXT';\n\t\t\tif (OpenFlAssets.exists(packPath, AssetType.BINARY)) return packPath;\n\t\t}\n\t\treturn 'assets/videos/$key.$VIDEO_EXT';\n#else",
+        "Paths.video browser resolver start",
+    )
+    method_start = paths_source.index("\tstatic public function video(key:String)\n\t{")
+    method_end = paths_source.index("\n\t}", method_start)
+    method = paths_source[method_start:method_end] + "\n#endif"
+    paths_source = paths_source[:method_start] + method + paths_source[method_end:]
+    paths_source = replace_once(
+        paths_source,
+        "#if MODS_ALLOWED\nimport backend.Mods;\n#end",
+        "#if (MODS_ALLOWED || web)\nimport backend.Mods;\n#end",
+        "Paths Mods import guard",
+    )
+    paths_path.write_text(paths_source, encoding="utf-8")
+
+    print("Enabled browser-native MP4 playback, pack-aware video paths, and the fan-mod VideoSprite compatibility API.")
 
 
 if __name__ == "__main__":
