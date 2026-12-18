@@ -339,11 +339,6 @@ class VideoSprite extends FlxSpriteGroup
         // The DOM video element is already sized to the viewport.
     }
 
-    override public function screenCenter(?axes:Int = 0x11):Void
-    {
-        // The DOM video element is already centered and letterboxed.
-    }
-
     override public function destroy():Void
     {
         stop();
