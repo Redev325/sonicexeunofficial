@@ -66,9 +66,9 @@ class WebVideoCutscene
         element.style.setProperty("margin", "0");
         element.style.setProperty("padding", "0");
 
-        endedHandler = function(_:Event):Void finish();
-        errorHandler = function(_:Event):Void finish();
-        clickHandler = function(_:Event):Void finish();
+        endedHandler = function(_:Event):Void finish(true);
+        errorHandler = function(_:Event):Void finish(true);
+        clickHandler = function(_:Event):Void finish(true);
         keyHandler = function(event:Event):Void {
             var keyCode:Int = untyped event.keyCode;
             var key:String = untyped event.key;
@@ -77,7 +77,7 @@ class WebVideoCutscene
                 event.preventDefault();
                 event.stopPropagation();
                 untyped event.stopImmediatePropagation();
-                finish();
+                finish(true);
             }
         };
 
@@ -108,7 +108,7 @@ class WebVideoCutscene
                 element.muted = true;
                 var mutedResult:Dynamic = element.play();
                 if (mutedResult != null) {
-                    var mutedRejected:Dynamic = function(_:Dynamic):Void finish();
+                    var mutedRejected:Dynamic = function(_:Dynamic):Void finish(true);
                     Reflect.callMethod(mutedResult, Reflect.field(mutedResult, "catch"), [mutedRejected]);
                 }
             };
