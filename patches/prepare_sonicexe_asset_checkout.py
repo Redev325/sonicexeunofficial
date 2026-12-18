@@ -46,6 +46,24 @@ def main() -> None:
 
     tree = git(root, "ls-tree", "-r", "--name-only", "HEAD").splitlines()
     tree_set = set(tree)
+
+    # Collect every source-game video, including per-pack Story Mode and
+    # ending cutscenes. Git's tree listing includes paths outside the sparse
+    # checkout, so add the exact video files before copying them.
+    video_extensions = {".mp4", ".webm", ".m4v", ".mov"}
+    global_video_paths = [
+        path for path in tree
+        if path.startswith("assets/videos/")
+        and Path(path).suffix.casefold() in video_extensions
+    ]
+    pack_video_paths = [
+        path for path in tree
+        if re.match(r"(?:embedded_contents_file|contents_file)/[^/]+/videos/.+", path)
+        and Path(path).suffix.casefold() in video_extensions
+    ]
+    video_paths = sorted(set(global_video_paths + pack_video_paths))
+    if video_paths:
+        git(root, "sparse-checkout", "add", *("/" + path for path in video_paths))
     candidates: dict[tuple[str, str], str] = {}
     for path in tree:
         match = re.match(r"(?:embedded_contents_file|contents_file)/([^/]+)/data/([^/]+)/\2\.json$", path)
@@ -286,9 +304,21 @@ def main() -> None:
     output.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sound_output = assets.parent / "sonicexe-pack-sounds.json"
     sound_output.write_text(json.dumps(sound_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    video_manifest: dict[str, list[str]] = {}
+    for path in sorted(global_video_paths):
+        video_manifest.setdefault("__global__", []).append(path.removeprefix("assets/videos/"))
+    for path in sorted(pack_video_paths):
+        match = re.match(r"(?:embedded_contents_file|contents_file)/([^/]+)/videos/(.+)$", path)
+        if match:
+            pack, relative = match.groups()
+            video_manifest.setdefault(pack, []).append(relative)
+    video_output = assets.parent / "sonicexe-pack-videos.json"
+    video_output.write_text(json.dumps(video_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     print(f"Selected {len(candidates)} additional playable chart/audio pairs across {len(selected_packs)} packs.")
-    print(f"Fetched {len(patterns)} referenced metadata, image, atlas, script and sound files.")
-    print(f"Wrote image manifest with {sum(map(len, manifest.values()))} entries and sound manifest with {sum(map(len, sound_manifest.values()))} entries.")
+    print(f"Fetched {len(patterns) + len(video_paths)} referenced metadata, image, atlas, script, sound and video files.")
+    print(f"Wrote image manifest with {sum(map(len, manifest.values()))} entries, sound manifest with {sum(map(len, sound_manifest.values()))} entries, and video manifest with {sum(map(len, video_manifest.values()))} entries.")
 
 if __name__ == "__main__":
     main()
