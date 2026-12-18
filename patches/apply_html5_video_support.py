@@ -180,6 +180,7 @@ VIDEO_SPRITE = r'''package objects;
 #if web
 import flixel.FlxCamera;
 import flixel.group.FlxSpriteGroup;
+import backend.Conductor;
 import flixel.util.FlxTimer;
 import cutscenes.WebVideoCutscene;
 
