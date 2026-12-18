@@ -414,6 +414,52 @@ def main() -> None:
     source_root = Path(sys.argv[1])
     output_assets = Path(sys.argv[2])
 
+    # Bring over every original MP4/WebM cutscene from the expanded fan-mod
+    # repository. The manifest is generated from Git's complete tree so sparse
+    # checkout cannot silently omit video files.
+    video_manifest_file = output_assets.parent / "sonicexe-pack-videos.json"
+    if not video_manifest_file.is_file():
+        raise SystemExit(f"Video manifest is missing: {video_manifest_file}")
+    video_manifest = json.loads(video_manifest_file.read_text(encoding="utf-8-sig"))
+    video_extensions = {".mp4", ".webm", ".m4v", ".mov"}
+    copied_videos = 0
+
+    for relative_name in video_manifest.get("__global__", []):
+        relative = Path(relative_name)
+        if relative.suffix.casefold() not in video_extensions or ".." in relative.parts:
+            raise SystemExit(f"Unsafe or unsupported global video path in manifest: {relative_name}")
+        source = source_root / "assets" / "videos" / relative
+        if not source.is_file():
+            raise SystemExit(f"Required original global video is missing: {source}")
+        target = output_assets / "videos" / relative
+        if not copy_file(source, target):
+            raise SystemExit(f"Could not copy original global video: {source}")
+        copied_videos += 1
+
+    for pack, relative_names in video_manifest.items():
+        if pack == "__global__":
+            continue
+        for relative_name in relative_names:
+            relative = Path(relative_name)
+            if relative.suffix.casefold() not in video_extensions or ".." in relative.parts:
+                raise SystemExit(f"Unsafe or unsupported pack video path in manifest: {pack}/{relative_name}")
+            source = next(
+                (
+                    source_root / branch / pack / "videos" / relative
+                    for branch in ("contents_file", "embedded_contents_file")
+                    if (source_root / branch / pack / "videos" / relative).is_file()
+                ),
+                None,
+            )
+            if source is None:
+                raise SystemExit(f"Required original cutscene is missing from pack '{pack}': {relative_name}")
+            target = output_assets / "videos" / pack_key(pack) / relative
+            if not copy_file(source, target):
+                raise SystemExit(f"Could not copy original cutscene: {source}")
+            copied_videos += 1
+
+    print(f"Imported original fan-mod video files: {copied_videos}.")
+
     # Original Freeplay background, frame, spike strip, and every supplied song cover.
     freeplay_source = source_root / "assets/exe/freeplayassets"
     freeplay_output = output_assets / "shared/images/sonicexe-freeplay"
