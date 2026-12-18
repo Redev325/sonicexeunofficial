@@ -460,7 +460,7 @@ def main() -> None:
     paths_source = replace_once(
         paths_source,
         "\tstatic public function video(key:String)\n\t{",
-        "\tstatic public function video(key:String)\n\t{\n#if web\n\t\tvar currentPack:String = Mods.currentModDirectory;\n\t\tif (currentPack != null && currentPack.length > 0) {\n\t\t\tvar packKey:String = currentPack.toLowerCase().split(' ').join('-');\n\t\t\tvar packPath:String = 'assets/videos/' + packKey + '/' + key + '.$VIDEO_EXT';\n\t\t\tif (OpenFlAssets.exists(packPath, AssetType.BINARY)) return packPath;\n\t\t}\n\t\treturn 'assets/videos/$key.$VIDEO_EXT';\n#else",
+        "\tstatic public function video(key:String)\n\t{\n#if web\n\t\tvar currentPack:String = Mods.currentModDirectory;\n\t\tif (currentPack != null && currentPack.length > 0) {\n\t\t\tvar packKey:String = currentPack.toLowerCase().split(' ').join('-');\n\t\t\tvar packPath:String = 'assets/videos/' + packKey + '/' + key + '.$VIDEO_EXT';\n\t\t\treturn packPath;\n\t\t}\n\t\treturn 'assets/videos/$key.$VIDEO_EXT';\n#else",
         "Paths.video browser resolver start",
     )
     method_start = paths_source.index("\tstatic public function video(key:String)\n\t{")
