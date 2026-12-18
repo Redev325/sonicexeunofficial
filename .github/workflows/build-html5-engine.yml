@@ -28,6 +28,7 @@ on:
       - "patches/prepare_sonicexe_asset_checkout.py"
       - "patches/apply_pack_song_script_resolution.py"
       - "patches/apply_html5_song_script_loading.py"
+      - "patches/apply_html5_video_support.py"
       - "patches/optimize_media_lossless.py"
       - "patches/validate_sonicexe_story_assets.py"
       - "patches/validate_all_sonicexe_songs.py"
@@ -50,7 +51,7 @@ permissions:
 jobs:
   build-html5:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
@@ -747,7 +748,8 @@ jobs:
             '/assets/exe/' \
             '/assets/exeold/' \
             '/assets/encore/' \
-            '/assets/extras/'
+            '/assets/extras/' \
+            '/assets/videos/'
           python3 patches/import_sonicexe_song_data.py sonicexe-mod-source/assets engine/assets
           rm -rf sonicexe-mod-source
 
@@ -759,6 +761,10 @@ jobs:
             '/assets/exe/story/' \
             '/assets/exe/cover/' \
             '/assets/exe/music/story.ogg' \
+            '/assets/exe/extras/cutscenes/video.json' \
+            '/assets/videos/' \
+            '/contents_file/*/videos/' \
+            '/embedded_contents_file/*/videos/' \
             '/embedded_contents_file/*/data/*/*.json' \
             '/embedded_contents_file/*/data/*/*.lua' \
             '/embedded_contents_file/*/data/*/*.hx' \
@@ -800,13 +806,16 @@ jobs:
       - name: Install browser-safe Sonic.EXE song and event scripts
         run: |
           mkdir -p engine/assets/shared/custom_events engine/assets/shared/custom_notetypes
-          mkdir -p engine/assets/shared/data/too-slow engine/assets/shared/data/triple-trouble engine/assets/shared/data/final-escape
+          mkdir -p engine/assets/shared/data/too-slow engine/assets/shared/data/you-cant-run engine/assets/shared/data/triple-trouble engine/assets/shared/data/final-escape
           cp patches/assets/custom_events/*.hx engine/assets/shared/custom_events/
           cp patches/assets/custom_notetypes/*.txt engine/assets/shared/custom_notetypes/
           cp patches/assets/data/too-slow/modchart.hx engine/assets/shared/data/too-slow/modchart.hx
+          cp patches/assets/data/too-slow/video.hx engine/assets/shared/data/too-slow/video.hx
+          cp patches/assets/data/you-cant-run/video.hx engine/assets/shared/data/you-cant-run/video.hx
           cp patches/assets/data/triple-trouble/triple-trouble.hx engine/assets/shared/data/triple-trouble/triple-trouble.hx
           cp patches/assets/data/final-escape/intro.hx engine/assets/shared/data/final-escape/intro.hx
           cp patches/assets/data/final-escape/run.hx engine/assets/shared/data/final-escape/run.hx
+          cp patches/assets/data/final-escape/video.hx engine/assets/shared/data/final-escape/video.hx
           cp patches/assets/stages/*.hx engine/assets/shared/stages/
           python3 - <<'PY'
           from pathlib import Path
@@ -959,6 +968,9 @@ jobs:
       - name: Load embedded song HScript files on HTML5
         run: python3 patches/apply_html5_song_script_loading.py engine/source/states/PlayState.hx
 
+      - name: Enable browser-native fan-mod cutscenes
+        run: python3 patches/apply_html5_video_support.py engine/source/states/PlayState.hx engine/source/cutscenes/WebVideoCutscene.hx engine/source/objects/VideoSprite.hx
+
       - name: Validate HTML5 performance patch scripts
         run: |
           python3 -m py_compile \
@@ -974,6 +986,7 @@ jobs:
             patches/prepare_sonicexe_asset_checkout.py \
             patches/apply_pack_song_script_resolution.py \
             patches/apply_html5_song_script_loading.py \
+            patches/apply_html5_video_support.py \
             patches/optimize_media_lossless.py \
             patches/validate_sonicexe_story_assets.py
 
@@ -1045,6 +1058,24 @@ jobs:
           find engine/export/release/html5/bin -maxdepth 2 -type f | head -80
           du -sh engine/export/release/html5/bin
 
+      - name: Copy original fan-mod cutscenes into the HTML5 output
+        run: |
+          source="engine/assets/videos"
+          output="engine/export/release/html5/bin/assets/videos"
+          test -d "$source"
+          mkdir -p "$output"
+          cp -a "$source"/. "$output"/
+          test -s "$output/story-mode/tooslow.mp4"
+          test -s "$output/story-mode/YRC.mp4"
+          test -s "$output/story-mode/tripletrouble.mp4"
+          test -s "$output/story-mode/fake intro.mp4"
+          test -s "$output/story-mode/you know.mp4"
+          test -s "$output/story-mode/what.mp4"
+          video_count="$(find "$output" -type f \\( -iname '*.mp4' -o -iname '*.webm' -o -iname '*.m4v' -o -iname '*.mov' \\) | wc -l)"
+          test "$video_count" -ge 20
+          echo "Copied and verified $video_count original fan-mod cutscene/video files."
+          du -sh "$output"
+
       - name: Ensure Expulsion shader is directly available to the browser
         run: |
           source="engine/assets/shared/data/expulsion/shaders.lua"
@@ -1073,14 +1104,6 @@ jobs:
           output_count="$(find "$output" -maxdepth 1 -type f -name '*.png' | wc -l)"
           test "$output_count" -ge "$source_count"
           echo "Included $output_count default achievement images in the HTML5 output."
-
-      - name: Losslessly recompress exported PNG and WebP assets
-        run: |
-          if [ -d engine/export/release/html5/bin/assets ]; then
-            python3 patches/optimize_media_lossless.py --images engine/export/release/html5/bin/assets
-          else
-            echo "No loose exported asset directory found; source assets were already optimized before compilation."
-          fi
 
       - name: Add original animated menu video to the HTML5 page
         run: |
