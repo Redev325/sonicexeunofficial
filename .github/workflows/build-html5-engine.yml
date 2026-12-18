@@ -1071,7 +1071,7 @@ jobs:
           test -s "$output/story-mode/fake intro.mp4"
           test -s "$output/story-mode/you know.mp4"
           test -s "$output/story-mode/what.mp4"
-          video_count="$(find "$output" -type f \\( -iname '*.mp4' -o -iname '*.webm' -o -iname '*.m4v' -o -iname '*.mov' \\) | wc -l)"
+          video_count="$(find "$output" -type f \( -iname '*.mp4' -o -iname '*.webm' -o -iname '*.m4v' -o -iname '*.mov' \) | wc -l)"
           test "$video_count" -ge 20
           echo "Copied and verified $video_count original fan-mod cutscene/video files."
           du -sh "$output"
