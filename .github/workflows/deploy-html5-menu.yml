@@ -92,7 +92,13 @@ jobs:
           test -s site/assets/shared/images/achievements/ur_good.png
           test -s site/assets/exe/images/sunky/sunker.png
           test -s site/assets/exe/images/sunky/sunker.xml
-          echo "Verified HTML5 entry point, engine bundle, Endless OG chart, X atlas, achievement art, and Sunky atlas."
+          test -s "site/assets/videos/story-mode/tooslow.mp4"
+          test -s "site/assets/videos/story-mode/YRC.mp4"
+          test -s "site/assets/videos/story-mode/tripletrouble.mp4"
+          test -s "site/assets/videos/story-mode/fake intro.mp4"
+          test -s "site/assets/videos/story-mode/you know.mp4"
+          test -s "site/assets/videos/story-mode/what.mp4"
+          echo "Verified the browser build, original art, and all six required Story Mode video cutscenes."
           du -sh site
 
       - name: Upload compiled game to GitHub Pages
