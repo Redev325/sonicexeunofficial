@@ -231,6 +231,42 @@ def main() -> None:
                 add_image(pack, f"{pack.casefold()}/{value}", include_parent=True)
             add_sound(pack, value)
 
+
+    def add_character_dependency(pack: str, char_id: str, required: bool = False) -> None:
+        char_id = str(char_id or "").strip()
+        if not char_id:
+            return
+        found_config = False
+        for char_branch in ("embedded_contents_file", "contents_file"):
+            char_file = root / char_branch / pack / "characters" / f"{char_id}.json"
+            if not char_file.is_file():
+                continue
+            needed.add(char_file.relative_to(root).as_posix())
+            try:
+                character = json.loads(char_file.read_text(encoding="utf-8-sig"))
+            except Exception:
+                character = {}
+            add_image(pack, character.get("image", ""))
+            icon = str(character.get("healthicon", "")).strip()
+            if icon:
+                add_image(pack, f"icons/icon-{icon}")
+            found_config = True
+            break
+
+        if required and not found_config:
+            raise SystemExit(
+                f"Stage script in pack '{pack}' references '{char_id}', "
+                "but its original character JSON is missing."
+            )
+
+        for script_branch in ("embedded_contents_file", "contents_file"):
+            for ext in (".lua", ".hx"):
+                character_script = root / script_branch / pack / "characters" / f"{char_id}{ext}"
+                if character_script.is_file():
+                    relative = character_script.relative_to(root).as_posix()
+                    needed.add(relative)
+                    character_script_files.append((pack, character_script, relative))
+
     for pack, slug in sorted(candidates):
         # Fetch every support file beside each playable chart, not just the
         # JSON/Lua/HScript extensions included by the initial sparse patterns.
@@ -258,33 +294,8 @@ def main() -> None:
                 add_image(pack, skin.strip(), include_parent=True)
 
         for char_id in (chart.get("player1"), chart.get("player2"), chart.get("player3"), chart.get("gfVersion")):
-            char_id = str(char_id or "").strip()
-            if not char_id:
-                continue
+            add_character_dependency(pack, str(char_id or ""))
 
-            # Character definitions and scripts can live in either source tree.
-            for char_branch in ("embedded_contents_file", "contents_file"):
-                char_file = root / char_branch / pack / "characters" / f"{char_id}.json"
-                if not char_file.is_file():
-                    continue
-                needed.add(char_file.relative_to(root).as_posix())
-                try:
-                    character = json.loads(char_file.read_text(encoding="utf-8-sig"))
-                except Exception:
-                    character = {}
-                add_image(pack, character.get("image", ""))
-                icon = str(character.get("healthicon", "")).strip()
-                if icon:
-                    add_image(pack, f"icons/icon-{icon}")
-                break
-
-            for script_branch in ("embedded_contents_file", "contents_file"):
-                for ext in (".lua", ".hx"):
-                    character_script = root / script_branch / pack / "characters" / f"{char_id}{ext}"
-                    if character_script.is_file():
-                        relative = character_script.relative_to(root).as_posix()
-                        needed.add(relative)
-                        character_script_files.append((pack, character_script, relative))
 
         stage = str(chart.get("stage") or "").strip()
         if stage:
@@ -301,6 +312,19 @@ def main() -> None:
                         needed.add(relative)
                         character_script_files.append((pack, stage_script, relative))
                         read_script_refs(pack, stage_script)
+
+                        # Stage scripts can load alternate opponents at runtime
+                        # through preloadCharacter()/changeCharacter(). Their JSON
+                        # definitions and original atlases are separate dependencies
+                        # from the chart's initial player1/player2 definitions.
+                        if pack.casefold() == "story mode" and stage.casefold() == "triple-trouble":
+                            stage_source = stage_script.read_text(encoding="utf-8-sig")
+                            stage_character_ids = re.findall(
+                                r"\b(?:preloadCharacter|changeCharacter)\s*\(\s*[^,]+,\s*['\"]([^'\"]+)['\"]",
+                                stage_source,
+                            )
+                            for stage_character_id in sorted(set(stage_character_ids), key=str.casefold):
+                                add_character_dependency(pack, stage_character_id, required=True)
 
         for branch in ("embedded_contents_file", "contents_file"):
             folder = root / branch / pack / "data" / slug
