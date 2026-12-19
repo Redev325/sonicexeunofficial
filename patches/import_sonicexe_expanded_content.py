@@ -292,6 +292,110 @@ def copy_pack_assets(source_root: Path, output_assets: Path) -> dict[str, int]:
     return result
 
 
+
+def copy_story_mode_character_assets(source_root: Path, output_assets: Path) -> int:
+    """Import original Story Mode character definitions and both split atlas trees."""
+    pack_root = output_assets / "week_assets" / "story-mode"
+    character_output = pack_root / "characters"
+    image_output = pack_root / "images" / "characters"
+    copied = 0
+
+    # The EXEUNOFFICIAL Story Mode pack splits FlxAnimate metadata and texture
+    # files between embedded_contents_file and contents_file. Import both
+    # source trees directly instead of relying only on the generated image
+    # manifest to discover every dynamically loaded character atlas.
+    for branch in ("contents_file", "embedded_contents_file"):
+        pack_source = source_root / branch / "STORY MODE"
+
+        source_characters = pack_source / "characters"
+        if source_characters.is_dir():
+            for source in sorted(source_characters.glob("*.json"), key=lambda p: p.name.casefold()):
+                if copy_file(source, character_output / source.name):
+                    copied += 1
+
+        source_images = pack_source / "images" / "characters"
+        if not source_images.is_dir():
+            continue
+        for source in sorted(source_images.rglob("*"), key=lambda p: p.as_posix().casefold()):
+            if not source.is_file():
+                continue
+            relative = source.relative_to(source_images)
+            suffix = source.suffix.casefold()
+            if suffix == ".webp":
+                target = (image_output / relative).with_suffix(".png")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                # The same atlas can be present in both source trees. Avoid
+                # decoding it twice when the first tree already installed it.
+                if not target.is_file():
+                    with Image.open(source) as image:
+                        image.convert("RGBA").save(
+                            target, format="PNG", optimize=False, compress_level=1
+                        )
+                    copied += 1
+            elif suffix in {".png", ".xml", ".json", ".txt"}:
+                target = image_output / relative
+                if copy_file(source, target):
+                    copied += 1
+
+    # FlxAnimate reads the generated PNG texture; keep Sparrow XML metadata
+    # in sync with WebP files converted above.
+    for atlas_xml in image_output.rglob("*.xml"):
+        png = atlas_xml.with_suffix(".png")
+        if not png.is_file():
+            continue
+        xml = atlas_xml.read_text(encoding="utf-8-sig")
+        xml, changed = re.subn(
+            r"""imagePath\\s*=\\s*["'][^"']+["']""",
+            f'imagePath="{png.name}"',
+            xml,
+            count=1,
+        )
+        if changed:
+            atlas_xml.write_text(xml, encoding="utf-8")
+
+    required_assets = (
+        "characters/bf-intro.json",
+        "characters/gf parada.json",
+        "characters/tails.json",
+        "characters/BEAST.json",
+        "characters/BEAST-RIGHT.json",
+        "characters/bf-perspective.json",
+        "characters/knux.json",
+        "characters/eggman.json",
+        "images/characters/bffirstfe.png",
+        "images/characters/bffirstfe.xml",
+        "images/characters/gf yrc.png",
+        "images/characters/gf yrc.xml",
+        "images/characters/TalesDead/Animation.json",
+        "images/characters/TalesDead/spritemap1.json",
+        "images/characters/TalesDead/spritemap1.png",
+        "images/characters/xenott/Animation.json",
+        "images/characters/xenott/spritemap1.json",
+        "images/characters/xenott/spritemap1.png",
+        "images/characters/bf perpectiva/Animation.json",
+        "images/characters/bf perpectiva/spritemap1.json",
+        "images/characters/bf perpectiva/spritemap1.png",
+        "images/characters/knux/Animation.json",
+        "images/characters/knux/spritemap1.json",
+        "images/characters/knux/spritemap1.png",
+        "images/characters/eggman/Animation.json",
+        "images/characters/eggman/spritemap1.json",
+        "images/characters/eggman/spritemap1.png",
+    )
+    missing = [relative for relative in required_assets if not (pack_root / relative).is_file()]
+    if missing:
+        raise SystemExit(
+            "Original Story Mode character import is incomplete; missing: "
+            + ", ".join(missing)
+        )
+
+    print(
+        f"Installed {copied} original Story Mode character definitions/atlas files "
+        "from both content trees; validated all alternate characters."
+    )
+    return copied
+
+
 def install_blood_splash(source_root: Path, output_assets: Path, source_stem: str, target_stem: str) -> None:
     source_dir = source_root / "contents_file/images/exeSplashes"
     image_source = source_dir / f"{source_stem}.webp"
@@ -612,6 +716,7 @@ def main() -> None:
     cover_files = sorted((freeplay_source / "covers").glob("*.webp"), key=lambda p: p.stem.casefold())
     cover_slugs = {p.stem.casefold() for p in cover_files}
     pack_asset_counts = copy_pack_assets(source_root, output_assets)
+    story_character_assets = copy_story_mode_character_assets(source_root, output_assets)
     root_characters_imported = copy_root_base_characters(source_root, output_assets)
     copied_pack_sounds = copy_pack_sounds(source_root, output_assets)
     if not (output_assets / "shared/images/noteSplashes/sonicexe-blood.png").is_file():
@@ -914,7 +1019,7 @@ def main() -> None:
     print(f"Imported unofficial pack tracks: {len(others_rows)} (charts: {copied_charts}, MP3 instrumentals: {copied_audio}).")
     print(f"Imported unofficial Story Mode chapters: {len(story_rows)}.")
     print(f"Recorded unofficial source provenance for {len(source_manifest)} songs.")
-    print(f"Imported vocal stems: {copied_vocals}; referenced pack images/atlases: {sum(pack_asset_counts.values())}; pack sound effects: {copied_pack_sounds}.")
+    print(f"Imported vocal stems: {copied_vocals}; referenced pack images/atlases: {sum(pack_asset_counts.values())}; Story Mode character assets: {story_character_assets}; pack sound effects: {copied_pack_sounds}.")
     if added_slugs:
         print("Others songs: " + ", ".join(DISPLAY_NAMES.get(s, s.replace("-", " ").title()) for s in sorted(added_slugs)))
     if skipped:
