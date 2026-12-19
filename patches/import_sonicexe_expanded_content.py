@@ -442,6 +442,14 @@ def copy_pack_sounds(source_root: Path, output_assets: Path) -> int:
                 convert_audio(source, browser_target)
                 copied += 1
 
+            # Story Mode stage scripts use Paths.sound() from the root
+            # story-mode library (not the week_assets pack library). Publish
+            # the same converted audio there so hitStatic1/staticBUZZ resolve.
+            if pack.casefold() == "story mode":
+                story_alias = output_assets / "story-mode" / category / browser_relative
+                if not story_alias.is_file():
+                    copy_file(browser_target, story_alias)
+
             explicit_extension_target = (
                 output_assets / "week_assets" / pack_id / category / Path(str(asset_relative) + ".mp3")
             )

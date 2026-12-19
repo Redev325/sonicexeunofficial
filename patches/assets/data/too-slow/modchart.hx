@@ -1,7 +1,6 @@
 // Browser-safe Too Slow song script.
 // Keeps the EXE stage's opening blackout and the source chart's named
 // Set Property targets available in the HTML5 build.
-import openfl.display.BlendMode;
 
 var tooSlowBaseX:Array<Float> = [];
 var tooSlowBaseY:Array<Float> = [];
@@ -106,7 +105,7 @@ function onCreatePost():Void {
     redGraphicGameBlendADD.makeGraphic(FlxG.width, FlxG.height, 0xFFFF0000);
     redGraphicGameBlendADD.scrollFactor.set(0, 0);
     redGraphicGameBlendADD.cameras = [game.camGame];
-    redGraphicGameBlendADD.blend = BlendMode.ADD;
+    redGraphicGameBlendADD.blend = "add";
     redGraphicGameBlendADD.alpha = 0;
     game.add(redGraphicGameBlendADD);
     setVar("RedGraphicGameBlendADD", redGraphicGameBlendADD);
@@ -184,7 +183,7 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
     if (eventName == "Cinematics (With HUD)") {
         var duration:Float = parseTooSlowNumber(value1);
         var distance:Float = parseTooSlowNumber(value2);
-        if (!Math.isNaN(duration) && !Math.isNaN(distance)) {
+        if ((duration == duration) && (distance == distance)) {
             var targetUpperY:Float = distance > 0 ? -350 + distance : -350;
             var targetLowerY:Float = distance > 0 ? FlxG.height - distance : FlxG.height;
             var ease = distance > 0 ? FlxEase.quadOut : FlxEase.quadIn;
@@ -254,7 +253,7 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
                     case "RedGraphicGameBlendADD": target = redGraphicGameBlendADD;
                     default: target = getVar(objectName);
                 }
-                if (target != null && !Math.isNaN(targetAlpha) && !Math.isNaN(duration)) {
+                if (target != null && (targetAlpha == targetAlpha) && (duration == duration)) {
                     FlxTween.cancelTweensOf(target);
                     FlxTween.tween(target, {alpha: targetAlpha}, Math.max(0.001, duration));
                 }
@@ -313,11 +312,11 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
             var values = argument.split(",");
             if (values.length > 0) {
                 var nextIntensity = parseTooSlowNumber(values[0]);
-                if (!Math.isNaN(nextIntensity)) tooSlowWaveIntensity = nextIntensity;
+                if ((nextIntensity == nextIntensity)) tooSlowWaveIntensity = nextIntensity;
             }
             if (values.length > 1) {
                 var nextSpeed = parseTooSlowNumber(values[1]);
-                if (!Math.isNaN(nextSpeed) && nextSpeed != 0) tooSlowWaveSpeed = nextSpeed;
+                if ((nextSpeed == nextSpeed) && nextSpeed != 0) tooSlowWaveSpeed = nextSpeed;
             }
         case "revealHUD":
             if (game.iconP1 != null) game.iconP1.alpha = 1;

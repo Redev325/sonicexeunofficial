@@ -175,6 +175,19 @@ def main() -> None:
                 if "function parseFloatCompat(" not in updated:
                     updated += chr(10) + PARSE_FLOAT_COMPAT + chr(10)
 
+            # HScript's browser runtime does not expose Math.isNaN. NaN is
+            # the only number unequal to itself, so use direct comparisons.
+            updated = re.sub(
+                r"!\\s*Math\\.isNaN\\(\\s*([A-Za-z_]\\w*)\\s*\\)",
+                r"(\\1 == \\1)",
+                updated,
+            )
+            updated = re.sub(
+                r"Math\\.isNaN\\(\\s*([A-Za-z_]\\w*)\\s*\\)",
+                r"(\\1 != \\1)",
+                updated,
+            )
+
             # HScript's parser does not support this source file's local
             # typedef declaration. Keep its sprite definitions as ordinary
             # anonymous objects and use Dynamic for the helper's parameter.
@@ -208,7 +221,7 @@ def main() -> None:
                     "for (yes in sprites) if (yes.prefix != 'Símbolo 10 instancia') FlxTween.tween(getSpr(yes.name), {alpha: 0}, 2);":
                         "for (yesIndex in 0...sprites.length) { var yes = sprites[yesIndex]; if (yes.prefix != 'Símbolo 10 instancia') FlxTween.tween(getSpr(yes.name), {alpha: 0}, 2); }",
                     "for (yes in flashBackBG) FlxTween.tween(getSpr(yes.name), {alpha: 0}, 4, {onComplete: (_) -> getSpr(yes.name).destroy});":
-                        "for (yesIndex in 0...flashBackBG.length) { var yes = flashBackBG[yesIndex]; FlxTween.tween(getSpr(yes.name), {alpha: 0}, 4, {onComplete: (_) -> getSpr(yes.name).destroy()}); }",
+                        "for (yesIndex in 0...flashBackBG.length) { var yes = flashBackBG[yesIndex]; var flashbackSprite = getSpr(yes.name); if (flashbackSprite != null) FlxTween.tween(flashbackSprite, {alpha: 0}, 4); }",
                     "for (yes in sprites)     FlxTween.tween(getSpr(yes.name), {alpha: 1}, 4);":
                         "for (yesIndex in 0...sprites.length) { var yes = sprites[yesIndex]; FlxTween.tween(getSpr(yes.name), {alpha: 1}, 4); }",
                 }
