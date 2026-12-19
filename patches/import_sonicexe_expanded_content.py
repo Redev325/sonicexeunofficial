@@ -76,7 +76,7 @@ def copy_webp_tree(source: Path, destination: Path) -> int:
             target = (destination / rel).with_suffix(".png")
             target.parent.mkdir(parents=True, exist_ok=True)
             with Image.open(path) as image:
-                image.convert("RGBA").save(target, format="PNG", optimize=True)
+                image.convert("RGBA").save(target, format="PNG", optimize=False, compress_level=1)
             copied += 1
         elif suffix in {".xml", ".json", ".txt"}:
             target = destination / rel
@@ -229,7 +229,7 @@ def copy_pack_assets(source_root: Path, output_assets: Path) -> dict[str, int]:
                 target = (out_root / relative).with_suffix(".png")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with Image.open(src) as image:
-                    image.convert("RGBA").save(target, format="PNG", optimize=True)
+                    image.convert("RGBA").save(target, format="PNG", optimize=False, compress_level=1)
                 copied += 1
             elif suffix in {".png", ".xml", ".json", ".txt"}:
                 target = out_root / relative
@@ -257,7 +257,7 @@ def install_blood_splash(source_root: Path, output_assets: Path, source_stem: st
     out_dir = output_assets / "shared/images/noteSplashes"
     out_dir.mkdir(parents=True, exist_ok=True)
     with Image.open(image_source) as image:
-        image.convert("RGBA").save(out_dir / f"{target_stem}.png", format="PNG", optimize=True)
+        image.convert("RGBA").save(out_dir / f"{target_stem}.png", format="PNG", optimize=False, compress_level=1)
     xml = xml_source.read_text(encoding="utf-8-sig")
     xml, changed = re.subn(r"""imagePath\s*=\s*["'][^"']+["']""",
                            f'imagePath="{target_stem}.png"', xml, count=1)
