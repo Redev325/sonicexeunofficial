@@ -236,6 +236,10 @@ def main() -> None:
         char_id = str(char_id or "").strip()
         if not char_id:
             return
+        # The importer installs these baseline characters from the source
+        # game's shared assets, not from a content pack's characters folder.
+        if char_id.casefold() in {"bf", "gf", "dad"}:
+            return
         found_config = False
         for char_branch in ("embedded_contents_file", "contents_file"):
             char_file = root / char_branch / pack / "characters" / f"{char_id}.json"
