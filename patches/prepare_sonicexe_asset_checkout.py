@@ -216,6 +216,11 @@ def main() -> None:
                     if candidate.is_file():
                         needed_sounds.add(candidate.relative_to(root).as_posix())
 
+    # Story Mode's Too Slow stage/event scripts request these by name at
+    # runtime. They are not necessarily discovered from chart JSON literals.
+    add_sound("STORY MODE", "hitStatic1")
+    add_sound("STORY MODE", "staticBUZZ")
+
     def add_image(pack: str, key: str, include_parent: bool = False) -> None:
         key = str(key or "").replace("\\", "/").strip(" /")
         if not key or ".." in key:
