@@ -418,11 +418,13 @@ def copy_pack_runtime_data(source_root: Path, output_assets: Path, pack: str,
     stage_out = output_assets / "shared/stages" / f"{mapped_stage}.json"
     stage_out.parent.mkdir(parents=True, exist_ok=True)
     stage_out.write_text(json.dumps(stage_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    stage_scripts = []
     for ext in (".lua", ".hx"):
         for branch in ("embedded_contents_file", "contents_file"):
             script = source_root / branch / pack / "stages" / f"{original_stage}{ext}"
             if script.is_file():
                 copy_file(script, output_assets / "shared/stages" / f"{mapped_stage}{ext}")
+                stage_scripts.append(script)
                 break
 
     characters = {
@@ -430,6 +432,17 @@ def copy_pack_runtime_data(source_root: Path, output_assets: Path, pack: str,
         for key in ("player1", "player2", "player3", "gfVersion")
         if str(chart.get(key, "")).strip()
     }
+    # Some stages switch to alternate opponents that are not the chart's
+    # initial player1/player2. Import their original JSON definitions and
+    # scripts too, rather than letting Psych silently keep the first character.
+    for stage_script in stage_scripts:
+        stage_source = stage_script.read_text(encoding="utf-8-sig")
+        for character_id in re.findall(
+            r"\b(?:preloadCharacter|changeCharacter)\s*\(\s*[^,]+,\s*['\"]([^'\"]+)['\"]",
+            stage_source,
+        ):
+            if character_id.strip():
+                characters.add(character_id.strip())
     char_out = output_assets / "week_assets" / pack_id / "characters"
     for character in characters:
         for branch in ("embedded_contents_file", "contents_file"):
