@@ -1008,6 +1008,7 @@ jobs:
             patches/apply_html5_song_script_loading.py \
             patches/apply_html5_video_support.py \
             patches/optimize_media_lossless.py \
+             patches/apply_robust_song_json_loading.py \
             patches/validate_sonicexe_story_assets.py
 
       - name: Defer song audio until the title sequence
@@ -1096,7 +1097,6 @@ jobs:
           find engine/export/release/html5/bin -maxdepth 2 -type f | head -80
           du -sh engine/export/release/html5/bin
 
-      - name: Copy original fan-mod cutscenes into the HTML5 output
       - name: Preserve default pixel note skins in the HTML5 output
         run: |
           source="engine/assets/shared/images/pixelUI/noteSkins"
@@ -1109,6 +1109,7 @@ jobs:
             echo "Verified pixel note skin: assets/shared/images/pixelUI/noteSkins/$file"
           done
 
+      - name: Copy original fan-mod cutscenes into the HTML5 output
         run: |
           source="engine/assets/videos"
           output="engine/export/release/html5/bin/assets/videos"
