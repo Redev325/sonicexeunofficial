@@ -178,13 +178,13 @@ def main() -> None:
             # HScript's browser runtime does not expose Math.isNaN. NaN is
             # the only number unequal to itself, so use direct comparisons.
             updated = re.sub(
-                r"!\\s*Math\\.isNaN\\(\\s*([A-Za-z_]\\w*)\\s*\\)",
-                r"(\\1 == \\1)",
+                r"!\s*Math\.isNaN\(\s*([A-Za-z_]\w*)\s*\)",
+                r"(\1 == \1)",
                 updated,
             )
             updated = re.sub(
-                r"Math\\.isNaN\\(\\s*([A-Za-z_]\\w*)\\s*\\)",
-                r"(\\1 != \\1)",
+                r"Math\.isNaN\(\s*([A-Za-z_]\w*)\s*\)",
+                r"(\1 != \1)",
                 updated,
             )
 
