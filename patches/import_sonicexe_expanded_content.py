@@ -345,7 +345,7 @@ def copy_story_mode_character_assets(source_root: Path, output_assets: Path) -> 
             continue
         xml = atlas_xml.read_text(encoding="utf-8-sig")
         xml, changed = re.subn(
-            r"""imagePath\\s*=\\s*["'][^"']+["']""",
+            r"""imagePath\s*=\s*["'][^"']+["']""",
             f'imagePath="{png.name}"',
             xml,
             count=1,
