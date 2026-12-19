@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
-"""Normalize EXEUNOFFICIAL HScript callbacks and repair the Story Mode split-screen iterator."""
+"""Normalize EXEUNOFFICIAL HScript callbacks and repair HTML5 Story Mode scripts."""
 from pathlib import Path
 import re
 import sys
 
 CALLBACK = re.compile(r"\bfunction\s+(onUpdate|onUpdatePost)\s*\(\s*\)")
+ON_EVENT_CALLBACK = re.compile(r"\bfunction\s+onEvent\s*\(([^()]*)\)")
+
+
+def normalize_event_callback(match: re.Match) -> str:
+    params = match.group(1)
+    # Psych Engine dispatches onEvent(name, value1, value2, strumTime).
+    # Older EXE scripts declare only the first three arguments.
+    if len([part for part in params.split(",") if part.strip()]) == 3:
+        return f"function onEvent({params}, ?strumTime:Dynamic)"
+    return match.group(0)
+
 
 def main() -> None:
     if len(sys.argv) != 2:
@@ -20,6 +31,9 @@ def main() -> None:
     ]
     scanned = 0
     repaired_callbacks = 0
+    repaired_event_callbacks = 0
+    repaired_sprdef_scripts = 0
+
     for search_root in search_roots:
         if not search_root.is_dir():
             continue
@@ -29,43 +43,96 @@ def main() -> None:
                 lambda match: f"function {match.group(1)}(elapsed:Float)",
                 source,
             )
-            if count:
+            repaired_callbacks += count
+
+            updated, event_count = ON_EVENT_CALLBACK.subn(
+                normalize_event_callback,
+                updated,
+            )
+            repaired_event_callbacks += event_count
+
+            # HScript's parser does not support this source file's local
+            # typedef declaration. Keep its sprite definitions as ordinary
+            # anonymous objects and use Dynamic for the helper's parameter.
+            if "typedef SprDef" in updated:
+                updated, typedef_count = re.subn(
+                    r"(?ms)^typedef\s+SprDef\s*=\s*\{.*?^\}\s*(?=var sprites\b)",
+                    "\n",
+                    updated,
+                    count=1,
+                )
+                if typedef_count != 1:
+                    raise SystemExit(
+                        f"Could not remove unsupported SprDef typedef from {script}."
+                    )
+                updated = updated.replace("Array<SprDef>", "Array<Dynamic>")
+                updated = updated.replace("function addSpr(def:SprDef)", "function addSpr(def:Dynamic)")
+                if "SprDef" in updated:
+                    raise SystemExit(f"Unsupported SprDef type reference remains in {script}.")
+                repaired_sprdef_scripts += 1
+
+            if updated != source:
                 script.write_text(updated, encoding="utf-8")
-                repaired_callbacks += count
             scanned += 1
 
     # The source event iterates game.members through an untyped HScript alias.
-    # In the HTML5 HScript runtime that expression can resolve to a single
-    # FlxSprite instead of the PlayState member array. Use the typed state field.
+    # Do not call Array.copy() here: the browser HScript runtime exposes this
+    # collection without that method. Iterate by index over the real PlayState
+    # member array instead.
     split_screen = root / "week_assets" / "story-mode" / "custom_events" / "Split Screen.hx"
     if not split_screen.is_file():
         raise SystemExit(f"Expected original Story Mode event script is missing: {split_screen}")
     source = split_screen.read_text(encoding="utf-8-sig")
-    old = "for (shit in game.members)"
-    new = "for (shit in PlayState.instance.members.copy())"
-    if new in source:
-        pass
-    else:
-        count = source.count(old)
-        if count != 1:
+    old_expressions = (
+        "for (shit in game.members)",
+        "for (shit in PlayState.instance.members.copy())",
+    )
+    replacement = """var splitScreenMembers = PlayState.instance.members;
+    for (memberIndex in 0...splitScreenMembers.length)
+    {
+        var shit = splitScreenMembers[memberIndex];"""
+    if replacement not in source:
+        matches = sum(source.count(expression) for expression in old_expressions)
+        if matches != 1:
             raise SystemExit(
-                f"Split Screen iterator fix expected one '{old}' expression, found {count}."
+                "Split Screen iterator fix expected one source or previous iterator expression; "
+                f"found {matches}."
             )
-        split_screen.write_text(source.replace(old, new), encoding="utf-8")
+        for expression in old_expressions:
+            source = source.replace(expression, replacement)
+        split_screen.write_text(source, encoding="utf-8")
 
-    # Fail the build if either regression is reintroduced by the source importer.
+    # Fail the build if any of the reported incompatibilities returns.
     too_slow_game_over = root / "shared" / "data" / "too-slow" / "gameOver.hx"
     if not too_slow_game_over.is_file():
         raise SystemExit(f"Too Slow game-over script is missing: {too_slow_game_over}")
     if "function onUpdatePost(elapsed:Float)" not in too_slow_game_over.read_text(encoding="utf-8"):
         raise SystemExit("Too Slow gameOver.hx still has an incompatible onUpdatePost signature.")
-    if new not in split_screen.read_text(encoding="utf-8"):
-        raise SystemExit("Story Mode Split Screen event still uses the unsafe game.members iterator.")
+
+    split_source = split_screen.read_text(encoding="utf-8")
+    if replacement not in split_source or ".members.copy()" in split_source:
+        raise SystemExit("Story Mode Split Screen event still uses an unsupported member iterator.")
+    if len([p for p in ON_EVENT_CALLBACK.findall(split_source) if len(p.split(",")) == 3]) > 0:
+        raise SystemExit("Story Mode Split Screen onEvent callback still accepts only three arguments.")
+
+    stage_scripts = [
+        path for path in (root / "shared" / "stages").rglob("*.hx")
+        if path.is_file() and "tooslow" in path.name.casefold()
+    ]
+    if not stage_scripts:
+        raise SystemExit("Imported Too Slow stage HScript was not found under shared/stages.")
+    for script in stage_scripts:
+        stage_source = script.read_text(encoding="utf-8-sig")
+        if "typedef SprDef" in stage_source or "Array<SprDef>" in stage_source:
+            raise SystemExit(f"Unsupported SprDef typedef remains in {script}.")
 
     print(
         f"Checked {scanned} imported HScript files; normalized {repaired_callbacks} "
-        "zero-argument onUpdate/onUpdatePost callbacks and fixed the Story Mode Split Screen iterator."
+        f"zero-argument update callbacks and {repaired_event_callbacks} legacy onEvent "
+        f"callbacks; made {repaired_sprdef_scripts} SprDef script(s) HScript-compatible; "
+        "and repaired the Story Mode Split Screen member iteration."
     )
+
 
 if __name__ == "__main__":
     main()
