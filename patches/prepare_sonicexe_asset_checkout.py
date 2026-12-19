@@ -85,6 +85,28 @@ def main() -> None:
 
     selected_packs = {pack for pack, _ in candidates}
 
+    # Story Mode changes characters dynamically inside its stage scripts. Keep
+    # the complete original Story Mode character atlas folders in the sparse
+    # checkout so both embedded FlxAnimate metadata and regular WebP atlases
+    # are available to the importer.
+    story_mode_character_paths = []
+    if any(pack.casefold() == "story mode" for pack in selected_packs):
+        allowed_character_image_extensions = {".webp", ".png", ".xml", ".json", ".txt"}
+        for branch in ("contents_file", "embedded_contents_file"):
+            prefix = f"{branch}/STORY MODE/images/characters/"
+            story_mode_character_paths.extend(
+                path for path in tree
+                if path.startswith(prefix)
+                and Path(path).suffix.casefold() in allowed_character_image_extensions
+            )
+        if story_mode_character_paths:
+            git(
+                root,
+                "sparse-checkout",
+                "add",
+                *(f"/{path}" for path in sorted(set(story_mode_character_paths))),
+            )
+
     # The initial checkout includes charts and song audio, but many playable
     # packs keep their runtime dependencies in separate directories. Expand only
     # the packs that actually contain a chart + instrumental pair.
@@ -103,6 +125,7 @@ def main() -> None:
         git(root, "sparse-checkout", "add", *sorted(dependency_patterns))
 
     needed: set[str] = set()
+    needed.update(story_mode_character_paths)
     needed_sounds: set[str] = set()
     character_script_files = []
 
