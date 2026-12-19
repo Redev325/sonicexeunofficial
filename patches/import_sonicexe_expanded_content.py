@@ -211,6 +211,38 @@ def pack_key(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", value.casefold()).strip("-")
 
 
+def copy_root_base_characters(source_root: Path, output_assets: Path) -> int:
+    """Install the source game's real shared BF/GF definitions and FlxAnimate atlases."""
+    copied = 0
+    for character_id in ("bf", "gf"):
+        source = source_root / "assets/shared/characters" / f"{character_id}.json"
+        if not source.is_file():
+            raise SystemExit(f"Original shared character definition is missing: {source}")
+        try:
+            definition = json.loads(source.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            raise SystemExit(f"Could not parse original {character_id} definition: {exc}")
+        image_key = str(definition.get("image", "")).replace("\\", "/").strip(" /")
+        if not image_key or ".." in Path(image_key).parts:
+            raise SystemExit(f"Original {character_id} definition has an invalid image path.")
+        target = output_assets / "shared/characters" / f"{character_id}.json"
+        if not copy_file(source, target):
+            raise SystemExit(f"Could not install original shared character: {character_id}")
+        atlas_dir = output_assets / "shared/images" / image_key
+        if not (atlas_dir / "Animation.json").is_file():
+            raise SystemExit(
+                f"Original {character_id} FlxAnimate metadata is missing: {atlas_dir / 'Animation.json'}"
+            )
+        if not list(atlas_dir.glob("spritemap*.png")):
+            raise SystemExit(f"Original {character_id} FlxAnimate texture is missing: {atlas_dir}")
+        copied += 1
+        print(
+            f"Installed original shared {character_id.upper()} character using "
+            f"{image_key} (source definition + FlxAnimate atlas)."
+        )
+    return copied
+
+
 def copy_pack_assets(source_root: Path, output_assets: Path) -> dict[str, int]:
     manifest_file = output_assets.parent / "sonicexe-pack-assets.json"
     if not manifest_file.is_file():
@@ -567,6 +599,7 @@ def main() -> None:
     cover_files = sorted((freeplay_source / "covers").glob("*.webp"), key=lambda p: p.stem.casefold())
     cover_slugs = {p.stem.casefold() for p in cover_files}
     pack_asset_counts = copy_pack_assets(source_root, output_assets)
+    root_characters_imported = copy_root_base_characters(source_root, output_assets)
     copied_pack_sounds = copy_pack_sounds(source_root, output_assets)
     if not (output_assets / "shared/images/noteSplashes/sonicexe-blood.png").is_file():
         install_blood_splash(source_root, output_assets, "BloodSplash", "sonicexe-blood")
