@@ -268,7 +268,6 @@ function onUpdatePost(elapsed:Float):Void {
 
         if (tooSlowWaveX) {
             strum.x = tooSlowBaseX[i] + Math.cos(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
-            strum.y = tooSlowBaseY[i];
         }
         if (tooSlowWaveY) {
             strum.y = tooSlowBaseY[i] + Math.sin(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
