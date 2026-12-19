@@ -7,6 +7,60 @@ import sys
 CALLBACK = re.compile(r"\bfunction\s+(onUpdate|onUpdatePost)\s*\(\s*\)")
 ON_EVENT_CALLBACK = re.compile(r"\bfunction\s+onEvent\s*\(([^()]*)\)")
 
+PARSE_FLOAT_COMPAT = """
+function parseFloatCompat(value:Dynamic):Float
+{
+    var text:String = StringTools.trim(Std.string(value));
+    if (text.length == 0) return Math.NaN;
+
+    var sign:Float = 1;
+    var start:Int = 0;
+    if (text.charAt(0) == "-") { sign = -1; start = 1; }
+    else if (text.charAt(0) == "+") { start = 1; }
+
+    var result:Float = 0;
+    var decimalPlace:Float = 0.1;
+    var inFraction:Bool = false;
+    var hasDigit:Bool = false;
+    for (index in start...text.length)
+    {
+        var character:String = text.charAt(index);
+        if (character == ".")
+        {
+            if (inFraction) return Math.NaN;
+            inFraction = true;
+        }
+        else
+        {
+            var digit:Int = -1;
+            switch (character)
+            {
+                case "0": digit = 0;
+                case "1": digit = 1;
+                case "2": digit = 2;
+                case "3": digit = 3;
+                case "4": digit = 4;
+                case "5": digit = 5;
+                case "6": digit = 6;
+                case "7": digit = 7;
+                case "8": digit = 8;
+                case "9": digit = 9;
+                default: return Math.NaN;
+            }
+            hasDigit = true;
+            if (inFraction)
+            {
+                result += digit * decimalPlace;
+                decimalPlace *= 0.1;
+            }
+            else result = result * 10 + digit;
+        }
+    }
+    return hasDigit ? result * sign : Math.NaN;
+}
+"""
+
+
 
 def normalize_event_callback(match: re.Match) -> str:
     params = match.group(1)
@@ -112,6 +166,14 @@ def main() -> None:
                 updated,
             )
             repaired_event_callbacks += event_count
+
+            # SScript's browser runtime cannot access Std.parseFloat. Replace
+            # it in imported HScript event/stage files with a local compatible
+            # numeric parser so timed chart events still execute on HTML5.
+            if "Std.parseFloat(" in updated:
+                updated = updated.replace("Std.parseFloat(", "parseFloatCompat(")
+                if "function parseFloatCompat(" not in updated:
+                    updated += "\\n" + PARSE_FLOAT_COMPAT + "\\n"
 
             # HScript's parser does not support this source file's local
             # typedef declaration. Keep its sprite definitions as ordinary
@@ -232,7 +294,7 @@ def main() -> None:
         f"Checked {scanned} imported HScript files; normalized {repaired_callbacks} "
         f"zero-argument update callbacks and {repaired_event_callbacks} legacy onEvent "
         f"callbacks; made {repaired_sprdef_scripts} SprDef script(s) HScript-compatible; "
-        "and repaired the Story Mode Split Screen member iteration."
+        "replaced unsupported browser Std.parseFloat calls; and repaired the Story Mode Split Screen member iteration."
     )
 
 
