@@ -54,6 +54,15 @@ COVER_ALIASES = {
     "final-escape": "placeholder",
 }
 
+# These four tracks are the actual chapters presented by the unofficial
+# Story Mode pack. They must come from that pack, not the older Restored charts.
+STORY_MODE_TITLES = {
+    "too-slow": "Too Slow",
+    "you-cant-run": "You Can't Run",
+    "triple-trouble": "Triple Trouble",
+    "final-escape": "Final Escape",
+}
+
 
 def fmt_song(value: str) -> str:
     value = str(value).replace(" ", "-")
@@ -309,7 +318,10 @@ def find_playable_pairs(source_root: Path):
         root = source_root / branch
         if not root.is_dir():
             continue
-        for pack_dir in sorted((p for p in root.iterdir() if p.is_dir()), key=lambda p: p.name.casefold()):
+        for pack_dir in sorted(
+            (p for p in root.iterdir() if p.is_dir()),
+            key=lambda p: (p.name.casefold() != "story mode", p.name.casefold()),
+        ):
             data_root = pack_dir / "data"
             if not data_root.is_dir():
                 continue
@@ -528,25 +540,18 @@ def main() -> None:
     if story_music.is_file():
         convert_audio(story_music, output_assets / "shared/music/sonicexe-story.mp3")
 
-    # Existing root-source weeks may already include some tracks. Preserve those rows,
-    # and add the wider screenshot catalogue in a distinct, unlocked "Others" week.
+    # This build uses EXEUNOFFICIAL as the sole chart/audio catalogue source.
+    # Remove the engine template week list and any previously imported catalogue
+    # so no Restored or stock-engine songs can shadow the unofficial source.
     weeks_dir = output_assets / "shared/weeks"
+    weeks_dir.mkdir(parents=True, exist_ok=True)
+    for old_week in weeks_dir.glob("*.json"):
+        old_week.unlink()
     week_list_path = weeks_dir / "weekList.txt"
-    if not week_list_path.is_file():
-        raise SystemExit(f"Existing Sonic.EXE week list is missing: {week_list_path}")
-    week_ids = [line.strip() for line in week_list_path.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
+    if week_list_path.exists():
+        week_list_path.unlink()
+    week_ids = []
     existing_rows = set()
-    for week_id in week_ids:
-        week_path = weeks_dir / f"{week_id}.json"
-        if not week_path.is_file():
-            continue
-        try:
-            week_data = json.loads(week_path.read_text(encoding="utf-8-sig"))
-        except Exception:
-            continue
-        for row in week_data.get("songs", []):
-            if isinstance(row, list) and row:
-                existing_rows.add(fmt_song(str(row[0])))
 
     cover_files = sorted((freeplay_source / "covers").glob("*.webp"), key=lambda p: p.stem.casefold())
     cover_slugs = {p.stem.casefold() for p in cover_files}
@@ -557,15 +562,17 @@ def main() -> None:
     install_blood_splash(source_root, output_assets, "BloodSplashPixel", "sonicexe-blood-pixel")
 
     others_rows = []
+    story_rows_by_slug = {}
     copied_charts = 0
     copied_audio = 0
     copied_vocals = 0
     skipped = []
     added_slugs = set()
     audio_index = {}
+    source_manifest = {}
 
     for pack, slug, chart_path, instrumental, voices in find_playable_pairs(source_root):
-        if slug in existing_rows or slug in added_slugs:
+        if slug in existing_rows:
             continue
         try:
             chart = json.loads(chart_path.read_text(encoding="utf-8-sig"))
@@ -578,10 +585,23 @@ def main() -> None:
             skipped.append(f"{pack}/{slug} (chart has no playable note sections)")
             continue
 
-        display_name = DISPLAY_NAMES.get(slug, str(chart.get("song") or slug.replace("-", " ").title()))
+        if pack.casefold() == "story mode" and slug in STORY_MODE_TITLES:
+            display_name = STORY_MODE_TITLES[slug]
+        else:
+            display_name = DISPLAY_NAMES.get(slug, str(chart.get("song") or slug.replace("-", " ").title()))
+
         output_slug = fmt_song(display_name)
-        if output_slug in existing_rows or output_slug in added_slugs:
-            continue
+        if output_slug in added_slugs:
+            # Keep same-title variants from separate official packs instead of
+            # silently dropping a chart/audio pair. Story Mode is processed first.
+            display_name = f"{display_name} ({pack})"
+            output_slug = fmt_song(display_name)
+            duplicate_number = 2
+            base_output_slug = output_slug
+            while output_slug in added_slugs:
+                output_slug = f"{base_output_slug}-{duplicate_number}"
+                duplicate_number += 1
+
         chart["song"] = display_name
         # Preserve the actual EXE pack characters, stage, note events, BPM, speed,
         # and chart note lanes. Do not replace them with generic BF/Dad/stage data.
@@ -625,8 +645,37 @@ def main() -> None:
         chart.setdefault("bpm", 100)
         chart.setdefault("speed", 1)
         chart.setdefault("events", [])
-        chart["needsVoices"] = bool(voices)
 
+        # The unofficial pack stores many timed events in a sibling events.json.
+        # Merge those exact source events into the chart Psych Engine actually loads.
+        sidecar = chart_path.parent / "events.json"
+        if sidecar.is_file():
+            try:
+                sidecar_data = json.loads(sidecar.read_text(encoding="utf-8-sig"))
+            except Exception as exc:
+                raise SystemExit(f"Could not parse unofficial events file {sidecar}: {exc}")
+            sidecar_song = sidecar_data.get("song", sidecar_data) if isinstance(sidecar_data, dict) else {}
+            sidecar_events = sidecar_song.get("events", []) if isinstance(sidecar_song, dict) else []
+            if isinstance(sidecar_events, list):
+                existing_events = chart.get("events", [])
+                if not isinstance(existing_events, list):
+                    existing_events = []
+                seen_events = {
+                    json.dumps(event, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                    for event in existing_events
+                }
+                for event in sidecar_events:
+                    event_key = json.dumps(event, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                    if event_key not in seen_events:
+                        existing_events.append(event)
+                        seen_events.add(event_key)
+                existing_events.sort(
+                    key=lambda event: float(event[0])
+                    if isinstance(event, list) and event else 0.0
+                )
+                chart["events"] = existing_events
+
+        chart["needsVoices"] = bool(voices)
         mapped_stage = copy_pack_runtime_data(source_root, output_assets, pack, slug, output_slug, chart)
         chart["stage"] = mapped_stage
 
@@ -650,10 +699,19 @@ def main() -> None:
             audio_index[output_slug] = voice_names
 
         row_character = str(chart.get("player2") or chart.get("player1") or "dad")
-        song_color = chart.get("freeplayColor", [146, 0, 0])
+        song_color = chart.get("freeplayColor", [146, 113, 253])
         if not isinstance(song_color, list) or len(song_color) < 3:
-            song_color = [146, 0, 0]
+            song_color = [146, 113, 253]
         others_rows.append([display_name, row_character, song_color])
+        if pack.casefold() == "story mode" and slug in STORY_MODE_TITLES:
+            story_rows_by_slug[slug] = [STORY_MODE_TITLES[slug], row_character, song_color]
+        source_manifest[output_slug] = {
+            "pack": pack,
+            "source_chart": chart_path.relative_to(source_root).as_posix(),
+            "source_instrumental": instrumental.relative_to(source_root).as_posix(),
+            "source_vocals": [voice.relative_to(source_root).as_posix() for voice in voices],
+            "stage": mapped_stage,
+        }
         added_slugs.add(output_slug)
 
     # Keep a manifest for expanded-pack vocal mixes and the restored root game's
@@ -670,9 +728,63 @@ def main() -> None:
     index_file.write_text(json.dumps(audio_index, ensure_ascii=False, separators=(",", ":")) + "\n",
                           encoding="utf-8")
 
-    # Add an explicit Others category to Freeplay + Other songs. The ordinary
-    # Freeplay songs remain in their existing weeks; this category contains the
-    # newly imported bonus/content-pack catalogue.
+    # Build Story Mode from the unofficial pack's own four chapter charts.
+    missing_story = [slug for slug in STORY_MODE_TITLES if slug not in story_rows_by_slug]
+    if missing_story:
+        raise SystemExit(
+            "Unofficial Story Mode import stopped: missing playable source chart/audio "
+            "pair(s): " + ", ".join(missing_story)
+        )
+
+    story_rows = [story_rows_by_slug[slug] for slug in STORY_MODE_TITLES]
+    story_week = {
+        "storyName": "Sonic.EXE",
+        "weekName": "Xenophanes",
+        "difficulties": "Hard",
+        "weekBackground": "stage",
+        "weekBefore": "",
+        "freeplayColor": [146, 113, 253],
+        "startUnlocked": True,
+        "hideStoryMode": False,
+        "hideFreeplay": True,
+        "weekCharacters": ["dad", "bf", "gf"],
+        "songs": story_rows,
+    }
+    # Retain the source pack's additional week metadata when it is available,
+    # while keeping the browser's four-chapter Story selector in sync.
+    source_week = source_root / "embedded_contents_file/STORY MODE/weeks/WEEK SONIC.EXE.json"
+    if not source_week.is_file():
+        source_week = source_root / "contents_file/STORY MODE/weeks/WEEK SONIC.EXE.json"
+    if source_week.is_file():
+        try:
+            source_week_data = json.loads(source_week.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            raise SystemExit(f"Could not parse unofficial Story Mode week {source_week}: {exc}")
+        for key in ("weekBackground", "weekBefore", "weekCharacters", "bgColor", "exeTitle", "exeCover", "exeLabel"):
+            if key in source_week_data:
+                story_week[key] = source_week_data[key]
+        story_week["weekName"] = source_week_data.get("weekName") or story_week["weekName"]
+    (weeks_dir / "sonicexe-story.json").write_text(
+        json.dumps(story_week, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    week_ids.append("sonicexe-story")
+
+    # All charts and instrumental/vocal audio in this catalogue came from
+    # EXEUNOFFICIAL. Keep the provenance beside the assets for build validation.
+    source_manifest_path = output_assets / "shared/data/sonicexe-song-source-manifest.json"
+    source_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    source_manifest_path.write_text(
+        json.dumps({
+            "source_repository": "Wolfie1985yt/EXEUNOFFICIAL",
+            "source_branch": "main",
+            "songs": source_manifest,
+        }, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+    # Add one unlocked Others category containing every imported track. The
+    # four Story chapters also remain available in Freeplay, like the source mod.
     if others_rows:
         others_path = weeks_dir / "others.json"
         others_data = {
@@ -681,7 +793,7 @@ def main() -> None:
             "difficulties": "Hard",
             "weekBackground": "",
             "weekBefore": "",
-            "freeplayColor": [146, 0, 0],
+            "freeplayColor": [146, 113, 253],
             "startUnlocked": True,
             "hideStoryMode": True,
             "hideFreeplay": False,
@@ -689,13 +801,15 @@ def main() -> None:
             "songs": others_rows,
         }
         others_path.write_text(json.dumps(others_data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        if "others" not in week_ids:
-            week_ids.append("others")
-            week_list_path.write_text("\n".join(week_ids) + "\n", encoding="utf-8")
+        week_ids.append("others")
+
+    if not week_ids:
+        raise SystemExit("Unofficial song import stopped: no playable week data was created.")
+    week_list_path.write_text("\n".join(week_ids) + "\n", encoding="utf-8")
 
     # Supply a genuine alias cover when one exists; only use the placeholder as a last resort.
     placeholder = freeplay_output / "covers/placeholder.png"
-    for week_id in week_ids + (["others"] if others_rows else []):
+    for week_id in week_ids:
         week_path = weeks_dir / f"{week_id}.json"
         if not week_path.is_file():
             continue
@@ -719,7 +833,9 @@ def main() -> None:
 
     print(f"Imported original EXE Freeplay art: {freeplay_count} files ({len(cover_files)} cover files scanned).")
     print(f"Imported original EXE Story Mode art: {story_count + story_cover_count} files.")
-    print(f"Imported all playable expanded-pack tracks: {len(others_rows)} (charts: {copied_charts}, MP3 instrumentals: {copied_audio}).")
+    print(f"Imported unofficial pack tracks: {len(others_rows)} (charts: {copied_charts}, MP3 instrumentals: {copied_audio}).")
+    print(f"Imported unofficial Story Mode chapters: {len(story_rows)}.")
+    print(f"Recorded unofficial source provenance for {len(source_manifest)} songs.")
     print(f"Imported vocal stems: {copied_vocals}; referenced pack images/atlases: {sum(pack_asset_counts.values())}; pack sound effects: {copied_pack_sounds}.")
     if added_slugs:
         print("Others songs: " + ", ".join(DISPLAY_NAMES.get(s, s.replace("-", " ").title()) for s in sorted(added_slugs)))
