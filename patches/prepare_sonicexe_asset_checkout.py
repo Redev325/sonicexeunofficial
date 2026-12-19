@@ -321,7 +321,12 @@ def main() -> None:
                         # through preloadCharacter()/changeCharacter(). Their JSON
                         # definitions and original atlases are separate dependencies
                         # from the chart's initial player1/player2 definitions.
-                        if pack.casefold() == "story mode" and stage.casefold() == "triple-trouble":
+                        if pack.casefold() == "story mode":
+                            # Every Story Mode chapter has stage-script-driven
+                            # alternate characters (notably bf-intro/gf parada
+                            # in the opening chapters and Tails/Knuckles/Xeno/
+                            # Eggman in Triple Trouble). Import their original
+                            # definitions and atlases as runtime dependencies.
                             stage_source = stage_script.read_text(encoding="utf-8-sig")
                             stage_character_ids = re.findall(
                                 r"\b(?:preloadCharacter|changeCharacter)\s*\(\s*[^,]+,\s*['\"]([^'\"]+)['\"]",
