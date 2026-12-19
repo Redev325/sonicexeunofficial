@@ -59,8 +59,7 @@ jobs:
       - name: Resolve source revisions for imported asset cache
         id: source-revisions
         run: |
-          echo "primary=$(git ls-remote https://github.com/Redev325/fnf-sonic.exe-restored-.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
-          echo "expanded=$(git ls-remote https://github.com/Wolfie1985yt/EXEUNOFFICIAL.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "unofficial=$(git ls-remote https://github.com/Wolfie1985yt/EXEUNOFFICIAL.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
           echo "engine=$(git ls-remote https://github.com/star-studios-official/FNF-PsychEngine-HTML5.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
 
       # The build's Node toolchain is pinned explicitly rather than inherited from the runner.
@@ -729,71 +728,15 @@ jobs:
             engine/sonicexe-pack-assets.json
             engine/sonicexe-pack-sounds.json
             engine/sonicexe-pack-videos.json
-          key: sonicexe-assets-v3-${{ steps.source-revisions.outputs.primary }}-${{ steps.source-revisions.outputs.expanded }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_song_data.py', 'patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
+          key: sonicexe-assets-v4-${{ steps.source-revisions.outputs.unofficial }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
 
-      - name: Import Sonic.EXE mod weeks, charts and playable songs
+      - name: Import all Sonic.EXE content from EXEUNOFFICIAL
         if: steps.imported-assets-cache.outputs.cache-hit != 'true'
         run: |
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/Redev325/fnf-sonic.exe-restored-.git sonicexe-mod-source
-          # This asset list intentionally mixes directories with individual PNG/XML files.
-          # Cone mode only accepts directories, so use pattern mode for exact file paths.
-          git -C sonicexe-mod-source sparse-checkout set --no-cone \
-            '/assets/weeks/' \
-            '/assets/data/' \
-            '/assets/songs/' \
-            '/assets/characters/' \
-            '/assets/images/characters/' \
-            '/assets/images/icons/' \
-            '/assets/images/fpstuff/' \
-            '/assets/images/FreePlayShit.png' \
-            '/assets/images/Menu_Tracks.png' \
-            '/assets/images/FreeBox.png' \
-            '/assets/images/BackGROUND.png' \
-            '/assets/images/Main_Menu_Spritesheet_Animation.png' \
-            '/assets/images/Main_Menu_Spritesheet_Animation.xml' \
-            '/assets/images/SPIKES.png' \
-            '/assets/images/backgroundlool.png' \
-            '/assets/images/sidebar.png' \
-            '/assets/images/redbox.png' \
-            '/assets/images/yellowbox.png' \
-            '/assets/images/greybox.png' \
-            '/assets/images/SMMStatic.png' \
-            '/assets/images/SMMStatic.xml' \
-            '/assets/images/screenstatic.png' \
-            '/assets/images/screenstatic.xml' \
-            '/assets/images/campaign_menu_UI_assets.png' \
-            '/assets/images/campaign_menu_UI_assets.xml' \
-            '/assets/images/campaign_menu_UI_assets_alt.png' \
-            '/assets/images/campaign_menu_UI_assets_alt.xml' \
-            '/assets/images/NOTE_assets.png' \
-            '/assets/images/NOTE_assets.xml' \
-            '/assets/images/HURTNOTE_assets.png' \
-            '/assets/images/HURTNOTE_assets.xml' \
-            '/assets/images/HURTnoteSplashes.png' \
-            '/assets/images/HURTnoteSplashes.xml' \
-            '/assets/images/Majin_Notes.png' \
-            '/assets/images/Majin_Notes.xml' \
-            '/assets/images/noteSplashes.png' \
-            '/assets/images/noteSplashes.xml' \
-            '/assets/images/sunky_splash.png' \
-            '/assets/images/sunky_splash.xml' \
-            '/assets/shared/images/' \
-            '/assets/shared/images/characters/' \
-            '/assets/shared/images/icons/' \
-            '/assets/stages/' \
-            '/assets/sounds/' \
-            '/assets/exe/' \
-            '/assets/exeold/' \
-            '/assets/encore/' \
-            '/assets/extras/' \
-            '/assets/videos/'
-          python3 patches/import_sonicexe_song_data.py sonicexe-mod-source/assets engine/assets
-          rm -rf sonicexe-mod-source
-
-          # Pull the original EXE Freeplay covers, Story Mode art, and all chart/audio
-          # pairs represented by the source game's cover catalogue.
-          git clone --depth 1 --filter=blob:none --sparse https://github.com/Wolfie1985yt/EXEUNOFFICIAL.git sonicexe-expanded-source
-          git -C sonicexe-expanded-source sparse-checkout set --no-cone \
+          # EXEUNOFFICIAL supplies the build's charts, songs, vocals, characters,
+          # stages and referenced image atlases. Restored is not used as game data.
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/Wolfie1985yt/EXEUNOFFICIAL.git sonicexe-unofficial-source
+          git -C sonicexe-unofficial-source sparse-checkout set --no-cone \
             '/assets/exe/freeplayassets/' \
             '/assets/exe/story/' \
             '/assets/exe/cover/' \
@@ -806,9 +749,15 @@ jobs:
             '/embedded_contents_file/*/data/*/*.lua' \
             '/embedded_contents_file/*/data/*/*.hx' \
             '/embedded_contents_file/*/characters/*.json' \
+            '/contents_file/*/characters/*.json' \
+            '/embedded_contents_file/*/weeks/*.json' \
+            '/contents_file/*/weeks/*.json' \
             '/embedded_contents_file/*/stages/*.json' \
             '/embedded_contents_file/*/stages/*.lua' \
             '/embedded_contents_file/*/stages/*.hx' \
+            '/contents_file/*/stages/*.json' \
+            '/contents_file/*/stages/*.lua' \
+            '/contents_file/*/stages/*.hx' \
             '/contents_file/*/data/*/*.json' \
             '/contents_file/*/data/*/*.lua' \
             '/contents_file/*/data/*/*.hx' \
@@ -825,12 +774,12 @@ jobs:
             '/embedded_contents_file/*/songs/*/Voices*.mp3' \
             '/embedded_contents_file/*/songs/*/Voices*.wav' \
             '/contents_file/images/exeSplashes/'
-          python3 patches/prepare_sonicexe_asset_checkout.py sonicexe-expanded-source engine/assets
-          python3 patches/import_sonicexe_expanded_content.py sonicexe-expanded-source engine/assets
+          python3 patches/prepare_sonicexe_asset_checkout.py sonicexe-unofficial-source engine/assets
+          python3 patches/import_sonicexe_expanded_content.py sonicexe-unofficial-source engine/assets
 
           # Preserve the exact PARALLAX/Expulsion Lua shader file at the shared
           # path requested by Psych Engine's HTML5 runtime preloader.
-          expulsion_shader_source="sonicexe-expanded-source/embedded_contents_file/PARALLAX/data/expulsion/shaders.lua"
+          expulsion_shader_source="sonicexe-unofficial-source/embedded_contents_file/PARALLAX/data/expulsion/shaders.lua"
           expulsion_shader_target="engine/assets/shared/data/expulsion/shaders.lua"
           test -s "$expulsion_shader_source"
           mkdir -p "$(dirname "$expulsion_shader_target")"
@@ -845,7 +794,7 @@ jobs:
           cmp -s "$expulsion_shader_source" "$expulsion_shader_target"
           echo "Verified source Expulsion shader asset: $expulsion_shader_target ($(stat -c%s "$expulsion_shader_target") bytes)."
 
-          rm -rf sonicexe-expanded-source
+          rm -rf sonicexe-unofficial-source
 
       - name: Save imported Sonic.EXE asset cache
         if: steps.imported-assets-cache.outputs.cache-hit != 'true'
@@ -856,7 +805,7 @@ jobs:
             engine/sonicexe-pack-assets.json
             engine/sonicexe-pack-sounds.json
             engine/sonicexe-pack-videos.json
-          key: sonicexe-assets-v3-${{ steps.source-revisions.outputs.primary }}-${{ steps.source-revisions.outputs.expanded }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_song_data.py', 'patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
+          key: sonicexe-assets-v4-${{ steps.source-revisions.outputs.unofficial }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
 
       - name: Install browser-safe Sonic.EXE song and event scripts
         run: |
