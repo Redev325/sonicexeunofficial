@@ -12,7 +12,7 @@ STORY_TITLES = {
     "triple-trouble": "Triple Trouble",
     "final-escape": "Final Escape",
 }
-DEFAULT_CHARACTERS = {"bf", "dad", "gf", "bf-pixel", "gf-pixel", "dad-pixel"}
+DEFAULT_CHARACTERS = {"bf", "dad", "gf", "bf-pixel", "gf-pixel", "dad-pixel", "pico-speaker"}
 
 
 def fail(message: str) -> None:
