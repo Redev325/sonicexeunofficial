@@ -103,6 +103,20 @@ jobs:
             site/assets/shared/images/achievements/ur_good.png
             site/assets/shared/images/pixelUI/noteSkins/NOTE_assets-future.png
             site/assets/shared/images/pixelUI/noteSkins/NOTE_assetsENDS-future.png
+            site/assets/shared/characters/bf.json
+            site/assets/shared/characters/gf.json
+            site/assets/shared/images/characters/bfUnofficial/Animation.json
+            site/assets/shared/images/characters/bfUnofficial/spritemap1.json
+            site/assets/shared/images/characters/bfUnofficial/spritemap1.png
+            site/assets/shared/images/characters/unofficialGF/Animation.json
+            site/assets/shared/images/characters/unofficialGF/spritemap1.json
+            site/assets/shared/images/characters/unofficialGF/spritemap1.png
+            site/assets/week_assets/story-mode/characters/bf-intro.json
+            site/assets/week_assets/story-mode/characters/gf parada.json
+            site/assets/week_assets/story-mode/images/characters/bffirstfe.png
+            site/assets/week_assets/story-mode/images/characters/bffirstfe.xml
+            site/assets/week_assets/story-mode/images/characters/gf yrc.png
+            site/assets/week_assets/story-mode/images/characters/gf yrc.xml
             site/assets/shared/custom_events/TooSlowFlashinShit.hx
             site/assets/shared/custom_events/SonicEXEEvents.hx
             site/assets/shared/custom_events/sonicspook.hx
