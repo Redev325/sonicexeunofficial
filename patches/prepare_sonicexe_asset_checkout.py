@@ -129,6 +129,47 @@ def main() -> None:
         )
     needed.update(rating_asset_paths)
 
+    # Always import the source game's real default Boyfriend and Girlfriend.
+    # Story Mode charts use the IDs "bf" and "gf" in several chapters; without
+    # these global definitions the engine silently falls back to stock FNF art.
+    for character_id in ("bf", "gf"):
+        relative_config = f"assets/shared/characters/{character_id}.json"
+        if relative_config not in tree_set:
+            raise SystemExit(f"Original shared character definition is missing: {relative_config}")
+        try:
+            character_data = json.loads(git(root, "show", f"HEAD:{relative_config}"))
+        except Exception as exc:
+            raise SystemExit(f"Could not read original {character_id} definition: {exc}")
+        image_key = str(character_data.get("image", "")).replace("\\", "/").strip(" /")
+        if not image_key or ".." in Path(image_key).parts:
+            raise SystemExit(f"Original {character_id} definition has an unsafe/missing image path.")
+        needed.add(relative_config)
+
+        image_prefix = f"assets/shared/images/{image_key}/"
+        atlas_files = [
+            path for path in tree
+            if path.startswith(image_prefix)
+            and Path(path).suffix.casefold() in {".webp", ".png", ".xml", ".json", ".txt"}
+        ]
+        if not any(Path(path).name == "Animation.json" for path in atlas_files):
+            raise SystemExit(
+                f"Original {character_id} FlxAnimate atlas is missing Animation.json: {image_prefix}"
+            )
+        if not any(Path(path).name.startswith("spritemap") and Path(path).suffix.casefold() in {".webp", ".png"} for path in atlas_files):
+            raise SystemExit(
+                f"Original {character_id} FlxAnimate atlas has no spritemap texture: {image_prefix}"
+            )
+        needed.update(atlas_files)
+
+        icon = str(character_data.get("healthicon", "")).strip()
+        if icon:
+            icon_prefix = f"assets/shared/images/icons/icon-{icon}"
+            needed.update(
+                path for path in tree
+                if path.startswith(icon_prefix)
+                and Path(path).suffix.casefold() in {".webp", ".png", ".xml", ".json", ".txt"}
+            )
+
     def add_sound(pack: str, key: str) -> None:
         key = str(key or "").replace("\\", "/").strip(" /")
         if not key or ".." in key:
