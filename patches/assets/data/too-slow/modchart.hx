@@ -22,7 +22,6 @@ function onCreatePost():Void {
     if (game.iconP1 != null) game.iconP1.alpha = 0;
     if (game.iconP2 != null) game.iconP2.alpha = 0;
     if (game.healthBar != null) game.healthBar.alpha = 0;
-    if (game.healthBarBG != null) game.healthBarBG.alpha = 0;
     if (game.scoreTxt != null) game.scoreTxt.alpha = 0;
     if (game.strumLineNotes != null) {
         for (strumIndex in 0...game.strumLineNotes.members.length) {
@@ -187,12 +186,6 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
                     FlxTween.tween(strum, {y: tooSlowBaseY[baseIndex]}, 2.6 + noteIndex * 0.1, {ease: FlxEase.smootherStepOut});
                 }
             }
-        case "revealHUD":
-            if (game.iconP1 != null) game.iconP1.alpha = 1;
-            if (game.iconP2 != null) game.iconP2.alpha = 1;
-            if (game.healthBar != null) game.healthBar.alpha = 1;
-            if (game.healthBarBG != null) game.healthBarBG.alpha = 1;
-            if (game.scoreTxt != null) game.scoreTxt.alpha = 1;
         case "redGraphicTween":
             var showRed = argument == "true";
             if (redGraphicGameBlendADD != null) {
@@ -211,6 +204,11 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
                     }
                 }
             }
+        case "revealHUD":
+            if (game.iconP1 != null) game.iconP1.alpha = 1;
+            if (game.iconP2 != null) game.iconP2.alpha = 1;
+            if (game.healthBar != null) game.healthBar.alpha = 1;
+            if (game.scoreTxt != null) game.scoreTxt.alpha = 1;
         case "setModchartSettings":
             var values = argument.split(",");
             if (values.length > 0) {
