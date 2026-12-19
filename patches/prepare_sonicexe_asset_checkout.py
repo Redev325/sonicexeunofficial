@@ -106,6 +106,29 @@ def main() -> None:
     needed_sounds: set[str] = set()
     character_script_files = []
 
+    # The official mod ships its own hit-judgement and combo-digit graphics.
+    # Bring only these small UI files into the sparse checkout, not the entire
+    # 7 MB shared image tree or the HTML5 engine's stock combo.webp.
+    rating_asset_paths = [
+        "assets/shared/images/sick.webp",
+        "assets/shared/images/good.webp",
+        "assets/shared/images/bad.webp",
+        "assets/shared/images/shit.webp",
+        *[f"assets/shared/images/num{i}.webp" for i in range(10)],
+        "assets/shared/images/pixelUI/sick-pixel.webp",
+        "assets/shared/images/pixelUI/good-pixel.webp",
+        "assets/shared/images/pixelUI/bad-pixel.webp",
+        "assets/shared/images/pixelUI/shit-pixel.webp",
+        *[f"assets/shared/images/pixelUI/num{i}-pixel.webp" for i in range(10)],
+    ]
+    missing_rating_assets = [path for path in rating_asset_paths if path not in tree_set]
+    if missing_rating_assets:
+        raise SystemExit(
+            "EXEUNOFFICIAL rating asset checkout stopped; required original files "
+            "are missing: " + ", ".join(missing_rating_assets)
+        )
+    needed.update(rating_asset_paths)
+
     def add_sound(pack: str, key: str) -> None:
         key = str(key or "").replace("\\", "/").strip(" /")
         if not key or ".." in key:
@@ -293,6 +316,8 @@ def main() -> None:
             manifest.setdefault(pack, []).append(relative)
         elif path.startswith("contents_file/images/"):
             manifest.setdefault("__shared__", []).append(path.removeprefix("contents_file/images/"))
+        elif path.startswith("assets/shared/images/"):
+            manifest.setdefault("__root_shared__", []).append(path.removeprefix("assets/shared/images/"))
 
     sound_manifest: dict[str, list[str]] = {}
     for path in sorted(needed_sounds):
