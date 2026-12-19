@@ -63,7 +63,7 @@ jobs:
               if [[ "$STATUS" != "ahead" || -n "$UNRELATED" ]]; then
                 echo "deploy=false" >> "$GITHUB_OUTPUT"
                 echo "Skipping stale build $SOURCE_SHA; main is $MAIN_SHA (compare=$STATUS)."
-                if [[ -n "$UNRELATED" ]]; then printf '%s\\n' "$UNRELATED"; fi
+                if [[ -n "$UNRELATED" ]]; then printf '%s\n' "$UNRELATED"; fi
                 echo "The matching successful engine-build event will handle deployment."
                 exit 0
               fi
@@ -82,7 +82,7 @@ jobs:
               if [[ "$STATUS" != "ahead" || -n "$UNRELATED" ]]; then
                 echo "deploy=false" >> "$GITHUB_OUTPUT"
                 echo "Skipping stale build $SOURCE_SHA; main is $MAIN_SHA (compare=$STATUS)."
-                if [[ -n "$UNRELATED" ]]; then printf '%s\\n' "$UNRELATED"; fi
+                if [[ -n "$UNRELATED" ]]; then printf '%s\n' "$UNRELATED"; fi
                 exit 0
               fi
               echo "Allowing build $SOURCE_SHA; the only newer main commit changes deploy-html5-menu.yml."
