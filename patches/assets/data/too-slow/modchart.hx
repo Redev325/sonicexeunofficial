@@ -15,6 +15,8 @@ var tooSlowWaveSpeed:Float = 250;
 var tooSlowDialogue:FlxSprite;
 var tooSlowGodLyrics:FlxSprite;
 var tooSlowStatic:FlxSprite;
+var cinematicUpperBar:FlxSprite;
+var cinematicLowerBar:FlxSprite;
 
 function onCreatePost():Void {
     tooSlowBaseX = [];
@@ -62,6 +64,18 @@ function onCreatePost():Void {
     redGraphicGameBlendADD.alpha = 0;
     game.add(redGraphicGameBlendADD);
     setVar("RedGraphicGameBlendADD", redGraphicGameBlendADD);
+
+    // Source "Cinematics (With HUD)" event bars. The original custom Lua
+    // creates these off-screen on camOther and animates them around dialogue.
+    cinematicUpperBar = new FlxSprite(-110, -350);
+    cinematicUpperBar.makeGraphic(1500, 350, 0xFF000000);
+    cinematicUpperBar.cameras = [game.camOther];
+    game.add(cinematicUpperBar);
+
+    cinematicLowerBar = new FlxSprite(-110, FlxG.height);
+    cinematicLowerBar.makeGraphic(1500, 350, 0xFF000000);
+    cinematicLowerBar.cameras = [game.camOther];
+    game.add(cinematicLowerBar);
 
     // Original Too Slow dialogue/lyric atlases used by the source lyrics.lua.
     tooSlowDialogue = new FlxSprite();
@@ -118,6 +132,23 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
     var eventName = Std.string(name);
     var mode = Std.string(value1);
     var argument = Std.string(value2);
+
+    // Original Cinematics (With HUD) event: animate the letterbox bars while
+    // leaving the gameplay HUD visible, as in the source cutscene sequence.
+    if (eventName == "Cinematics (With HUD)") {
+        var duration:Float = Std.parseFloat(Std.string(value1));
+        var distance:Float = Std.parseFloat(Std.string(value2));
+        if (!Math.isNaN(duration) && !Math.isNaN(distance)) {
+            var targetUpperY:Float = distance > 0 ? -350 + distance : -350;
+            var targetLowerY:Float = distance > 0 ? FlxG.height - distance : FlxG.height;
+            var ease = distance > 0 ? FlxEase.quadOut : FlxEase.quadIn;
+            FlxTween.cancelTweensOf(cinematicUpperBar);
+            FlxTween.cancelTweensOf(cinematicLowerBar);
+            FlxTween.tween(cinematicUpperBar, {y: targetUpperY}, Math.max(0.001, duration), {ease: ease});
+            FlxTween.tween(cinematicLowerBar, {y: targetLowerY}, Math.max(0.001, duration), {ease: ease});
+        }
+        return;
+    }
 
     // Match the original TooSlowStatic event and hide the animation when
     // its original sound finishes, respecting the flashing-lights preference.
