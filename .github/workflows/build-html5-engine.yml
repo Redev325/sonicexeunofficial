@@ -51,7 +51,7 @@ permissions:
 jobs:
   build-html5:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 75
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
@@ -86,6 +86,14 @@ jobs:
         uses: krdlab/setup-haxe@master
         with:
           haxe-version: "4.2.5"
+
+      - name: Cache Haxe libraries
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/haxelib
+            /home/runner/.cache/haxe
+          key: haxe-libs-ubuntu-24.04-haxe4.2.5-v1
 
       - name: Fetch open-source Psych Engine HTML5 base
         run: |
@@ -903,16 +911,17 @@ jobs:
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 engine/postIntro.mp4 | grep -q .
           ffprobe -v error -show_entries format=duration -of csv=p=0 engine/postIntro.mp4
 
-      - name: Losslessly optimize original custom-song preview videos
+      - name: Optimize custom-song preview videos in parallel
         run: |
           mkdir -p engine/sonicexe-soundtest-videos
-          for source in engine/sonicexe-soundtest-source/*.mp4; do
-            [ -f "$source" ] || continue
-            name="$(basename "$source")"
-            python3 patches/optimize_media_lossless.py --video "$source" "engine/sonicexe-soundtest-videos/$name" --audio none
-          done
+          find engine/sonicexe-soundtest-source -maxdepth 1 -type f -name '*.mp4' -print0 |
+            xargs -0 -r -n 1 -P 2 bash -c '
+              source="$1"
+              name="$(basename "$source")"
+              python3 patches/optimize_media_lossless.py --video "$source" "engine/sonicexe-soundtest-videos/$name" --audio none
+            ' _
           test -s engine/sonicexe-soundtest-videos/tripletrouble.mp4
-          echo "Prepared original custom-song preview videos without quality-reducing scaling or frame-rate changes."
+          echo "Prepared original custom-song preview videos with two parallel workers."
 
       - name: Apply original Sonic.EXE title and intro artwork
         run: |
@@ -1044,9 +1053,27 @@ jobs:
           print(f"Validated {len(files)} built-in achievement PNGs; ur_good.png is a valid image.")
           PY
 
-      - name: Losslessly recompress PNG and WebP game assets
+      - name: Validate imported image assets without re-encoding them
         run: |
-          python3 patches/optimize_media_lossless.py --images engine/assets
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+
+          root = Path("engine/assets")
+          files = [p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in {".png", ".webp"}]
+          invalid = []
+          for path in files:
+              try:
+                  with Image.open(path) as image:
+                      image.verify()
+              except Exception as error:
+                  invalid.append((path, str(error)))
+          if invalid:
+              for path, error in invalid[:30]:
+                  print(f"INVALID IMAGE: {path}: {error}")
+              raise SystemExit(f"Found {len(invalid)} invalid PNG/WebP assets.")
+          print(f"Verified {len(files)} PNG/WebP assets; skipped slow, optional lossless re-encoding.")
+          PY
 
       - name: Compile browser target
         working-directory: engine
