@@ -834,7 +834,14 @@ jobs:
           expulsion_shader_target="engine/assets/shared/data/expulsion/shaders.lua"
           test -s "$expulsion_shader_source"
           mkdir -p "$(dirname "$expulsion_shader_target")"
-          cp -f "$expulsion_shader_source" "$expulsion_shader_target"
+          # The asset importer may hard-link this file into engine/assets.
+          # In that case both paths already reference the same inode and cp exits
+          # with an error, even though the required shader is present.
+          if [ -e "$expulsion_shader_target" ] && [ "$expulsion_shader_source" -ef "$expulsion_shader_target" ]; then
+            echo "Expulsion shader is already present at the requested path (same file)."
+          else
+            cp -f "$expulsion_shader_source" "$expulsion_shader_target"
+          fi
           cmp -s "$expulsion_shader_source" "$expulsion_shader_target"
           echo "Verified source Expulsion shader asset: $expulsion_shader_target ($(stat -c%s "$expulsion_shader_target") bytes)."
 
