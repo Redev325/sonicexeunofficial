@@ -13,6 +13,7 @@ on:
       - "patches/apply_sonicexe_menu_music.py"
       - "patches/apply_menu_screen_uis.py"
       - "patches/apply_custom_options_ui.py"
+      - "patches/apply_botplay_option.py"
       - "patches/apply_loading_optimization.py"
       - "patches/apply_freeplay_virtualization.py"
       - "patches/apply_lazy_song_loading.py"
@@ -956,6 +957,10 @@ jobs:
           python3 patches/apply_sonic_transition.py engine/source/backend/MusicBeatState.hx engine/source/states/MainMenuState.hx engine/source/states/FreeplayState.hx engine/source/states/StoryMenuState.hx engine/source/states/CreditsState.hx
           python3 patches/apply_sonicexe_menu_music.py engine/source/states/PlayState.hx engine/source/substates/PauseSubState.hx
 
+      - name: Expose Botplay in gameplay and pause settings
+        run: |
+          python3 patches/apply_botplay_option.py engine/source/substates/PauseSubState.hx engine/source/options/GameplaySettingsSubState.hx engine/source/states/PlayState.hx engine/source/backend/ClientPrefs.hx
+
       - name: Apply Sonic.EXE layouts to Freeplay, Story Mode, Extras and Sound Test
         run: |
           python3 patches/apply_menu_screen_uis.py engine/source/states/FreeplayState.hx engine/source/states/StoryMenuState.hx engine/source/states/CreditsState.hx
@@ -1003,6 +1008,7 @@ jobs:
             patches/apply_runtime_diagnostics.py \
             patches/apply_sonicexe_menu_music.py \
             patches/apply_custom_options_ui.py \
+            patches/apply_botplay_option.py \
             patches/import_sonicexe_song_data.py \
             patches/import_sonicexe_expanded_content.py \
             patches/prepare_sonicexe_asset_checkout.py \
