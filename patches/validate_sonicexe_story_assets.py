@@ -1,90 +1,163 @@
 #!/usr/bin/env python3
-"""Fail the browser build if core Sonic.EXE songs have incomplete runtime dependencies."""
+"""Validate that Story Mode and the song catalogue use EXEUNOFFICIAL data/assets."""
 from pathlib import Path
-import json, sys
-ROOT=Path(sys.argv[1]) if len(sys.argv)>1 else Path("engine/assets")
-SONGS={
- "too-slow":{"chart":"too-slow-hard.json","stage":"too-slow","scripts":("modchart.lua","modchart.hx"),"event":"TooSlowFlashinShit"},
- "you-cant-run":{"chart":"you-cant-run-hard.json","stage":"cant-run-xd","types":("Static Note","Phantom Note")},
- "triple-trouble":{"chart":"triple-trouble-hard.json","stage":"trioStage","scripts":("triple-trouble.hx",),"types":("Static Note","Phantom Note")},
- "final-escape":{"chart":"final-escape-hard.json","stage":"final","scripts":("intro.lua","run.lua","run.hx"),"event":"runStage"},
+import json
+import re
+import sys
+
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("engine/assets")
+STORY_TITLES = {
+    "too-slow": "Too Slow",
+    "you-cant-run": "You Can't Run",
+    "triple-trouble": "Triple Trouble",
+    "final-escape": "Final Escape",
 }
-def fail(msg): raise SystemExit("Sonic.EXE song asset validation failed: "+msg)
-def req(p,what):
- if not p.is_file() or p.stat().st_size==0: fail(f"missing {what}: {p}")
-def read_song(slug,spec):
- p=ROOT/"shared"/"data"/slug/spec["chart"]; req(p,slug+" Hard chart")
- try: d=json.loads(p.read_text(encoding="utf-8-sig"))
- except Exception as e: fail(f"invalid chart {p}: {e}")
- s=d.get("song",d)
- if not isinstance(s,dict) or not isinstance(s.get("notes"),list) or not s["notes"]: fail(slug+" has no playable note sections")
- req(ROOT/"songs"/slug/"Inst.mp3",slug+" instrumental")
- if s.get("needsVoices",False): req(ROOT/"songs"/slug/"Voices.mp3",slug+" vocals")
- return s
-def names(s):
- out=[]
- for rec in s.get("events",[]) or []:
-  if isinstance(rec,list) and len(rec)>1 and isinstance(rec[1],list):
-   out += [str(x[0]) for x in rec[1] if isinstance(x,list) and x]
- # Older Psych charts encode timed events as negative-lane note entries.
- for section in s.get("notes",[]) or []:
-  for note in section.get("sectionNotes",[]) or []:
-   if isinstance(note,list) and len(note)>2 and isinstance(note[1],(int,float)) and note[1]<0:
-    out.append(str(note[2]))
- return out
-def types(s):
- out=set()
- for sec in s.get("notes",[]) or []:
-  for note in sec.get("sectionNotes",[]) or []:
-   if isinstance(note,list) and len(note)>3 and note[3]: out.add(str(note[3]))
- return out
-loaded={}
-for slug,spec in SONGS.items():
- s=read_song(slug,spec); loaded[slug]=s
- stage_path=ROOT/"shared"/"stages"/(spec["stage"]+".json"); req(stage_path,slug+" stage JSON")
- stage=json.loads(stage_path.read_text(encoding="utf-8-sig")); directory=str(stage.get("directory") or "")
- if directory=="encore":
-  img=ROOT/"week_assets"/"encore"/"images"
-  if not img.is_dir() or len([p for p in img.rglob("*") if p.is_file()])<20: fail(slug+" Encore backgrounds/asset folder is incomplete")
- elif directory=="exe":
-  img=ROOT/"exe"/"images"/"final escape"
-  for name in ("bg.png","exe line.png","checkpoint.png","ring.png"): req(img/name,slug+" background/object")
- else: fail(f"{slug} references missing/unexpected stage library '{directory}'")
- for script in spec.get("scripts",()): req(ROOT/"shared"/"data"/slug/script,slug+" script "+script)
- if spec.get("event") and spec["event"] not in names(s): fail(slug+" missing timed event "+spec["event"])
- for nt in spec.get("types",()):
-  if nt not in types(s): fail(slug+" missing special note type "+nt)
-for atlas in ("STATICNOTE_assets","PHANTOMNOTE_assets"):
- req(ROOT/"shared"/"images"/(atlas+".png"),atlas+" PNG")
- req(ROOT/"shared"/"images"/(atlas+".xml"),atlas+" XML")
-for char in ("ycr","TailsSoul","bf-run"):
- p=ROOT/"shared"/"characters"/(char+".json"); req(p,char+" character definition")
- c=json.loads(p.read_text(encoding="utf-8-sig"))
- if c.get("image"): req(ROOT/"shared"/"images"/(c["image"]+".png"),char+" sprite")
-req(ROOT/"shared"/"stages"/"trioStage.lua","Triple Trouble source stage script")
-req(ROOT/"shared"/"stages"/"final.lua","Final Escape source stage script")
-for stage_script in ("too-slow.hx","cant-run-xd.hx","trioStage.hx","final.hx"):
- req(ROOT/"shared"/"stages"/stage_script,"HTML5 stage implementation "+stage_script)
-for image in (
- "PolishedP1/bgEncore.png","PolishedP1/BGSky.png","PolishedP1/Grass.png",
- "Phase3/bgNormal.png","Phase3/bgXeno.png","Phase3/normal/TTTrees.png",
- "Phase3/normal/BackBush.png","Phase3/xeno/Grass.png","Phase3/xeno/BackTrees.png",
-):
- req(ROOT/"week_assets"/"encore"/"images"/image,"Encore background layer "+image)
-if len(names(loaded["final-escape"]))<5: fail("Final Escape events.json was not merged into its loaded chart")
-required_events={
- "you-cant-run":("TooSlowFlashinShit","RedVG","static","Genesis","Majin spin"),
- "triple-trouble":("startstatic","tailsjump","bgSpec","knuxjump","strum swap1","eggjump","strum swap2"),
- "final-escape":("Zaa","window_shake","runStage","exe attack"),
-}
-for slug, event_list in required_events.items():
- for event_name in event_list:
-  if event_name not in names(loaded[slug]): fail(f"{slug} chart is missing timed event '{event_name}'")
-req(ROOT/"shared"/"custom_events"/"SonicEXEEvents.hx","shared HTML5 event dispatcher")
-req(ROOT/"shared"/"custom_events"/"TooSlowFlashinShit.hx","Too Slow flash handler")
-req(ROOT/"shared"/"custom_events"/"sonicspook.hx","Too Slow scare handler")
-for note_type in ("Static Note","Phantom Note"):
- req(ROOT/"shared"/"custom_notetypes"/(note_type+".txt"),note_type+" note atlas mapping")
-print("Sonic.EXE story song assets validated:")
-for slug,s in loaded.items(): print(f"  {slug}: sections={len(s['notes'])} events={len(s.get('events',[]) or [])}")
-print("  Backgrounds, note atlases, character sprites, vocals and scripts are present.")
+DEFAULT_CHARACTERS = {"bf", "dad", "gf", "bf-pixel", "gf-pixel", "dad-pixel"}
+
+
+def fail(message: str) -> None:
+    raise SystemExit("EXEUNOFFICIAL asset validation failed: " + message)
+
+
+def require_file(path: Path, description: str) -> None:
+    if not path.is_file() or path.stat().st_size == 0:
+        fail(f"missing {description}: {path}")
+
+
+def read_json(path: Path, description: str):
+    require_file(path, description)
+    try:
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+    except Exception as exc:
+        fail(f"invalid {description} at {path}: {exc}")
+
+
+def format_song_path(value: str) -> str:
+    value = str(value).replace(" ", "-")
+    value = re.sub(r"[~&\\;:<>#]", "-", value)
+    value = re.sub(r"[.,'\"%?!]", "", value)
+    return value.lower()
+
+
+manifest_path = ROOT / "shared/data/sonicexe-song-source-manifest.json"
+manifest = read_json(manifest_path, "song source manifest")
+if manifest.get("source_repository") != "Wolfie1985yt/EXEUNOFFICIAL":
+    fail("song source manifest does not identify Wolfie1985yt/EXEUNOFFICIAL")
+songs = manifest.get("songs")
+if not isinstance(songs, dict) or not songs:
+    fail("song source manifest has no imported songs")
+
+week_root = ROOT / "shared/weeks"
+week_list_path = week_root / "weekList.txt"
+require_file(week_list_path, "week catalogue")
+week_ids = [
+    line.strip()
+    for line in week_list_path.read_text(encoding="utf-8-sig").splitlines()
+    if line.strip()
+]
+if not week_ids or week_ids[0] != "sonicexe-story":
+    fail("the unofficial Sonic.EXE Story week is not the first week in the catalogue")
+if "others" not in week_ids:
+    fail("the Freeplay Others category is missing")
+
+story_week = read_json(week_root / "sonicexe-story.json", "unofficial Story Mode week")
+story_rows = story_week.get("songs")
+expected_titles = list(STORY_TITLES.values())
+actual_titles = [str(row[0]) for row in story_rows if isinstance(row, list) and row]
+if actual_titles != expected_titles:
+    fail(f"Story Mode chapters are not the four official unofficial charts in order: {actual_titles!r}")
+
+others_week = read_json(week_root / "others.json", "unofficial Freeplay Others week")
+others_rows = others_week.get("songs")
+if not isinstance(others_rows, list) or not others_rows:
+    fail("Freeplay Others has no songs")
+
+# Every catalogue entry must resolve to a chart and instrumental imported from
+# the unofficial repository. This catches accidentally reintroduced Restored data.
+validated = 0
+for output_slug, source in songs.items():
+    chart_path = ROOT / "shared/data" / output_slug / f"{output_slug}-hard.json"
+    chart_data = read_json(chart_path, f"unofficial chart for {output_slug}")
+    chart = chart_data.get("song", chart_data) if isinstance(chart_data, dict) else {}
+    if not isinstance(chart, dict) or not isinstance(chart.get("notes"), list) or not chart["notes"]:
+        fail(f"{output_slug} has no playable note sections")
+
+    require_file(ROOT / "songs" / output_slug / "Inst.mp3", f"unofficial instrumental for {output_slug}")
+    if chart.get("needsVoices"):
+        require_file(ROOT / "songs" / output_slug / "Voices.mp3", f"unofficial vocals for {output_slug}")
+
+    chart_source = str(source.get("source_chart", ""))
+    audio_source = str(source.get("source_instrumental", ""))
+    if not chart_source.startswith(("embedded_contents_file/", "contents_file/")):
+        fail(f"{output_slug} chart source is not an EXEUNOFFICIAL content-pack path")
+    if not audio_source.startswith(("embedded_contents_file/", "contents_file/")):
+        fail(f"{output_slug} audio source is not an EXEUNOFFICIAL content-pack path")
+    if not source.get("pack"):
+        fail(f"{output_slug} has no originating unofficial content pack")
+    validated += 1
+
+for song_slug in STORY_TITLES:
+    source = songs.get(song_slug)
+    if not isinstance(source, dict) or source.get("pack", "").casefold() != "story mode":
+        fail(f"{song_slug} is not sourced from the official EXEUNOFFICIAL STORY MODE pack")
+    if not str(source.get("source_chart", "")).startswith(
+        f"embedded_contents_file/STORY MODE/data/{song_slug}/"
+    ):
+        fail(f"{song_slug} is not using the unofficial Story Mode chart")
+    if not str(source.get("source_instrumental", "")).startswith(
+        f"contents_file/STORY MODE/songs/{song_slug}/"
+    ):
+        fail(f"{song_slug} is not using the unofficial Story Mode instrumental")
+
+    chart_path = ROOT / "shared/data" / song_slug / f"{song_slug}-hard.json"
+    chart_data = read_json(chart_path, f"unofficial Story Mode chart {song_slug}")
+    chart = chart_data.get("song", chart_data)
+    stage_name = str(chart.get("stage") or "").strip()
+    if not stage_name:
+        fail(f"{song_slug} chart has no mapped stage")
+    stage_path = ROOT / "shared/stages" / f"{stage_name}.json"
+    stage = read_json(stage_path, f"unofficial Story Mode stage for {song_slug}")
+    directory = str(stage.get("directory") or "").strip()
+    if directory != "story-mode":
+        fail(f"{song_slug} is not using its own story-mode stage asset library: {directory!r}")
+
+    pack_root = ROOT / "week_assets" / directory
+    if not (pack_root / "characters").is_dir() or not (pack_root / "images").is_dir():
+        fail(f"{song_slug} is missing its unofficial Story Mode character/image library")
+
+    for key in ("player1", "player2", "player3", "gfVersion"):
+        character_id = str(chart.get(key) or "").strip()
+        if not character_id or character_id.casefold() in {"null", "none"}:
+            continue
+        if character_id.casefold() in DEFAULT_CHARACTERS:
+            continue
+        character_path = pack_root / "characters" / f"{character_id}.json"
+        character = read_json(character_path, f"unofficial character definition {character_id}")
+        image_key = str(character.get("image") or "").strip().replace("\\", "/")
+        if image_key:
+            image_base = pack_root / "images" / image_key
+            candidates = [
+                image_base.with_suffix(".png"),
+                image_base.with_suffix(".xml"),
+                image_base / "spritemap1.png",
+                image_base / "spritemap1.json",
+                image_base / "Animation.json",
+            ]
+            if not any(candidate.is_file() and candidate.stat().st_size for candidate in candidates):
+                fail(f"{song_slug} character {character_id} is missing its unofficial atlas: {image_key}")
+
+    # If the source pack supplies a sidecar events.json, its events must also
+    # exist in the chart loaded by Psych Engine.
+    sidecar_path = ROOT / "shared/data" / song_slug / "events.json"
+    if sidecar_path.is_file():
+        sidecar = read_json(sidecar_path, f"{song_slug} event sidecar")
+        sidecar_song = sidecar.get("song", sidecar) if isinstance(sidecar, dict) else {}
+        sidecar_events = sidecar_song.get("events", []) if isinstance(sidecar_song, dict) else []
+        merged_events = chart.get("events", [])
+        if sidecar_events and (not isinstance(merged_events, list) or len(merged_events) < len(sidecar_events)):
+            fail(f"{song_slug} chart is missing events from its unofficial events.json")
+
+print(
+    f"Validated {validated} songs from EXEUNOFFICIAL, including all four official Story Mode charts."
+)
+print("Verified official Story Mode chart/audio paths, mapped stages, character definitions and sprite atlases.")
