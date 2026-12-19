@@ -84,7 +84,7 @@ def main() -> None:
         raise SystemExit(f"Expected original Story Mode event script is missing: {split_screen}")
     source = split_screen.read_text(encoding="utf-8-sig")
     old_iterator = re.compile(
-        r"for \\(shit in (?:game\\.members|PlayState\\.instance\\.members\\.copy\\(\\))\\)\\s*\\{"
+        r"for \(shit in (?:game\.members|PlayState\.instance\.members\.copy\(\))\)\s*\{"
     )
     replacement = """var splitScreenMembers = PlayState.instance.members;
     for (memberIndex in 0...splitScreenMembers.length)
