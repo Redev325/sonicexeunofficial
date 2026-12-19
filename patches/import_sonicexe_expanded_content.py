@@ -536,6 +536,23 @@ def copy_pack_runtime_data(source_root: Path, output_assets: Path, pack: str,
         for key in ("player1", "player2", "player3", "gfVersion")
         if str(chart.get(key, "")).strip()
     }
+    # Story Mode changes opponents from chart events as well as inside stage
+    # scripts. Those event-only characters (for example Too Slow's "im god")
+    # must be copied with their original JSON definition and atlas dependency.
+    for event_row in chart.get("events", []):
+        if not isinstance(event_row, list) or len(event_row) < 2:
+            continue
+        event_list = event_row[1]
+        if not isinstance(event_list, list):
+            continue
+        for event in event_list:
+            if not isinstance(event, list) or len(event) < 3:
+                continue
+            if str(event[0]).strip().casefold() != "change character":
+                continue
+            character_id = str(event[2] or "").strip()
+            if character_id and character_id.casefold() not in {"null", "none"}:
+                characters.add(character_id)
     # Some stages switch to alternate opponents that are not the chart's
     # initial player1/player2. Import their original JSON definitions and
     # scripts too, rather than letting Psych silently keep the first character.
@@ -766,25 +783,9 @@ def main() -> None:
 
         chart["song"] = display_name
 
-        # This Story Mode source pack encodes its character-side ownership
-        # opposite to the HTML5 Psych Engine chart-side convention. Keep every
-        # note timestamp, lane, sustain, and event intact; invert only the
-        # section ownership flag so BF (player1) and the EXE opponent (player2)
-        # receive their intended sides in this runtime.
-        if pack.casefold() == "story mode" and slug in STORY_MODE_TITLES:
-            swapped_sections = 0
-            for section in chart.get("notes", []):
-                if isinstance(section, dict) and isinstance(section.get("mustHitSection"), bool):
-                    section["mustHitSection"] = not section["mustHitSection"]
-                    swapped_sections += 1
-            if swapped_sections == 0:
-                raise SystemExit(
-                    f"Story Mode note-side correction found no section flags in {pack}/{slug}."
-                )
-            print(
-                f"  {display_name}: corrected player/opponent section ownership "
-                f"for {swapped_sections} chart sections (note timing and lanes unchanged)."
-            )
+        # Preserve source mustHitSection flags. These charts already use Psych's
+        # standard convention: lane values 0-3 follow the section owner, while
+        # lanes 4-7 belong to the opposite side in PlayState.generateSong().
 
         # Preserve the actual EXE pack characters, stage, note events, BPM, speed,
         # and chart note lanes. Do not replace them with generic BF/Dad/stage data.

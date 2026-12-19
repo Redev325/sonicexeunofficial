@@ -12,6 +12,8 @@ var tooSlowWaveX:Bool = false;
 var tooSlowWaveY:Bool = false;
 var tooSlowWaveIntensity:Float = 0.2;
 var tooSlowWaveSpeed:Float = 250;
+var tooSlowDialogue:FlxSprite;
+var tooSlowGodLyrics:FlxSprite;
 
 function onCreatePost():Void {
     tooSlowBaseX = [];
@@ -54,6 +56,41 @@ function onCreatePost():Void {
     redGraphicGameBlendADD.alpha = 0;
     game.add(redGraphicGameBlendADD);
     setVar("RedGraphicGameBlendADD", redGraphicGameBlendADD);
+
+    // Original Too Slow dialogue/lyric atlases used by the source lyrics.lua.
+    tooSlowDialogue = new FlxSprite();
+    tooSlowDialogue.frames = Paths.getSparrowAtlas("slow/dialogue");
+    tooSlowDialogue.animation.addByPrefix("idle", "idle", 25, false);
+    tooSlowDialogue.animation.play("idle", true);
+    tooSlowDialogue.scale.set(5, 5);
+    tooSlowDialogue.updateHitbox();
+    tooSlowDialogue.screenCenter();
+    tooSlowDialogue.x -= 25;
+    tooSlowDialogue.y -= 90;
+    tooSlowDialogue.antialiasing = false;
+    tooSlowDialogue.cameras = [game.camOther];
+    tooSlowDialogue.visible = false;
+    game.add(tooSlowDialogue);
+
+    tooSlowGodLyrics = new FlxSprite(0, FlxG.height * (ClientPrefs.data.downScroll ? 0.6 : 0.2));
+    tooSlowGodLyrics.frames = Paths.getSparrowAtlas("slow/lyricgod");
+    tooSlowGodLyrics.animation.addByPrefix("i", "i", 0, false);
+    tooSlowGodLyrics.animation.addByPrefix("am", "am", 0, false);
+    tooSlowGodLyrics.animation.addByPrefix("god", "god", 0, false);
+    tooSlowGodLyrics.animation.play("god", true);
+    tooSlowGodLyrics.screenCenter(FlxAxes.X);
+    tooSlowGodLyrics.cameras = [game.camOther];
+    tooSlowGodLyrics.visible = false;
+    game.add(tooSlowGodLyrics);
+}
+
+function onCountdownStarted():Void {
+    if (game.strumLineNotes == null) return;
+    var hiddenY:Float = ClientPrefs.data.downScroll ? 800 : -400;
+    for (strumIndex in 0...game.strumLineNotes.members.length) {
+        var strum = game.strumLineNotes.members[strumIndex];
+        if (strum != null) strum.y = hiddenY;
+    }
 }
 
 function onSongStart():Void {
@@ -69,18 +106,82 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
     var argument = Std.string(value2);
 
     switch (mode) {
+        case "tweenObject":
+            var values = argument.split(",");
+            if (values.length >= 3) {
+                var objectName = StringTools.trim(values[0]);
+                var targetAlpha = Std.parseFloat(StringTools.trim(values[1]));
+                var duration = Std.parseFloat(StringTools.trim(values[2]));
+                var target:Dynamic = null;
+                switch (objectName) {
+                    case "camHUD": target = game.camHUD;
+                    case "BlackGraphicGame": target = blackGraphicGame;
+                    case "BlackGraphicBehind": target = blackGraphicBehind;
+                    case "RedGraphicGameBlendADD": target = redGraphicGameBlendADD;
+                    default: target = getVar(objectName);
+                }
+                if (target != null && !Math.isNaN(targetAlpha) && !Math.isNaN(duration)) {
+                    FlxTween.cancelTweensOf(target);
+                    FlxTween.tween(target, {alpha: targetAlpha}, Math.max(0.001, duration));
+                }
+            }
         case "darkBG":
             var darken = argument == "true";
             if (blackGraphicBehind != null) {
                 FlxTween.cancelTweensOf(blackGraphicBehind);
                 FlxTween.tween(blackGraphicBehind, {alpha: darken ? 0.7 : 0}, darken ? 0.9 : 0.5);
             }
-            for (spriteName in ["b1_front", "ojos_tails", "eggman"]) {
+            var frontSpriteNames:Array<String> = ["b1_front", "ojos_tails", "eggman"];
+            for (spriteIndex in 0...frontSpriteNames.length) {
+                var spriteName:String = frontSpriteNames[spriteIndex];
                 var sprite:Dynamic = getVar(spriteName);
                 if (sprite != null) {
                     FlxTween.cancelTweensOf(sprite);
                     FlxTween.tween(sprite, {alpha: darken ? 0.4 : 1}, darken ? 0.9 : 0.5);
                 }
+            }
+        case "revealNotes":
+            var playerSide:Bool = argument == "player";
+            var noteGroup:Dynamic = playerSide ? game.playerStrums : game.opponentStrums;
+            for (noteIndex in 0...4) {
+                if (noteIndex >= noteGroup.members.length) break;
+                var strum = noteGroup.members[noteIndex];
+                var baseIndex:Int = playerSide ? noteIndex + 4 : noteIndex;
+                if (strum != null && baseIndex < tooSlowBaseY.length) {
+                    FlxTween.cancelTweensOf(strum);
+                    FlxTween.tween(strum, {y: tooSlowBaseY[baseIndex]}, 2.6 + noteIndex * 0.1, {ease: FlxEase.smootherStepOut});
+                }
+            }
+        case "revealHUD":
+            if (game.iconP1 != null) game.iconP1.alpha = 1;
+            if (game.iconP2 != null) game.iconP2.alpha = 1;
+            if (game.healthBar != null) game.healthBar.alpha = 1;
+            if (game.healthBarBG != null) game.healthBarBG.alpha = 1;
+            if (game.scoreTxt != null) game.scoreTxt.alpha = 1;
+        case "tooslowlyric":
+            switch (argument) {
+                case "xd":
+                    if (tooSlowDialogue != null) {
+                        tooSlowDialogue.visible = true;
+                        tooSlowDialogue.alpha = 1;
+                        tooSlowDialogue.animation.play("idle", true);
+                    }
+                case "i":
+                    if (tooSlowDialogue != null) tooSlowDialogue.visible = false;
+                    if (tooSlowGodLyrics != null) {
+                        FlxTween.cancelTweensOf(tooSlowGodLyrics);
+                        tooSlowGodLyrics.visible = true;
+                        tooSlowGodLyrics.alpha = 1;
+                        tooSlowGodLyrics.animation.play("i", true);
+                    }
+                case "am", "god":
+                    if (tooSlowGodLyrics != null) tooSlowGodLyrics.animation.play(argument, true);
+                case "endlyrics":
+                    if (tooSlowGodLyrics != null) {
+                        FlxTween.cancelTweensOf(tooSlowGodLyrics);
+                        FlxTween.tween(tooSlowGodLyrics, {alpha: 0}, Conductor.crochet / 250 / game.playbackRate);
+                    }
+                default:
             }
         case "redGraphicTween":
             var showRed = argument == "true";
@@ -122,15 +223,18 @@ function onUpdate(elapsed:Float):Void {
         if (strum == null) continue;
         var x:Float = tooSlowBaseX[i];
         var y:Float = tooSlowBaseY[i];
-        if (step >= 789 && step < 923) y += 5 * Math.sin((beat + i * 0.25) * Math.PI);
-        if (step >= 924 && step < 1048) y -= 5 * Math.sin((beat + i * 0.25) * Math.PI);
-        if (step >= 1049 && step < 1176) x += 2 * Math.sin((beat + i * 0.25) * Math.PI);
-        if (step >= 1177 && step < 1959) x -= 6 * Math.sin((beat + i * 0.25) * Math.PI);
+        var stepMotion:Bool = false;
+        if (step >= 789 && step < 923) { y += 5 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
+        if (step >= 924 && step < 1048) { y -= 5 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
+        if (step >= 1049 && step < 1176) { x += 2 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
+        if (step >= 1177 && step < 1959) { x -= 6 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
 
         if (tooSlowWaveX) x += Math.cos(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
         if (tooSlowWaveY) y += Math.sin(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
-        strum.x = x;
-        strum.y = y;
+        if (stepMotion || tooSlowWaveX || tooSlowWaveY) {
+            strum.x = x;
+            strum.y = y;
+        }
     }
     if ((step >= 760 && step < 786) || (step >= 1392 && step < 1428)) {
         game.camGame.zoom = FlxMath.lerp(game.camGame.zoom, 1.2, Math.min(1, elapsed * 8));

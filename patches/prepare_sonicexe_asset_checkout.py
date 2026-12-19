@@ -323,6 +323,42 @@ def main() -> None:
         for char_id in (chart.get("player1"), chart.get("player2"), chart.get("player3"), chart.get("gfVersion")):
             add_character_dependency(pack, str(char_id or ""))
 
+        # Character swaps can exist only in the sibling events.json file. Scan
+        # both embedded and ordinary source trees before constructing the asset
+        # manifest, otherwise the character JSON/FlxAnimate atlas is omitted.
+        event_sources = [chart.get("events", [])]
+        for event_branch in ("embedded_contents_file", "contents_file"):
+            sidecar = root / event_branch / pack / "data" / slug / "events.json"
+            if not sidecar.is_file():
+                continue
+            try:
+                sidecar_data = json.loads(sidecar.read_text(encoding="utf-8-sig"))
+            except Exception as exc:
+                raise SystemExit(f"Could not parse event sidecar {sidecar}: {exc}")
+            sidecar_song = sidecar_data.get("song", sidecar_data) if isinstance(sidecar_data, dict) else {}
+            if isinstance(sidecar_song, dict):
+                event_sources.append(sidecar_song.get("events", []))
+
+        event_characters = set()
+        for event_source in event_sources:
+            if not isinstance(event_source, list):
+                continue
+            for event_row in event_source:
+                if not isinstance(event_row, list) or len(event_row) < 2:
+                    continue
+                event_list = event_row[1]
+                if not isinstance(event_list, list):
+                    continue
+                for event in event_list:
+                    if not isinstance(event, list) or len(event) < 3:
+                        continue
+                    if str(event[0]).strip().casefold() != "change character":
+                        continue
+                    character_id = str(event[2] or "").strip()
+                    if character_id and character_id.casefold() not in {"null", "none"}:
+                        event_characters.add(character_id)
+        for character_id in sorted(event_characters, key=str.casefold):
+            add_character_dependency(pack, character_id, required=True)
 
         stage = str(chart.get("stage") or "").strip()
         if stage:
