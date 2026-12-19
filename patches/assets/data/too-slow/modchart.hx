@@ -78,7 +78,7 @@ function onCreatePost():Void {
     tooSlowGodLyrics.animation.addByPrefix("am", "am", 0, false);
     tooSlowGodLyrics.animation.addByPrefix("god", "god", 0, false);
     tooSlowGodLyrics.animation.play("god", true);
-    tooSlowGodLyrics.screenCenter(FlxAxes.X);
+    tooSlowGodLyrics.x = (FlxG.width - tooSlowGodLyrics.width) / 2;
     tooSlowGodLyrics.cameras = [game.camOther];
     tooSlowGodLyrics.visible = false;
     game.add(tooSlowGodLyrics);
@@ -100,10 +100,39 @@ function onSongStart():Void {
 }
 
 function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic):Void {
-    if (Std.string(name) != "tooSlowEvents") return;
-
+    var eventName = Std.string(name);
     var mode = Std.string(value1);
     var argument = Std.string(value2);
+
+    // The source lyrics.lua listens for a separate tooslowlyric event.
+    if (eventName == "tooslowlyric") {
+        switch (argument) {
+            case "xd":
+                if (tooSlowDialogue != null) {
+                    tooSlowDialogue.visible = true;
+                    tooSlowDialogue.alpha = 1;
+                    tooSlowDialogue.animation.play("idle", true);
+                }
+            case "i":
+                if (tooSlowDialogue != null) tooSlowDialogue.visible = false;
+                if (tooSlowGodLyrics != null) {
+                    FlxTween.cancelTweensOf(tooSlowGodLyrics);
+                    tooSlowGodLyrics.visible = true;
+                    tooSlowGodLyrics.alpha = 1;
+                    tooSlowGodLyrics.animation.play("i", true);
+                }
+            case "am", "god":
+                if (tooSlowGodLyrics != null) tooSlowGodLyrics.animation.play(argument, true);
+            case "endlyrics":
+                if (tooSlowGodLyrics != null) {
+                    FlxTween.cancelTweensOf(tooSlowGodLyrics);
+                    FlxTween.tween(tooSlowGodLyrics, {alpha: 0}, Conductor.crochet / 250 / game.playbackRate);
+                }
+            default:
+        }
+        return;
+    }
+    if (eventName != "tooSlowEvents") return;
 
     switch (mode) {
         case "tweenObject":
@@ -158,31 +187,6 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
             if (game.healthBar != null) game.healthBar.alpha = 1;
             if (game.healthBarBG != null) game.healthBarBG.alpha = 1;
             if (game.scoreTxt != null) game.scoreTxt.alpha = 1;
-        case "tooslowlyric":
-            switch (argument) {
-                case "xd":
-                    if (tooSlowDialogue != null) {
-                        tooSlowDialogue.visible = true;
-                        tooSlowDialogue.alpha = 1;
-                        tooSlowDialogue.animation.play("idle", true);
-                    }
-                case "i":
-                    if (tooSlowDialogue != null) tooSlowDialogue.visible = false;
-                    if (tooSlowGodLyrics != null) {
-                        FlxTween.cancelTweensOf(tooSlowGodLyrics);
-                        tooSlowGodLyrics.visible = true;
-                        tooSlowGodLyrics.alpha = 1;
-                        tooSlowGodLyrics.animation.play("i", true);
-                    }
-                case "am", "god":
-                    if (tooSlowGodLyrics != null) tooSlowGodLyrics.animation.play(argument, true);
-                case "endlyrics":
-                    if (tooSlowGodLyrics != null) {
-                        FlxTween.cancelTweensOf(tooSlowGodLyrics);
-                        FlxTween.tween(tooSlowGodLyrics, {alpha: 0}, Conductor.crochet / 250 / game.playbackRate);
-                    }
-                default:
-            }
         case "redGraphicTween":
             var showRed = argument == "true";
             if (redGraphicGameBlendADD != null) {

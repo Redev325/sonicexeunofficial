@@ -358,7 +358,11 @@ def main() -> None:
                     if character_id and character_id.casefold() not in {"null", "none"}:
                         event_characters.add(character_id)
         for character_id in sorted(event_characters, key=str.casefold):
-            add_character_dependency(pack, character_id, required=True)
+            add_character_dependency(
+                pack,
+                character_id,
+                required=(pack.casefold() == "story mode"),
+            )
 
         stage = str(chart.get("stage") or "").strip()
         if stage:
