@@ -76,8 +76,14 @@ for week_id in week_ids:
         seen_songs.add(slug)
 
         chart_file = ROOT / "shared/data" / slug / f"{slug}-hard.json"
+        event_sidecar = ROOT / "shared/data" / slug / "events.json"
         audio_dir = ROOT / "songs" / slug
         instrumental = audio_dir / "Inst.mp3"
+        if event_sidecar.exists():
+            fail(
+                f"source events sidecar must be merged into the Hard chart, not published "
+                f"as a second chart: {event_sidecar}"
+            )
         require_file(chart_file, f"Hard chart for '{title}'")
         require_file(instrumental, f"HTML5 instrumental for '{title}'")
         try:
