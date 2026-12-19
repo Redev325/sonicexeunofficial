@@ -204,7 +204,6 @@ class WebVideoCutscene
 VIDEO_SPRITE = r'''package objects;
 
 #if web
-import flixel.FlxCamera;
 import flixel.group.FlxSpriteGroup;
 import backend.Conductor;
 import flixel.util.FlxTimer;
@@ -217,7 +216,6 @@ import cutscenes.WebVideoCutscene;
  */
 class VideoSprite extends FlxSpriteGroup
 {
-    public var camera:FlxCamera;
     public var autoDestroyOnComplete:Bool = true;
     public var canSkip:Bool = true;
     public var skipNeed:Float = 1.5;
