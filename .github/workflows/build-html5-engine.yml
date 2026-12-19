@@ -27,6 +27,7 @@ on:
       - "patches/import_sonicexe_expanded_content.py"
       - "patches/prepare_sonicexe_asset_checkout.py"
       - "patches/apply_pack_song_script_resolution.py"
+      - "patches/apply_unofficial_rating_preset.py"
       - "patches/apply_html5_song_script_loading.py"
       - "patches/apply_html5_video_support.py"
       - "patches/optimize_media_lossless.py"
@@ -975,6 +976,8 @@ jobs:
 
       - name: Resolve EXE pack-specific chart scripts
         run: python3 patches/apply_pack_song_script_resolution.py engine/source/states/PlayState.hx
+      - name: Apply EXEUNOFFICIAL judgement and combo ratings
+        run: python3 patches/apply_unofficial_rating_preset.py engine/source/backend/Rating.hx engine/source/objects/Note.hx engine/source/states/PlayState.hx
 
       - name: Load embedded song HScript files on HTML5
         run: python3 patches/apply_html5_song_script_loading.py engine/source/states/PlayState.hx
@@ -997,6 +1000,7 @@ jobs:
             patches/import_sonicexe_expanded_content.py \
             patches/prepare_sonicexe_asset_checkout.py \
             patches/apply_pack_song_script_resolution.py \
+            patches/apply_unofficial_rating_preset.py \
             patches/apply_html5_song_script_loading.py \
             patches/apply_html5_video_support.py \
             patches/optimize_media_lossless.py \
