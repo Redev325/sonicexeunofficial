@@ -46,7 +46,31 @@ jobs:
           GH_REPO: ${{ github.repository }}
           SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            MAIN_SHA="$(gh api "repos/$GH_REPO/commits/main" --jq '.sha')"
+            LATEST_SUCCESS="$(gh run list --repo "$GH_REPO" --workflow "Build HTML5 engine base" --branch main --status success --limit 1 --json databaseId,headSha)"
+            SOURCE_RUN_ID="$(jq -r '.[0].databaseId // empty' <<< "$LATEST_SUCCESS")"
+            SOURCE_SHA="$(jq -r '.[0].headSha // empty' <<< "$LATEST_SUCCESS")"
+            if [[ -z "$SOURCE_RUN_ID" || -z "$SOURCE_SHA" ]]; then
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              echo "No successful HTML5 build is available yet; the matching workflow_run event will deploy it."
+              exit 0
+            fi
+            if [[ "$SOURCE_SHA" != "$MAIN_SHA" ]]; then
+              COMPARISON="$(gh api "repos/$GH_REPO/compare/$SOURCE_SHA...$MAIN_SHA")"
+              STATUS="$(jq -r '.status' <<< "$COMPARISON")"
+              UNRELATED="$(jq -r '.files[].filename' <<< "$COMPARISON" | grep -vxF '.github/workflows/deploy-html5-menu.yml' || true)"
+              if [[ "$STATUS" != "ahead" || -n "$UNRELATED" ]]; then
+                echo "deploy=false" >> "$GITHUB_OUTPUT"
+                echo "Skipping stale build $SOURCE_SHA; main is $MAIN_SHA (compare=$STATUS)."
+                if [[ -n "$UNRELATED" ]]; then printf '%s\\n' "$UNRELATED"; fi
+                echo "The matching successful engine-build event will handle deployment."
+                exit 0
+              fi
+              echo "Allowing build $SOURCE_SHA; the only newer main commit changes deploy-html5-menu.yml."
+            fi
+            echo "source_run_id=$SOURCE_RUN_ID" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == "workflow_run" ]]; then
             MAIN_SHA="$(gh api "repos/$GH_REPO/commits/main" --jq '.sha')"
             if [[ "$SOURCE_SHA" != "$MAIN_SHA" ]]; then
               COMPARISON="$(gh api "repos/$GH_REPO/compare/$SOURCE_SHA...$MAIN_SHA")"
@@ -58,7 +82,7 @@ jobs:
               if [[ "$STATUS" != "ahead" || -n "$UNRELATED" ]]; then
                 echo "deploy=false" >> "$GITHUB_OUTPUT"
                 echo "Skipping stale build $SOURCE_SHA; main is $MAIN_SHA (compare=$STATUS)."
-                if [[ -n "$UNRELATED" ]]; then printf '%s\n' "$UNRELATED"; fi
+                if [[ -n "$UNRELATED" ]]; then printf '%s\\n' "$UNRELATED"; fi
                 exit 0
               fi
               echo "Allowing build $SOURCE_SHA; the only newer main commit changes deploy-html5-menu.yml."
@@ -71,11 +95,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          SOURCE_RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
+          SOURCE_RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id || steps.freshness.outputs.source_run_id }}
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            SOURCE_RUN_ID="$(gh run list --repo "$GH_REPO" --workflow "Build HTML5 engine base" --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
-          fi
           test -n "$SOURCE_RUN_ID"
           echo "Deploying successful HTML5 build run: $SOURCE_RUN_ID"
           mkdir -p site
@@ -98,8 +119,8 @@ jobs:
             "site/assets/shared/data/final-escape/final-escape-hard.json"
 
             # These are the actual EXEUNOFFICIAL stage-library paths. Each pack
-            # is exported as assets/stage_assets_<pack>/<pack>/..., not under
-            # the old assets/<pack>/ or assets/week_assets/<pack>/ paths.
+            # is exported as assets/stage_assets_<pack>/assets/<pack>/...
+            # because OpenFL renames each pack's asset root to "assets".
             "site/assets/stage_assets_story_mode/assets/story-mode/images/characters/luis.png"
             "site/assets/stage_assets_story_mode/assets/story-mode/images/characters/luis.xml"
             "site/assets/stage_assets_sunky/assets/sunky/images/characters/Sunky.png"
