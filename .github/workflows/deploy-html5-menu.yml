@@ -87,46 +87,82 @@ jobs:
           # endless-og/shared-x/sunker paths came from the retired Restored
           # asset layout and are not part of this pack-based build.
           required_files=(
-            site/assets/shared/data/sonicexe-song-source-manifest.json
-            site/assets/shared/weeks/sonicexe-story.json
-            site/assets/shared/weeks/weekList.txt
-            site/manifest/stage_assets_story_mode.json
-            site/manifest/stage_assets_sunky.json
-            site/assets/shared/data/too-slow/too-slow-hard.json
-            site/assets/shared/data/you-cant-run/you-cant-run-hard.json
-            site/assets/shared/data/triple-trouble/triple-trouble-hard.json
-            site/assets/shared/data/final-escape/final-escape-hard.json
-            site/assets/story-mode/images/characters/luis.png
-            site/assets/story-mode/images/characters/luis.xml
-            site/assets/sunky/images/characters/Sunky.png
-            site/assets/sunky/images/characters/Sunky.xml
-            site/assets/shared/images/achievements/ur_good.png
-            site/assets/shared/images/pixelUI/noteSkins/NOTE_assets-future.png
-            site/assets/shared/images/pixelUI/noteSkins/NOTE_assetsENDS-future.png
-            site/assets/shared/characters/bf.json
-            site/assets/shared/characters/gf.json
-            site/assets/shared/images/characters/bfUnofficial/Animation.json
-            site/assets/shared/images/characters/bfUnofficial/spritemap1.json
-            site/assets/shared/images/characters/bfUnofficial/spritemap1.png
-            site/assets/shared/images/characters/unofficialGF/Animation.json
-            site/assets/shared/images/characters/unofficialGF/spritemap1.json
-            site/assets/shared/images/characters/unofficialGF/spritemap1.png
-            site/assets/week_assets/story-mode/characters/bf-intro.json
-            site/assets/week_assets/story-mode/characters/gf parada.json
-            site/assets/week_assets/story-mode/images/characters/bffirstfe.png
-            site/assets/week_assets/story-mode/images/characters/bffirstfe.xml
-            site/assets/week_assets/story-mode/images/characters/gf yrc.png
-            site/assets/week_assets/story-mode/images/characters/gf yrc.xml
-            site/assets/shared/custom_events/TooSlowFlashinShit.hx
-            site/assets/shared/custom_events/SonicEXEEvents.hx
-            site/assets/shared/custom_events/sonicspook.hx
+            "site/assets/shared/data/sonicexe-song-source-manifest.json"
+            "site/assets/shared/weeks/sonicexe-story.json"
+            "site/assets/shared/weeks/weekList.txt"
+            "site/manifest/stage_assets_story_mode.json"
+            "site/manifest/stage_assets_sunky.json"
+            "site/assets/shared/data/too-slow/too-slow-hard.json"
+            "site/assets/shared/data/you-cant-run/you-cant-run-hard.json"
+            "site/assets/shared/data/triple-trouble/triple-trouble-hard.json"
+            "site/assets/shared/data/final-escape/final-escape-hard.json"
+
+            # These are the actual EXEUNOFFICIAL stage-library paths. Each pack
+            # is exported as assets/stage_assets_<pack>/<pack>/..., not under
+            # the old assets/<pack>/ or assets/week_assets/<pack>/ paths.
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/luis.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/luis.xml"
+            "site/assets/stage_assets_sunky/sunky/images/characters/Sunky.png"
+            "site/assets/stage_assets_sunky/sunky/images/characters/Sunky.xml"
+
+            # Default characters and atlases imported from EXEUNOFFICIAL.
+            "site/assets/shared/characters/bf.json"
+            "site/assets/shared/characters/gf.json"
+            "site/assets/shared/images/characters/bfUnofficial/Animation.json"
+            "site/assets/shared/images/characters/bfUnofficial/spritemap1.json"
+            "site/assets/shared/images/characters/bfUnofficial/spritemap1.png"
+            "site/assets/shared/images/characters/unofficialGF/Animation.json"
+            "site/assets/shared/images/characters/unofficialGF/spritemap1.json"
+            "site/assets/shared/images/characters/unofficialGF/spritemap1.png"
+
+            # Story Mode's original character configs and their converted atlas
+            # files are packaged in the Story Mode stage library.
+            "site/assets/stage_assets_story_mode/story-mode/characters/bf-intro.json"
+            "site/assets/stage_assets_story_mode/story-mode/characters/gf parada.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/bffirstfe.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/bffirstfe.xml"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/gf yrc.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/gf yrc.xml"
+
+            # Triple Trouble's stage script changes characters during the song.
+            # Require every original Story Mode character and FlxAnimate atlas
+            # so the runtime cannot silently fall back to the initial opponent.
+            "site/assets/shared/stages/triple-trouble-story-mode.json"
+            "site/assets/shared/stages/triple-trouble-story-mode.hx.txt"
+            "site/assets/stage_assets_story_mode/story-mode/characters/tails.json"
+            "site/assets/stage_assets_story_mode/story-mode/characters/BEAST.json"
+            "site/assets/stage_assets_story_mode/story-mode/characters/BEAST-RIGHT.json"
+            "site/assets/stage_assets_story_mode/story-mode/characters/bf-perspective.json"
+            "site/assets/stage_assets_story_mode/story-mode/characters/knux.json"
+            "site/assets/stage_assets_story_mode/story-mode/characters/eggman.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/TalesDead/Animation.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/TalesDead/spritemap1.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/TalesDead/spritemap1.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/xenott/Animation.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/xenott/spritemap1.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/xenott/spritemap1.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/bf perpectiva/Animation.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/bf perpectiva/spritemap1.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/bf perpectiva/spritemap1.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/knux/Animation.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/knux/spritemap1.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/knux/spritemap1.png"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/eggman/Animation.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/eggman/spritemap1.json"
+            "site/assets/stage_assets_story_mode/story-mode/images/characters/eggman/spritemap1.png"
+
+            "site/assets/shared/images/achievements/ur_good.png"
+            "site/assets/shared/images/pixelUI/noteSkins/NOTE_assets-future.png"
+            "site/assets/shared/images/pixelUI/noteSkins/NOTE_assetsENDS-future.png"
+            "site/assets/shared/custom_events/TooSlowFlashinShit.hx"
+            "site/assets/shared/custom_events/SonicEXEEvents.hx"
+            "site/assets/shared/custom_events/sonicspook.hx"
             "site/assets/videos/story-mode/tooslow.mp4"
             "site/assets/videos/story-mode/YRC.mp4"
             "site/assets/videos/story-mode/tripletrouble.mp4"
             "site/assets/videos/story-mode/fake intro.mp4"
             "site/assets/videos/story-mode/you know.mp4"
             "site/assets/videos/story-mode/what.mp4"
-          )
           missing=0
           for file in "${required_files[@]}"; do
             if [[ -s "$file" ]]; then
