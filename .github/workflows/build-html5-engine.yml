@@ -56,6 +56,13 @@ jobs:
       - name: Check out this repository
         uses: actions/checkout@v4
 
+      - name: Resolve source revisions for imported asset cache
+        id: source-revisions
+        run: |
+          echo "primary=$(git ls-remote https://github.com/Redev325/fnf-sonic.exe-restored-.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "expanded=$(git ls-remote https://github.com/Wolfie1985yt/EXEUNOFFICIAL.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "engine=$(git ls-remote https://github.com/star-studios-official/FNF-PsychEngine-HTML5.git refs/heads/main | cut -f1)" >> "$GITHUB_OUTPUT"
+
       # The build's Node toolchain is pinned explicitly rather than inherited from the runner.
 # Keep the new intro and streaming optimizations on the build's latest main revision.
       - name: Set up Node.js 26
@@ -703,7 +710,19 @@ jobs:
           PY
           rm -rf package
 
+      - name: Restore imported Sonic.EXE asset cache
+        id: imported-assets-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            engine/assets
+            engine/sonicexe-pack-assets.json
+            engine/sonicexe-pack-sounds.json
+            engine/sonicexe-pack-videos.json
+          key: sonicexe-assets-v3-${{ steps.source-revisions.outputs.primary }}-${{ steps.source-revisions.outputs.expanded }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_song_data.py', 'patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
+
       - name: Import Sonic.EXE mod weeks, charts and playable songs
+        if: steps.imported-assets-cache.outputs.cache-hit != 'true'
         run: |
           git clone --depth 1 --filter=blob:none --sparse https://github.com/Redev325/fnf-sonic.exe-restored-.git sonicexe-mod-source
           # This asset list intentionally mixes directories with individual PNG/XML files.
@@ -810,6 +829,17 @@ jobs:
           echo "Verified source Expulsion shader asset: $expulsion_shader_target ($(stat -c%s "$expulsion_shader_target") bytes)."
 
           rm -rf sonicexe-expanded-source
+
+      - name: Save imported Sonic.EXE asset cache
+        if: steps.imported-assets-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            engine/assets
+            engine/sonicexe-pack-assets.json
+            engine/sonicexe-pack-sounds.json
+            engine/sonicexe-pack-videos.json
+          key: sonicexe-assets-v3-${{ steps.source-revisions.outputs.primary }}-${{ steps.source-revisions.outputs.expanded }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_song_data.py', 'patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
 
       - name: Install browser-safe Sonic.EXE song and event scripts
         run: |
