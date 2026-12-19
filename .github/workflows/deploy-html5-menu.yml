@@ -90,6 +90,11 @@ jobs:
           test -s site/assets/shared/images/characters/x.xml
           test -s site/assets/shared/images/characters/x.png
           test -s site/assets/shared/images/achievements/ur_good.png
+          # Custom HScript event files are fetched by Lime at runtime; fail the
+          # deployment before publishing if the browser event assets are absent.
+          test -s site/assets/shared/custom_events/TooSlowFlashinShit.hx
+          test -s site/assets/shared/custom_events/SonicEXEEvents.hx
+          test -s site/assets/shared/custom_events/sonicspook.hx
           test -s site/assets/exe/images/sunky/sunker.png
           test -s site/assets/exe/images/sunky/sunker.xml
           test -s "site/assets/videos/story-mode/tooslow.mp4"
@@ -98,7 +103,7 @@ jobs:
           test -s "site/assets/videos/story-mode/fake intro.mp4"
           test -s "site/assets/videos/story-mode/you know.mp4"
           test -s "site/assets/videos/story-mode/what.mp4"
-          echo "Verified the browser build, original art, and all six required Story Mode video cutscenes."
+          echo "Verified browser build, original art, custom-event scripts, and all six required Story Mode video cutscenes."
           du -sh site
 
       - name: Upload compiled game to GitHub Pages
