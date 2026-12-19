@@ -30,6 +30,7 @@ on:
       - "patches/apply_unofficial_rating_preset.py"
       - "patches/apply_html5_song_script_loading.py"
       - "patches/apply_html5_video_support.py"
+      - "patches/apply_robust_song_json_loading.py"
       - "patches/optimize_media_lossless.py"
       - "patches/validate_sonicexe_story_assets.py"
       - "patches/validate_all_sonicexe_songs.py"
@@ -985,6 +986,9 @@ jobs:
       - name: Enable browser-native fan-mod cutscenes
         run: python3 patches/apply_html5_video_support.py engine/source/states/PlayState.hx engine/source/cutscenes/WebVideoCutscene.hx engine/source/objects/VideoSprite.hx engine/source/backend/Paths.hx
 
+      - name: Support wrapped and root-level EXEUNOFFICIAL charts
+        run: python3 patches/apply_robust_song_json_loading.py engine/source/backend/Song.hx
+
       - name: Validate HTML5 performance patch scripts
         run: |
           python3 -m py_compile \
@@ -1093,6 +1097,18 @@ jobs:
           du -sh engine/export/release/html5/bin
 
       - name: Copy original fan-mod cutscenes into the HTML5 output
+      - name: Preserve default pixel note skins in the HTML5 output
+        run: |
+          source="engine/assets/shared/images/pixelUI/noteSkins"
+          output="engine/export/release/html5/bin/assets/shared/images/pixelUI/noteSkins"
+          mkdir -p "$output"
+          for file in NOTE_assets-future.png NOTE_assetsENDS-future.png; do
+            test -s "$source/$file"
+            cp -f "$source/$file" "$output/$file"
+            cmp -s "$source/$file" "$output/$file"
+            echo "Verified pixel note skin: assets/shared/images/pixelUI/noteSkins/$file"
+          done
+
         run: |
           source="engine/assets/videos"
           output="engine/export/release/html5/bin/assets/videos"
