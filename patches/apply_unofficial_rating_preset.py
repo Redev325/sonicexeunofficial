@@ -117,6 +117,110 @@ def patch_play_state(path: Path) -> None:
             "is missing entries: " + ", ".join(missing)
         )
 
+    old_update_score = """\tpublic dynamic function updateScore(miss:Bool = false)
+\t{
+\t\tvar ret:Dynamic = callOnScripts('preUpdateScore', [miss], true);
+\t\tif (ret == LuaUtils.Function_Stop)
+\t\t\treturn;
+
+\t\tvar str:String = ratingName;
+\t\tif(totalPlayed != 0)
+\t\t{
+\t\t\tvar percent:Float = CoolUtil.floorDecimal(ratingPercent * 100, 2);
+\t\t\tstr += ' (${percent}%) - ${ratingFC}';
+\t\t}
+
+\t\tvar tempScore:String = 'Score: ${songScore}'
+\t\t+ (!instakillOnMiss ? ' | Misses: ${songMisses}' : "")
+\t\t+ ' | Rating: ${str}';
+\t\t// "tempScore" variable is used to prevent another memory leak, just in case
+\t\t// "\\n" here prevents the text from being cut off by beat zooms
+\t\tscoreTxt.text = '${tempScore}\\n';
+
+\t\tif (!miss && !cpuControlled)
+\t\t\tdoScoreBop();
+
+\t\tcallOnScripts('onUpdateScore', [miss]);
+\t}"""
+    new_update_score = """\tpublic dynamic function updateScore(miss:Bool = false, scoreBop:Bool = true)
+\t{
+\t\tvar ret:Dynamic = callOnScripts('preUpdateScore', [miss], true);
+\t\tif (ret == LuaUtils.Function_Stop)
+\t\t\treturn;
+
+\t\tcallOnScripts('onUpdateScore', [miss]);
+\t}"""
+    source = replace_once(
+        source,
+        old_update_score,
+        new_update_score,
+        "remove the generic Sick!/FC score text",
+    )
+
+    old_recalculate = """\tpublic function RecalculateRating(badHit:Bool = false) {
+\t\tsetOnScripts('score', songScore);
+\t\tsetOnScripts('misses', songMisses);
+\t\tsetOnScripts('hits', songHits);
+\t\tsetOnScripts('combo', combo);
+
+\t\tvar ret:Dynamic = callOnScripts('onRecalculateRating', null, true);
+\t\tif(ret != LuaUtils.Function_Stop)
+\t\t{
+\t\t\tratingName = '?';
+\t\t\tif(totalPlayed != 0) //Prevent divide by 0
+\t\t\t{
+\t\t\t\t// Rating Percent
+\t\t\t\tratingPercent = Math.min(1, Math.max(0, totalNotesHit / totalPlayed));
+\t\t\t\t//trace((totalNotesHit / totalPlayed) + ', Total: ' + totalPlayed + ', notes hit: ' + totalNotesHit);
+
+\t\t\t\t// Rating Name
+\t\t\t\tratingName = ratingStuff[ratingStuff.length-1][0]; //Uses last string
+\t\t\t\tif(ratingPercent < 1)
+\t\t\t\t\tfor (i in 0...ratingStuff.length-1)
+\t\t\t\t\t\tif(ratingPercent < ratingStuff[i][1])
+\t\t\t\t\t\t{
+\t\t\t\t\t\t\tratingName = ratingStuff[i][0];
+\t\t\t\t\t\t\tbreak;
+\t\t\t\t\t\t}
+\t\t\t}
+\t\t\tfullComboFunction();
+\t\t}
+\t\tupdateScore(badHit); // score will only update after rating is calculated, if it's a badHit, it shouldn't bounce
+\t\tsetOnScripts('rating', ratingPercent);
+\t\tsetOnScripts('ratingName', ratingName);
+\t\tsetOnScripts('ratingFC', ratingFC);
+\t}"""
+    new_recalculate = """\tpublic function RecalculateRating(badHit:Bool = false, scoreBop:Bool = true) {
+\t\tsetOnScripts('score', songScore);
+\t\tsetOnScripts('misses', songMisses);
+\t\tsetOnScripts('hits', songHits);
+\t\tsetOnScripts('combo', combo);
+
+\t\tif (totalPlayed > 0)
+\t\t\tratingPercent = Math.max(0, Math.min(1, totalNotesHit / totalPlayed));
+
+\t\tif (gf != null && combo > 0) {
+\t\t\tvar anim:String = null;
+\t\t\tif (combo % 200 == 0 && gf.hasAnimation('combo200')) anim = 'combo200';
+\t\t\telse if (combo % 50 == 0 && gf.hasAnimation('combo50')) anim = 'combo50';
+\t\t\tif (anim != null) {
+\t\t\t\tgf.playAnim(anim, true);
+\t\t\t\tgf.specialAnim = true;
+\t\t\t}
+\t\t}
+
+\t\tsetOnScripts('rating', ratingPercent);
+\t\tsetOnScripts('totalPlayed', totalPlayed);
+\t\tsetOnScripts('totalNotesHit', totalNotesHit);
+\t\tupdateScore(badHit, scoreBop);
+\t}"""
+    source = replace_once(
+        source,
+        old_recalculate,
+        new_recalculate,
+        "use the mod's percent-only rating calculation",
+    )
+
     source = replace_once(
         source,
         "note.rating = daRating.name;\n\t\tscore = daRating.score;",
