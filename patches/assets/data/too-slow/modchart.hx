@@ -18,6 +18,52 @@ var tooSlowStatic:FlxSprite;
 var cinematicUpperBar:FlxSprite;
 var cinematicLowerBar:FlxSprite;
 
+function parseTooSlowNumber(value:Dynamic):Float {
+    var text:String = StringTools.trim(Std.string(value));
+    if (text.length == 0) return Math.NaN;
+
+    var sign:Float = 1;
+    var start:Int = 0;
+    if (text.charAt(0) == "-") { sign = -1; start = 1; }
+    else if (text.charAt(0) == "+") { start = 1; }
+
+    var result:Float = 0;
+    var decimalPlace:Float = 0.1;
+    var inFraction:Bool = false;
+    var hasDigit:Bool = false;
+
+    for (index in start...text.length) {
+        var character:String = text.charAt(index);
+        if (character == ".") {
+            if (inFraction) return Math.NaN;
+            inFraction = true;
+        } else {
+            var digit:Int = -1;
+            switch (character) {
+                case "0": digit = 0;
+                case "1": digit = 1;
+                case "2": digit = 2;
+                case "3": digit = 3;
+                case "4": digit = 4;
+                case "5": digit = 5;
+                case "6": digit = 6;
+                case "7": digit = 7;
+                case "8": digit = 8;
+                case "9": digit = 9;
+                default: return Math.NaN;
+            }
+            hasDigit = true;
+            if (inFraction) {
+                result += digit * decimalPlace;
+                decimalPlace *= 0.1;
+            } else {
+                result = result * 10 + digit;
+            }
+        }
+    }
+    return hasDigit ? result * sign : Math.NaN;
+}
+
 function onCreatePost():Void {
     tooSlowBaseX = [];
     tooSlowBaseY = [];
@@ -136,8 +182,8 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
     // Original Cinematics (With HUD) event: animate the letterbox bars while
     // leaving the gameplay HUD visible, as in the source cutscene sequence.
     if (eventName == "Cinematics (With HUD)") {
-        var duration:Float = Std.parseFloat(Std.string(value1));
-        var distance:Float = Std.parseFloat(Std.string(value2));
+        var duration:Float = parseTooSlowNumber(value1);
+        var distance:Float = parseTooSlowNumber(value2);
         if (!Math.isNaN(duration) && !Math.isNaN(distance)) {
             var targetUpperY:Float = distance > 0 ? -350 + distance : -350;
             var targetLowerY:Float = distance > 0 ? FlxG.height - distance : FlxG.height;
@@ -198,8 +244,8 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
             var values = argument.split(",");
             if (values.length >= 3) {
                 var objectName = StringTools.trim(values[0]);
-                var targetAlpha = Std.parseFloat(StringTools.trim(values[1]));
-                var duration = Std.parseFloat(StringTools.trim(values[2]));
+                var targetAlpha = parseTooSlowNumber(values[1]);
+                var duration = parseTooSlowNumber(values[2]);
                 var target:Dynamic = null;
                 switch (objectName) {
                     case "camHUD": target = game.camHUD;
@@ -266,11 +312,11 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
         case "setModchartSettings":
             var values = argument.split(",");
             if (values.length > 0) {
-                var nextIntensity = Std.parseFloat(StringTools.trim(values[0]));
+                var nextIntensity = parseTooSlowNumber(values[0]);
                 if (!Math.isNaN(nextIntensity)) tooSlowWaveIntensity = nextIntensity;
             }
             if (values.length > 1) {
-                var nextSpeed = Std.parseFloat(StringTools.trim(values[1]));
+                var nextSpeed = parseTooSlowNumber(values[1]);
                 if (!Math.isNaN(nextSpeed) && nextSpeed != 0) tooSlowWaveSpeed = nextSpeed;
             }
         case "revealHUD":
