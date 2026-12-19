@@ -161,9 +161,9 @@ jobs:
           # guessing a loose-file path beneath the assets directory.
           python3 - <<'PY'
           import json
-          import re
           import sys
           from pathlib import Path
+          from urllib.parse import unquote
 
           required_by_library = {
               "stage_assets_story_mode": [
@@ -203,38 +203,18 @@ jobs:
                   failed = True
                   continue
 
-              serialized = json.dumps(payload, ensure_ascii=False)
+              # OpenFL percent-encodes library paths in its manifest
+              # (for example spaces become %20 and separators become %2F).
+              # Decode before matching source-relative asset paths.
+              serialized = unquote(json.dumps(payload, ensure_ascii=False)).casefold()
               entry_count = len(payload) if isinstance(payload, list) else "manifest"
               print(f"Checking {library}: {entry_count} entries")
-              library_root = site / "assets" / library
               for asset in required:
-                  if asset.casefold() in serialized.casefold():
+                  if asset.casefold() not in serialized:
+                      print(f"::error::Missing asset reference in {library} manifest: {asset}")
+                      failed = True
+                  else:
                       print(f"Verified manifest reference: {library}: {asset}")
-                      continue
-
-                  # Emit the actual packaged path candidates as diagnostics.
-                  # This distinguishes a missing file from an OpenFL manifest
-                  # naming/path normalization issue without silently accepting it.
-                  basename = Path(asset).name.casefold()
-                  candidates = []
-                  for search_root in (library_root, site / "assets" / "week_assets"):
-                      if not search_root.is_dir():
-                          continue
-                      for candidate in search_root.rglob("*"):
-                          if candidate.is_file() and candidate.name.casefold() == basename:
-                              candidates.append(candidate.relative_to(site).as_posix())
-                  print(f"Manifest does not list {asset}; packaged files with the same filename: {candidates[:12]}")
-                  print(f"::error::Missing asset reference in {library} manifest: {asset}")
-                  failed = True
-
-              # Show how OpenFL serialized representative Story Mode entries.
-              if library == "stage_assets_story_mode":
-                  for token in ("gf", "talesdead", "xenott", "perpectiva", "knux", "eggman"):
-                      snippets = []
-                      for value in re.findall(r'"([^"]+)"', serialized):
-                          if token in value.casefold():
-                              snippets.append(value)
-                      print(f"Manifest entries containing {token}: {snippets[:15]}")
 
           if failed:
               print("Deployment preflight failed: one or more required stage assets are absent from the OpenFL library manifests.")
