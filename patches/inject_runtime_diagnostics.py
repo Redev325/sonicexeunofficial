@@ -125,9 +125,9 @@ SCRIPT = r"""
 
   function add(level, message, detail) {
     var text = String(message || "Unknown diagnostic event");
-    var full = detail ? text + "\\n" + stringify(detail) : text;
+    var full = detail ? text + "\n" + stringify(detail) : text;
     var stamp = Date.now();
-    var key = level + "\\n" + full;
+    var key = level + "\n" + full;
     var previous = recentRecords[key];
 
     // Coalesce the same recurring exception for three seconds instead of
