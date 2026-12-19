@@ -173,7 +173,7 @@ def main() -> None:
             if "Std.parseFloat(" in updated:
                 updated = updated.replace("Std.parseFloat(", "parseFloatCompat(")
                 if "function parseFloatCompat(" not in updated:
-                    updated += "\\n" + PARSE_FLOAT_COMPAT + "\\n"
+                    updated += chr(10) + PARSE_FLOAT_COMPAT + chr(10)
 
             # HScript's parser does not support this source file's local
             # typedef declaration. Keep its sprite definitions as ordinary
