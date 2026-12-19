@@ -201,8 +201,8 @@ def patch_play_state(path: Path) -> None:
 
 \t\tif (gf != null && combo > 0) {
 \t\t\tvar anim:String = null;
-\t\t\tif (combo % 200 == 0 && gf.hasAnimation('combo200')) anim = 'combo200';
-\t\t\telse if (combo % 50 == 0 && gf.hasAnimation('combo50')) anim = 'combo50';
+\t\t\tif (combo % 200 == 0 && gf.animOffsets.exists('combo200')) anim = 'combo200';
+\t\t\telse if (combo % 50 == 0 && gf.animOffsets.exists('combo50')) anim = 'combo50';
 \t\t\tif (anim != null) {
 \t\t\t\tgf.playAnim(anim, true);
 \t\t\t\tgf.specialAnim = true;
