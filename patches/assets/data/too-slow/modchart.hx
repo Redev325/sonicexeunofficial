@@ -14,6 +14,7 @@ var tooSlowWaveIntensity:Float = 0.2;
 var tooSlowWaveSpeed:Float = 250;
 var tooSlowDialogue:FlxSprite;
 var tooSlowGodLyrics:FlxSprite;
+var tooSlowStatic:FlxSprite;
 
 function onCreatePost():Void {
     tooSlowBaseX = [];
@@ -87,6 +88,15 @@ function onCreatePost():Void {
     tooSlowGodLyrics.cameras = [game.camOther];
     tooSlowGodLyrics.visible = false;
     game.add(tooSlowGodLyrics);
+
+    // Original TooSlowStatic custom event.
+    tooSlowStatic = new FlxSprite(0, 0);
+    tooSlowStatic.frames = Paths.getSparrowAtlas("slow/screenstatic");
+    tooSlowStatic.animation.addByPrefix("idle", "screenSTATIC", 24, true);
+    tooSlowStatic.animation.play("idle", true);
+    tooSlowStatic.alpha = 0;
+    tooSlowStatic.cameras = [game.camOther];
+    game.add(tooSlowStatic);
 }
 
 function onCountdownStarted():Void {
@@ -108,6 +118,19 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
     var eventName = Std.string(name);
     var mode = Std.string(value1);
     var argument = Std.string(value2);
+
+    // Match the original TooSlowStatic event and hide the animation when
+    // its original sound finishes, respecting the flashing-lights preference.
+    if (eventName == "TooSlowStatic") {
+        if (ClientPrefs.data.flashing && tooSlowStatic != null) {
+            tooSlowStatic.animation.play("idle", true);
+            tooSlowStatic.alpha = 0.5;
+            FlxG.sound.play(Paths.sound("staticBUZZ"), 1, false, null, true, function() {
+                if (tooSlowStatic != null) tooSlowStatic.alpha = 0;
+            });
+        }
+        return;
+    }
 
     // The source lyrics.lua listens for a separate tooslowlyric event.
     if (eventName == "tooslowlyric") {

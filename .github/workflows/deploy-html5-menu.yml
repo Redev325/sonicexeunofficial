@@ -200,6 +200,7 @@ jobs:
                   "slow/eggman.png",
                   "slow/dialogue.png", "slow/dialogue.xml",
                   "slow/lyricgod.png", "slow/lyricgod.xml",
+                  "slow/screenstatic.png", "slow/screenstatic.xml",
                   "slow/flashback/static-flashback.png", "slow/flashback/static-flashback.xml",
                   "slow/flashback/idk.png", "slow/flashback/plants.png",
                   "slow/flashback/ground.png", "slow/flashback/pico_ded.png",
