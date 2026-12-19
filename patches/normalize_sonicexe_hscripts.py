@@ -124,7 +124,7 @@ def main() -> None:
     {
         var cam = splitScreenCameras[camIndex];"""
     source = source.replace(
-        "for (cam in [camLeft, camRight])",
+        "for (cam in [camLeft, camRight])\\n    {",
         updated_cam_loop,
     )
     if replacement not in source:
