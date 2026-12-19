@@ -17,6 +17,68 @@ def normalize_event_callback(match: re.Match) -> str:
     return match.group(0)
 
 
+
+def normalize_triple_trouble_stage(source: str, script: Path) -> str:
+    """Make the original Story Mode Triple Trouble stage compatible with browser SScript."""
+    typedef_pattern = re.compile(
+        r"(?ms)^typedef\s+BackgroundSpriteAlt\s*=\s*\n\s*\{.*?^\}\s*(?=var normal\b)"
+    )
+    source, typedef_count = typedef_pattern.subn("\n", source, count=1)
+    if typedef_count != 1:
+        raise SystemExit(
+            f"Could not remove the unsupported BackgroundSpriteAlt typedef from {script}."
+        )
+    source = source.replace("Array<BackgroundSpriteAlt>", "Array<Dynamic>")
+    if "BackgroundSpriteAlt" in source:
+        raise SystemExit(f"Unsupported BackgroundSpriteAlt type remains in {script}.")
+
+    # SScript's browser bridge rejects iteration over Haxe Arrays. Triple
+    # Trouble relies on these lists for its multi-character/background
+    # transitions, so normalize both block and single-statement loops.
+    iterator_pattern = re.compile(
+        r"\bfor\s*\(\s*(?P<variable>[A-Za-z_]\w*)\s+in\s+"
+        r"(?P<array>normal|xeno|tails|knux|egg|particleSprites|background|spriteDef\.animation)"
+        r"\s*\)"
+    )
+    matches = list(iterator_pattern.finditer(source))
+    for loop_number, match in reversed(list(enumerate(matches))):
+        variable = match.group("variable")
+        array = match.group("array")
+        index_name = f"__{variable}Index{loop_number}"
+        after = match.end()
+        while after < len(source) and source[after].isspace():
+            after += 1
+
+        if after < len(source) and source[after] == "{":
+            replacement = (
+                f"for ({index_name} in 0...{array}.length) "
+                f"{{ var {variable} = {array}[{index_name}];"
+            )
+            source = source[:match.start()] + replacement + source[after + 1:]
+        else:
+            semicolon = source.find(";", match.end())
+            if semicolon < 0:
+                raise SystemExit(
+                    f"Could not locate the single-statement body for an array iterator in {script}: "
+                    f"{match.group(0)}"
+                )
+            body = source[match.end():semicolon].strip()
+            if not body:
+                raise SystemExit(f"Empty array iterator body found in {script}.")
+            replacement = (
+                f"for ({index_name} in 0...{array}.length) "
+                f"{{ var {variable} = {array}[{index_name}]; {body}; }}"
+            )
+            source = source[:match.start()] + replacement + source[semicolon + 1:]
+
+    remaining = iterator_pattern.search(source)
+    if remaining:
+        raise SystemExit(
+            f"Unsupported Triple Trouble array iterator remains in {script}: {remaining.group(0)}"
+        )
+    return source
+
+
 def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit("Usage: normalize_sonicexe_hscripts.py engine/assets")
@@ -90,6 +152,12 @@ def main() -> None:
                 }
                 for old_loop, new_loop in array_loop_replacements.items():
                     updated = updated.replace(old_loop, new_loop)
+
+            # Triple Trouble's stage performs all of its Tails/Knuckles/Eggman/Xeno
+            # character swaps. Its typedef and Haxe Array iterators are not supported
+            # by the browser SScript bridge, so normalize them before the script loads.
+            if script.name.casefold() == "triple-trouble-story-mode.hx":
+                updated = normalize_triple_trouble_stage(updated, script)
 
             # Expose original Story Mode stage sprites to Psych's
             # Set Property event lookup, just like makeLuaSprite/addLuaSprite.
