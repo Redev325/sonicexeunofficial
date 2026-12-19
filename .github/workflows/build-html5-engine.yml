@@ -94,8 +94,9 @@ jobs:
         with:
           haxe-version: "4.2.5"
 
-      - name: Cache Haxe libraries
-        uses: actions/cache@v4
+      - name: Restore Haxe libraries cache
+        id: haxe-libs-cache
+        uses: actions/cache/restore@v4
         with:
           path: |
             /home/runner/haxelib
@@ -158,6 +159,15 @@ jobs:
           haxelib install hxcpp 4.3.2 --quiet
           haxe -cp ./setup -D analyzer-optimize -main Main --interp
           haxelib list
+
+      - name: Save Haxe libraries cache
+        if: steps.haxe-libs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            /home/runner/haxelib
+            /home/runner/.cache/haxe
+          key: haxe-libs-ubuntu-24.04-haxe4.2.5-v1
 
       - name: Patch browser compatibility in Psych Engine
         working-directory: engine
