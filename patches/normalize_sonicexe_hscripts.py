@@ -71,6 +71,26 @@ def main() -> None:
                     raise SystemExit(f"Unsupported SprDef type reference remains in {script}.")
                 repaired_sprdef_scripts += 1
 
+            # SScript's HTML5 iterator bridge rejects arrays of anonymous
+            # objects (the Too Slow stage's SprDef lists). Use index loops.
+            if "var flashBackBG:Array<Dynamic>" in updated and "function addSpr(def:Dynamic)" in updated:
+                array_loop_replacements = {
+                    "for (fl in flashBackBG) addSpr(fl);":
+                        "for (flIndex in 0...flashBackBG.length) { var fl = flashBackBG[flIndex]; addSpr(fl); }",
+                    "for (spr in sprites)    addSpr(spr);":
+                        "for (sprIndex in 0...sprites.length) { var spr = sprites[sprIndex]; addSpr(spr); }",
+                    "for (yes in flashBackBG) FlxTween.tween(getSpr(yes.name), {alpha: 1}, 2);":
+                        "for (yesIndex in 0...flashBackBG.length) { var yes = flashBackBG[yesIndex]; FlxTween.tween(getSpr(yes.name), {alpha: 1}, 2); }",
+                    "for (yes in sprites) if (yes.prefix != 'Símbolo 10 instancia') FlxTween.tween(getSpr(yes.name), {alpha: 0}, 2);":
+                        "for (yesIndex in 0...sprites.length) { var yes = sprites[yesIndex]; if (yes.prefix != 'Símbolo 10 instancia') FlxTween.tween(getSpr(yes.name), {alpha: 0}, 2); }",
+                    "for (yes in flashBackBG) FlxTween.tween(getSpr(yes.name), {alpha: 0}, 4, {onComplete: (_) -> getSpr(yes.name).destroy});":
+                        "for (yesIndex in 0...flashBackBG.length) { var yes = flashBackBG[yesIndex]; FlxTween.tween(getSpr(yes.name), {alpha: 0}, 4, {onComplete: (_) -> getSpr(yes.name).destroy()}); }",
+                    "for (yes in sprites)     FlxTween.tween(getSpr(yes.name), {alpha: 1}, 4);":
+                        "for (yesIndex in 0...sprites.length) { var yes = sprites[yesIndex]; FlxTween.tween(getSpr(yes.name), {alpha: 1}, 4); }",
+                }
+                for old_loop, new_loop in array_loop_replacements.items():
+                    updated = updated.replace(old_loop, new_loop)
+
             if updated != source:
                 script.write_text(updated, encoding="utf-8")
             scanned += 1
@@ -90,6 +110,15 @@ def main() -> None:
     for (memberIndex in 0...splitScreenMembers.length)
     {
         var shit = splitScreenMembers[memberIndex];"""
+    # The source event also uses a literal-array iterator in onUpdate.
+    updated_cam_loop = """var splitScreenCameras = [camLeft, camRight];
+    for (camIndex in 0...splitScreenCameras.length)
+    {
+        var cam = splitScreenCameras[camIndex];"""
+    source = source.replace(
+        "for (cam in [camLeft, camRight])",
+        updated_cam_loop,
+    )
     if replacement not in source:
         source, count = old_iterator.subn(replacement, source, count=1)
         if count != 1:
