@@ -83,27 +83,46 @@ jobs:
             --name psych-engine-html5-base --dir site
           test -s site/index.html
           test -s site/PsychEngine.js
-          # Preflight the runtime assets that previously failed with HTTP 503.
-          # These checks confirm the published Pages payload contains them at
-          # the exact paths requested by Lime's HTML5 preloader.
-          test -s site/assets/shared/data/endless-og/endless-og-hard.json
-          test -s site/assets/shared/images/characters/x.xml
-          test -s site/assets/shared/images/characters/x.png
-          test -s site/assets/shared/images/achievements/ur_good.png
-          # Custom HScript event files are fetched by Lime at runtime; fail the
-          # deployment before publishing if the browser event assets are absent.
-          test -s site/assets/shared/custom_events/TooSlowFlashinShit.hx
-          test -s site/assets/shared/custom_events/SonicEXEEvents.hx
-          test -s site/assets/shared/custom_events/sonicspook.hx
-          test -s site/assets/exe/images/sunky/sunker.png
-          test -s site/assets/exe/images/sunky/sunker.xml
-          test -s "site/assets/videos/story-mode/tooslow.mp4"
-          test -s "site/assets/videos/story-mode/YRC.mp4"
-          test -s "site/assets/videos/story-mode/tripletrouble.mp4"
-          test -s "site/assets/videos/story-mode/fake intro.mp4"
-          test -s "site/assets/videos/story-mode/you know.mp4"
-          test -s "site/assets/videos/story-mode/what.mp4"
-          echo "Verified browser build, original art, custom-event scripts, and all six required Story Mode video cutscenes."
+          # Preflight the current EXEUNOFFICIAL runtime assets. The old
+          # endless-og/shared-x/sunker paths came from the retired Restored
+          # asset layout and are not part of this pack-based build.
+          required_files=(
+            site/assets/shared/data/sonicexe-song-source-manifest.json
+            site/assets/shared/weeks/sonicexe-story.json
+            site/assets/shared/weeks/weekList.txt
+            site/assets/shared/data/too-slow/too-slow-hard.json
+            site/assets/shared/data/you-cant-run/you-cant-run-hard.json
+            site/assets/shared/data/triple-trouble/triple-trouble-hard.json
+            site/assets/shared/data/final-escape/final-escape-hard.json
+            site/assets/stage_assets_story_mode/story-mode/images/characters/luis.png
+            site/assets/stage_assets_story_mode/story-mode/images/characters/luis.xml
+            site/assets/stage_assets_sunky/sunky/images/characters/Sunky.png
+            site/assets/stage_assets_sunky/sunky/images/characters/Sunky.xml
+            site/assets/shared/images/achievements/ur_good.png
+            site/assets/shared/custom_events/TooSlowFlashinShit.hx
+            site/assets/shared/custom_events/SonicEXEEvents.hx
+            site/assets/shared/custom_events/sonicspook.hx
+            "site/assets/videos/story-mode/tooslow.mp4"
+            "site/assets/videos/story-mode/YRC.mp4"
+            "site/assets/videos/story-mode/tripletrouble.mp4"
+            "site/assets/videos/story-mode/fake intro.mp4"
+            "site/assets/videos/story-mode/you know.mp4"
+            "site/assets/videos/story-mode/what.mp4"
+          )
+          missing=0
+          for file in "${required_files[@]}"; do
+            if [[ -s "$file" ]]; then
+              echo "Verified runtime asset: $file"
+            else
+              echo "::error::Missing runtime asset from build artifact: $file"
+              missing=1
+            fi
+          done
+          if [[ "$missing" -ne 0 ]]; then
+            echo "Deployment preflight failed: one or more current EXEUNOFFICIAL assets are missing."
+            exit 1
+          fi
+          echo "Verified EXEUNOFFICIAL Story Mode charts, original atlases, Sunky assets, custom events, achievements, and all six required video cutscenes."
           du -sh site
 
       - name: Upload compiled game to GitHub Pages
