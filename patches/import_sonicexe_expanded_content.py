@@ -647,6 +647,27 @@ def main() -> None:
                 duplicate_number += 1
 
         chart["song"] = display_name
+
+        # This Story Mode source pack encodes its character-side ownership
+        # opposite to the HTML5 Psych Engine chart-side convention. Keep every
+        # note timestamp, lane, sustain, and event intact; invert only the
+        # section ownership flag so BF (player1) and the EXE opponent (player2)
+        # receive their intended sides in this runtime.
+        if pack.casefold() == "story mode" and slug in STORY_MODE_TITLES:
+            swapped_sections = 0
+            for section in chart.get("notes", []):
+                if isinstance(section, dict) and isinstance(section.get("mustHitSection"), bool):
+                    section["mustHitSection"] = not section["mustHitSection"]
+                    swapped_sections += 1
+            if swapped_sections == 0:
+                raise SystemExit(
+                    f"Story Mode note-side correction found no section flags in {pack}/{slug}."
+                )
+            print(
+                f"  {display_name}: corrected player/opponent section ownership "
+                f"for {swapped_sections} chart sections (note timing and lanes unchanged)."
+            )
+
         # Preserve the actual EXE pack characters, stage, note events, BPM, speed,
         # and chart note lanes. Do not replace them with generic BF/Dad/stage data.
         chart.setdefault("player1", "bf")
