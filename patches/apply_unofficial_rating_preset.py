@@ -210,6 +210,22 @@ def patch_play_state(path: Path) -> None:
         "",
         "remove combo-word placement",
     )
+    old_rating_tween = """\t\tFlxTween.tween(rating, {alpha: 0}, 0.2 / playbackRate, {
+\t\t\tstartDelay: Conductor.crochet * 0.001 / playbackRate
+\t\t});"""
+    new_rating_tween = """\t\tFlxTween.tween(rating, {alpha: 0}, 0.2 / playbackRate, {
+\t\t\tstartDelay: Conductor.crochet * 0.001 / playbackRate,
+\t\t\tonComplete: function(tween:FlxTween)
+\t\t\t{
+\t\t\t\trating.destroy();
+\t\t\t}
+\t\t});"""
+    source = replace_once(
+        source,
+        old_rating_tween,
+        new_rating_tween,
+        "destroy the official judgement popup after its fade",
+    )
     old_combo_tween = """\t\tFlxTween.tween(comboSpr, {alpha: 0}, 0.2 / playbackRate, {
 \t\t\tonComplete: function(tween:FlxTween)
 \t\t\t{
@@ -221,8 +237,8 @@ def patch_play_state(path: Path) -> None:
     source = replace_once(
         source,
         old_combo_tween,
-        "\t\tFlxTween.tween(rating, {alpha: 0}, 0.2 / playbackRate, {\n\t\t\tstartDelay: Conductor.crochet * 0.001 / playbackRate,\n\t\t\tonComplete: function(tween:FlxTween) rating.destroy()\n\t\t});",
-        "fade only the original judgement sprite",
+        "",
+        "remove the unused combo-word popup and tween",
     )
 
     if "Paths.image(uiPrefix + 'combo' + uiSuffix)" in source:
