@@ -101,6 +101,8 @@ jobs:
             site/assets/sunky/images/characters/Sunky.png
             site/assets/sunky/images/characters/Sunky.xml
             site/assets/shared/images/achievements/ur_good.png
+            site/assets/shared/images/pixelUI/noteSkins/NOTE_assets-future.png
+            site/assets/shared/images/pixelUI/noteSkins/NOTE_assetsENDS-future.png
             site/assets/shared/custom_events/TooSlowFlashinShit.hx
             site/assets/shared/custom_events/SonicEXEEvents.hx
             site/assets/shared/custom_events/sonicspook.hx
