@@ -83,23 +83,20 @@ def main() -> None:
     if not split_screen.is_file():
         raise SystemExit(f"Expected original Story Mode event script is missing: {split_screen}")
     source = split_screen.read_text(encoding="utf-8-sig")
-    old_expressions = (
-        "for (shit in game.members)",
-        "for (shit in PlayState.instance.members.copy())",
+    old_iterator = re.compile(
+        r"for \\(shit in (?:game\\.members|PlayState\\.instance\\.members\\.copy\\(\\))\\)\\s*\\{"
     )
     replacement = """var splitScreenMembers = PlayState.instance.members;
     for (memberIndex in 0...splitScreenMembers.length)
     {
         var shit = splitScreenMembers[memberIndex];"""
     if replacement not in source:
-        matches = sum(source.count(expression) for expression in old_expressions)
-        if matches != 1:
+        source, count = old_iterator.subn(replacement, source, count=1)
+        if count != 1:
             raise SystemExit(
-                "Split Screen iterator fix expected one source or previous iterator expression; "
-                f"found {matches}."
+                "Split Screen iterator fix expected one source or previous iterator block, "
+                f"found {count}."
             )
-        for expression in old_expressions:
-            source = source.replace(expression, replacement)
         split_screen.write_text(source, encoding="utf-8")
 
     # Fail the build if any of the reported incompatibilities returns.
