@@ -35,6 +35,18 @@ week_ids = [
 if not week_ids:
     fail("week catalogue is empty")
 
+# These are the original EXEUNOFFICIAL per-note judgement and combo-digit
+# sprites. The HTML5 port must not silently fall back to Psych Engine art.
+rating_images = [
+    "sick.png", "good.png", "bad.png", "shit.png",
+    *[f"num{i}.png" for i in range(10)],
+    "pixelUI/sick-pixel.png", "pixelUI/good-pixel.png",
+    "pixelUI/bad-pixel.png", "pixelUI/shit-pixel.png",
+    *[f"pixelUI/num{i}-pixel.png" for i in range(10)],
+]
+for image in rating_images:
+    require_file(ROOT / "shared/images" / image, "original EXEUNOFFICIAL judgement/combo asset " + image)
+
 seen_songs = set()
 songs_checked = 0
 voices_checked = 0
