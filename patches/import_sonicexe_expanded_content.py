@@ -412,11 +412,19 @@ def copy_pack_runtime_data(source_root: Path, output_assets: Path, pack: str,
                     copy_file(char_script, char_out / char_script.name)
                     break
 
-    # Song-specific events/scripts are loaded from shared/data/<song>.
+    # Song-specific scripts and sidecars live beside the generated chart.
+    # The source events.json is merged into the generated *-hard.json above;
+    # do not copy it as shared/data/<song>/events.json. Psych Engine treats
+    # that exact path as a second chart via Song.loadFromJson("events", song),
+    # but the sidecar has no note sections and crashes PlayState.generateSong().
     for branch in ("embedded_contents_file", "contents_file"):
         support = source_root / branch / pack / "data" / slug
         if support.is_dir():
-            copy_folder(support, output_assets / "shared" / "data" / output_slug)
+            support_output = output_assets / "shared" / "data" / output_slug
+            for support_file in sorted(support.rglob("*")):
+                if not support_file.is_file() or support_file.name.casefold() == "events.json":
+                    continue
+                copy_file(support_file, support_output / support_file.relative_to(support))
 
     # Keep event/note handlers isolated per EXE pack. PlayState resolves the
     # active week's directory before falling back to shared scripts, preventing
