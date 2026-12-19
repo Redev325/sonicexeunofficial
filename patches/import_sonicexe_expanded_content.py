@@ -783,9 +783,10 @@ def main() -> None:
 
         chart["song"] = display_name
 
-        # Preserve source mustHitSection flags. These charts already use Psych's
-        # standard convention: lane values 0-3 follow the section owner, while
-        # lanes 4-7 belong to the opposite side in PlayState.generateSong().
+        # The source EXEUNOFFICIAL engine assigns note ownership directly from
+        # the raw lane index (0-3 player, 4-7 opponent). Keep mustHitSection intact
+        # for camera/section logic and mark charts for the HTML5 runtime adapter.
+        chart["sonicExeDirectLaneOwnership"] = True
 
         # Preserve the actual EXE pack characters, stage, note events, BPM, speed,
         # and chart note lanes. Do not replace them with generic BF/Dad/stage data.
