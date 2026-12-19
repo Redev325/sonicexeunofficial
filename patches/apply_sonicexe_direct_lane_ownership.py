@@ -31,6 +31,15 @@ NOTE_OWNER_NEW = """\t\t\t\tvar gottaHitNote:Bool = section.mustHitSection;
 \t\t\t\telse if (songNotes[1] > 3)
 \t\t\t\t\tgottaHitNote = !section.mustHitSection;
 """
+ 
+GF_NOTE_OLD = """\\t\\t\\t\\tswagNote.gfNote = (section.gfSection && (songNotes[1]<4));"""
+GF_NOTE_NEW = """\\t\\t\\t\\tswagNote.gfNote = (section.gfSection && (songNotes[1]<4));
+\\t\\t\\t\\tif (SONG.sonicExeDirectLaneOwnership == true)
+\\t\\t\\t\\t\\tswagNote.gfNote = section.gfSection && gottaHitNote == section.mustHitSection;"""
+
+SUSTAIN_GF_OLD = """\\t\\t\\t\\t\\tsustainNote.gfNote = (section.gfSection && (songNotes[1]<4));"""
+SUSTAIN_GF_NEW = """\\t\\t\\t\\t\\tsustainNote.gfNote = swagNote.gfNote;"""
+
 
 def replace_once(path: Path, old: str, new: str, description: str) -> None:
     if not path.is_file():
@@ -56,6 +65,8 @@ def main() -> None:
     song_path, play_path = map(Path, sys.argv[1:])
     replace_once(song_path, SONG_TYPE_OLD, SONG_TYPE_NEW, "EXEUNOFFICIAL chart ownership marker")
     replace_once(play_path, NOTE_OWNER_OLD, NOTE_OWNER_NEW, "raw-lane note ownership for marked EXE charts")
+    replace_once(play_path, GF_NOTE_OLD, GF_NOTE_NEW, "source EXEUNOFFICIAL GF section animation ownership")
+    replace_once(play_path, SUSTAIN_GF_OLD, SUSTAIN_GF_NEW, "sustain-note GF animation inheritance")
 
 if __name__ == "__main__":
     main()
