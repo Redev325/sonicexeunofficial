@@ -91,6 +91,14 @@ def main() -> None:
                 for old_loop, new_loop in array_loop_replacements.items():
                     updated = updated.replace(old_loop, new_loop)
 
+            # Expose original Story Mode stage sprites to Psych's
+            # Set Property event lookup, just like makeLuaSprite/addLuaSprite.
+            if "sprNames.push(def.name);" in updated and "sprObjs.push(spr);" in updated:
+                updated = updated.replace(
+                    "sprNames.push(def.name);\n\tsprObjs.push(spr);",
+                    "sprNames.push(def.name);\n\tsprObjs.push(spr);\n\tsetVar(def.name, spr);",
+                )
+
             if updated != source:
                 script.write_text(updated, encoding="utf-8")
             scanned += 1
