@@ -163,6 +163,7 @@ jobs:
             "site/assets/videos/story-mode/fake intro.mp4"
             "site/assets/videos/story-mode/you know.mp4"
             "site/assets/videos/story-mode/what.mp4"
+          )
           missing=0
           for file in "${required_files[@]}"; do
             if [[ -s "$file" ]]; then
