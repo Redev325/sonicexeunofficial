@@ -121,11 +121,36 @@ SCRIPT = r"""
     return String(value);
   }
 
+  var recentRecords = Object.create(null);
+
   function add(level, message, detail) {
     var text = String(message || "Unknown diagnostic event");
-    var full = detail ? text + "\n" + stringify(detail) : text;
-    records.unshift({ time: now(), level: level, message: full });
+    var full = detail ? text + "\\n" + stringify(detail) : text;
+    var stamp = Date.now();
+    var key = level + "\\n" + full;
+    var previous = recentRecords[key];
+
+    // Coalesce the same recurring exception for three seconds instead of
+    // allowing per-frame script failures to flood the visible report.
+    if (previous && stamp - previous.lastAt < 3000) {
+      previous.lastAt = stamp;
+      previous.record.time = now();
+      previous.record.repeatCount = (previous.record.repeatCount || 0) + 1;
+      render();
+      return;
+    }
+
+    var record = { time: now(), level: level, message: full, repeatCount: 0 };
+    records.unshift(record);
+    recentRecords[key] = { lastAt: stamp, record: record };
     if (records.length > 45) records.length = 45;
+
+    if (Object.keys(recentRecords).length > 90) {
+      Object.keys(recentRecords).forEach(function (storedKey) {
+        if (stamp - recentRecords[storedKey].lastAt > 30000) delete recentRecords[storedKey];
+      });
+    }
+
     if (level === "ERROR") {
       errorCount++;
       expanded = true;
@@ -152,7 +177,7 @@ SCRIPT = r"""
       var line = document.createElement("div");
       line.className = "sx-entry";
       line.setAttribute("data-level", entry.level);
-      line.textContent = "[" + entry.time + "] " + entry.level + ": " + entry.message;
+      line.textContent = "[" + entry.time + "] " + entry.level + ": " + entry.message + (entry.repeatCount ? " (repeated " + entry.repeatCount + " more times)" : "");
       log.appendChild(line);
     });
     updateVisibility();
@@ -227,6 +252,7 @@ SCRIPT = r"""
     });
     panel.querySelector(".sx-clear").addEventListener("click", function () {
       records = [];
+      recentRecords = Object.create(null);
       errorCount = 0;
       add("INFO", "Log cleared; monitoring continues");
     });
