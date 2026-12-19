@@ -1157,6 +1157,22 @@ jobs:
           echo "Copied and verified $video_count original fan-mod cutscene/video files."
           du -sh "$output"
 
+      - name: Copy browser custom-event scripts into the HTML5 output
+        run: |
+          source="engine/assets/shared/custom_events"
+          output="engine/export/release/html5/bin/assets/shared/custom_events"
+          test -s "$source/TooSlowFlashinShit.hx"
+          mkdir -p "$output"
+          cp -a "$source"/. "$output"/
+          for script in TooSlowFlashinShit.hx SonicEXEEvents.hx sonicspook.hx; do
+            test -s "$output/$script"
+            cmp -s "$source/$script" "$output/$script"
+            echo "Verified browser custom event: assets/shared/custom_events/$script"
+          done
+          script_count="$(find "$output" -maxdepth 1 -type f -name '*.hx' | wc -l)"
+          test "$script_count" -ge 3
+          echo "Copied $script_count shared custom-event HScript files into the HTML5 output."
+
       - name: Ensure Expulsion shader is directly available to the browser
         run: |
           source="engine/assets/shared/data/expulsion/shaders.lua"
