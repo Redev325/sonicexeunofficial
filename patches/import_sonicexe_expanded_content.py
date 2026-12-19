@@ -160,12 +160,29 @@ def copy_file(source: Path, destination: Path) -> bool:
     if not source.is_file():
         return False
     destination.parent.mkdir(parents=True, exist_ok=True)
+
+    # Repeated pack manifests can intentionally map the same source file to
+    # the same engine path. If that already exists as the same inode, leave it
+    # untouched. This also prevents shutil.SameFileError on the fallback path.
+    if destination.exists():
+        try:
+            if os.path.samefile(source, destination):
+                return True
+        except OSError:
+            pass
+
     # The source checkout and engine assets live on the same runner disk.
-    # Hard links preserve the exact bytes and avoid copying multi-gigabyte
-    # cutscene videos a second time. Fall back to a normal copy if the
-    # filesystem or runner does not support hard links.
+    # Hard links preserve exact bytes and avoid copying multi-gigabyte videos.
+    # If a different destination file already exists, replace it normally.
     try:
         os.link(source, destination)
+    except FileExistsError:
+        try:
+            if os.path.samefile(source, destination):
+                return True
+        except OSError:
+            pass
+        shutil.copy2(source, destination)
     except OSError:
         shutil.copy2(source, destination)
     return True
