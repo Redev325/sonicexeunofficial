@@ -18,6 +18,12 @@ var tooSlowGodLyrics:FlxSprite;
 function onCreatePost():Void {
     tooSlowBaseX = [];
     tooSlowBaseY = [];
+    // Match the source songScript.lua until its revealHUD event.
+    if (game.iconP1 != null) game.iconP1.alpha = 0;
+    if (game.iconP2 != null) game.iconP2.alpha = 0;
+    if (game.healthBar != null) game.healthBar.alpha = 0;
+    if (game.healthBarBG != null) game.healthBarBG.alpha = 0;
+    if (game.scoreTxt != null) game.scoreTxt.alpha = 0;
     if (game.strumLineNotes != null) {
         for (strumIndex in 0...game.strumLineNotes.members.length) {
             var strum = game.strumLineNotes.members[strumIndex];
@@ -196,6 +202,15 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
         case "notesMovement":
             tooSlowWaveX = argument == "x";
             tooSlowWaveY = argument == "y";
+            if (tooSlowWaveX && game.strumLineNotes != null) {
+                for (strumIndex in 0...game.strumLineNotes.members.length) {
+                    var strum = game.strumLineNotes.members[strumIndex];
+                    if (strum != null && strumIndex < tooSlowBaseY.length) {
+                        FlxTween.cancelTweensOf(strum);
+                        FlxTween.tween(strum, {y: tooSlowBaseY[strumIndex]}, 0.9, {ease: FlxEase.circOut});
+                    }
+                }
+            }
         case "setModchartSettings":
             var values = argument.split(",");
             if (values.length > 0) {
@@ -217,32 +232,25 @@ function onEvent(name:Dynamic, value1:Dynamic, value2:Dynamic, strumTime:Dynamic
     }
 }
 
-function onUpdate(elapsed:Float):Void {
-    if (tooSlowBaseY.length == 0 || game.strumLineNotes == null) return;
-    var beat:Float = (Conductor.songPosition / 1000) * (Conductor.bpm / 84);
-    var step:Int = game.curStep;
-    for (i in 0...tooSlowBaseY.length) {
-        if (i >= game.strumLineNotes.members.length) break;
+function onUpdatePost(elapsed:Float):Void {
+    if (!tooSlowWaveX && !tooSlowWaveY) return;
+    if (game.strumLineNotes == null) return;
+
+    var count:Int = tooSlowBaseX.length;
+    if (count > tooSlowBaseY.length) count = tooSlowBaseY.length;
+    if (count > game.strumLineNotes.members.length) count = game.strumLineNotes.members.length;
+    if (count > 8) count = 8;
+
+    for (i in 0...count) {
         var strum = game.strumLineNotes.members[i];
         if (strum == null) continue;
-        var x:Float = tooSlowBaseX[i];
-        var y:Float = tooSlowBaseY[i];
-        var stepMotion:Bool = false;
-        if (step >= 789 && step < 923) { y += 5 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
-        if (step >= 924 && step < 1048) { y -= 5 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
-        if (step >= 1049 && step < 1176) { x += 2 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
-        if (step >= 1177 && step < 1959) { x -= 6 * Math.sin((beat + i * 0.25) * Math.PI); stepMotion = true; }
 
-        if (tooSlowWaveX) x += Math.cos(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
-        if (tooSlowWaveY) y += Math.sin(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
-        if (stepMotion || tooSlowWaveX || tooSlowWaveY) {
-            strum.x = x;
-            strum.y = y;
+        if (tooSlowWaveX) {
+            strum.x = tooSlowBaseX[i] + Math.cos(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
+            strum.y = tooSlowBaseY[i];
         }
-    }
-    if ((step >= 760 && step < 786) || (step >= 1392 && step < 1428)) {
-        game.camGame.zoom = FlxMath.lerp(game.camGame.zoom, 1.2, Math.min(1, elapsed * 8));
-    } else if (game.camGame.zoom > game.defaultCamZoom) {
-        game.camGame.zoom = FlxMath.lerp(game.camGame.zoom, game.defaultCamZoom, Math.min(1, elapsed * 8));
+        if (tooSlowWaveY) {
+            strum.y = tooSlowBaseY[i] + Math.sin(Conductor.songPosition / tooSlowWaveSpeed + i) * (tooSlowWaveIntensity * 30);
+        }
     }
 }
