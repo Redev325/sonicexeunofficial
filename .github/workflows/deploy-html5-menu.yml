@@ -90,14 +90,16 @@ jobs:
             site/assets/shared/data/sonicexe-song-source-manifest.json
             site/assets/shared/weeks/sonicexe-story.json
             site/assets/shared/weeks/weekList.txt
+            site/manifest/stage_assets_story_mode.json
+            site/manifest/stage_assets_sunky.json
             site/assets/shared/data/too-slow/too-slow-hard.json
             site/assets/shared/data/you-cant-run/you-cant-run-hard.json
             site/assets/shared/data/triple-trouble/triple-trouble-hard.json
             site/assets/shared/data/final-escape/final-escape-hard.json
-            site/assets/stage_assets_story_mode/story-mode/images/characters/luis.png
-            site/assets/stage_assets_story_mode/story-mode/images/characters/luis.xml
-            site/assets/stage_assets_sunky/sunky/images/characters/Sunky.png
-            site/assets/stage_assets_sunky/sunky/images/characters/Sunky.xml
+            site/assets/story-mode/images/characters/luis.png
+            site/assets/story-mode/images/characters/luis.xml
+            site/assets/sunky/images/characters/Sunky.png
+            site/assets/sunky/images/characters/Sunky.xml
             site/assets/shared/images/achievements/ur_good.png
             site/assets/shared/custom_events/TooSlowFlashinShit.hx
             site/assets/shared/custom_events/SonicEXEEvents.hx
