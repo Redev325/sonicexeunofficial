@@ -51,7 +51,7 @@ permissions:
 jobs:
   build-html5:
     runs-on: ubuntu-24.04
-    timeout-minutes: 75
+    timeout-minutes: 60
     steps:
       - name: Check out this repository
         uses: actions/checkout@v4
@@ -911,17 +911,23 @@ jobs:
           ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 engine/postIntro.mp4 | grep -q .
           ffprobe -v error -show_entries format=duration -of csv=p=0 engine/postIntro.mp4
 
-      - name: Optimize custom-song preview videos in parallel
+      - name: Reuse original custom-song preview videos without re-encoding
         run: |
           mkdir -p engine/sonicexe-soundtest-videos
-          find engine/sonicexe-soundtest-source -maxdepth 1 -type f -name '*.mp4' -print0 |
-            xargs -0 -r -n 1 -P 2 bash -c '
-              source="$1"
-              name="$(basename "$source")"
+          for source in engine/sonicexe-soundtest-source/*.mp4; do
+            [ -f "$source" ] || continue
+            name="$(basename "$source")"
+            codec="$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$source" | head -n 1)"
+            if [ "$codec" = "h264" ]; then
+              cp -p "$source" "engine/sonicexe-soundtest-videos/$name"
+              echo "Reused browser-compatible H.264 preview: $name"
+            else
+              echo "Converting non-H.264 preview for browser compatibility: $name ($codec)"
               python3 patches/optimize_media_lossless.py --video "$source" "engine/sonicexe-soundtest-videos/$name" --audio none
-            ' _
+            fi
+          done
           test -s engine/sonicexe-soundtest-videos/tripletrouble.mp4
-          echo "Prepared original custom-song preview videos with two parallel workers."
+          echo "Prepared preview videos without re-encoding compatible source files."
 
       - name: Apply original Sonic.EXE title and intro artwork
         run: |
