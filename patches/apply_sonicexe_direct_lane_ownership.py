@@ -32,13 +32,13 @@ NOTE_OWNER_NEW = """\t\t\t\tvar gottaHitNote:Bool = section.mustHitSection;
 \t\t\t\t\tgottaHitNote = !section.mustHitSection;
 """
  
-GF_NOTE_OLD = """\\t\\t\\t\\tswagNote.gfNote = (section.gfSection && (songNotes[1]<4));"""
-GF_NOTE_NEW = """\\t\\t\\t\\tswagNote.gfNote = (section.gfSection && (songNotes[1]<4));
-\\t\\t\\t\\tif (SONG.sonicExeDirectLaneOwnership == true)
-\\t\\t\\t\\t\\tswagNote.gfNote = section.gfSection && gottaHitNote == section.mustHitSection;"""
+GF_NOTE_OLD = """\t\t\t\tswagNote.gfNote = (section.gfSection && (songNotes[1]<4));"""
+GF_NOTE_NEW = """\t\t\t\tswagNote.gfNote = (section.gfSection && (songNotes[1]<4));
+\t\t\t\tif (SONG.sonicExeDirectLaneOwnership == true)
+\t\t\t\t\tswagNote.gfNote = section.gfSection && gottaHitNote == section.mustHitSection;"""
 
-SUSTAIN_GF_OLD = """\\t\\t\\t\\t\\tsustainNote.gfNote = (section.gfSection && (songNotes[1]<4));"""
-SUSTAIN_GF_NEW = """\\t\\t\\t\\t\\tsustainNote.gfNote = swagNote.gfNote;"""
+SUSTAIN_GF_OLD = """\t\t\t\t\tsustainNote.gfNote = (section.gfSection && (songNotes[1]<4));"""
+SUSTAIN_GF_NEW = """\t\t\t\t\tsustainNote.gfNote = swagNote.gfNote;"""
 
 
 def replace_once(path: Path, old: str, new: str, description: str) -> None:
