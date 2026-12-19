@@ -1008,7 +1008,7 @@ jobs:
             patches/apply_html5_song_script_loading.py \
             patches/apply_html5_video_support.py \
             patches/optimize_media_lossless.py \
-             patches/apply_robust_song_json_loading.py \
+            patches/apply_robust_song_json_loading.py \
             patches/validate_sonicexe_story_assets.py
 
       - name: Defer song audio until the title sequence
