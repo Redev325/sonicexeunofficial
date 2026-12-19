@@ -96,9 +96,10 @@ function onCreatePost():Void {
     blackGraphicBehind.makeGraphic(FlxG.width * 3, FlxG.height * 3, 0xFF000000);
     blackGraphicBehind.scrollFactor.set(1, 1);
     blackGraphicBehind.alpha = 0;
-    var behindIndex = game.members.indexOf(game.gfGroup);
-    if (behindIndex >= 0) game.insert(behindIndex, blackGraphicBehind);
-    else game.add(blackGraphicBehind);
+    // This is a full-screen darkening layer, not a foreground panel.
+    // Put it beneath the stage artwork; inserting at gfGroup placed it above
+    // the backgrounds and produced a hard rectangular cutoff during flashback.
+    game.insert(0, blackGraphicBehind);
     setVar("BlackGraphicBehind", blackGraphicBehind);
 
     redGraphicGameBlendADD = new FlxSprite(0, 0);
