@@ -31,7 +31,7 @@ def main() -> None:
     start, end = find_method(source, signature)
     old = source[start:end]
 
-    if "sonicEXEDiagnostics).report" in old and "MAX_HTML5_DEBUG_LINES" in old:
+    if "sonicEXEDiagnostics" in old and "duplicate.disableTime = 6" in old:
         print(f"Readable HTML5 script-error overlay is already installed in {path}.")
         return
 
