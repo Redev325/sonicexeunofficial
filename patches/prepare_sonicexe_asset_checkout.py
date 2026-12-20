@@ -476,9 +476,13 @@ def main() -> None:
     for path in sorted(global_video_paths):
         video_manifest.setdefault("__global__", []).append(path.removeprefix("assets/videos/"))
     for path in sorted(pack_video_paths):
-        match = re.match(r"(?:embedded_contents_file|contents_file)/([^/]+)/videos/(.+)$", path)
+        match = re.match(r"(embedded_contents_file|contents_file)/([^/]+)/videos/(.+)$", path)
         if match:
-            pack, relative = match.groups()
+            branch, pack, relative = match.groups()
+            # Preserve which source tree actually owns the video. The runtime
+            # importer and remote-media URL map must both resolve the same copy.
+            if branch == "embedded_contents_file":
+                relative = "@embedded/" + relative
             video_manifest.setdefault(pack, []).append(relative)
     video_output = assets.parent / "sonicexe-pack-videos.json"
     video_output.write_text(json.dumps(video_manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
