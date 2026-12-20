@@ -706,13 +706,15 @@ def main() -> None:
         if pack == "__global__":
             continue
         for relative_name in relative_names:
-            relative = Path(relative_name)
+            embedded = isinstance(relative_name, str) and relative_name.startswith("@embedded/")
+            relative = Path(relative_name.removeprefix("@embedded/") if embedded else relative_name)
             if relative.suffix.casefold() not in video_extensions or ".." in relative.parts:
                 raise SystemExit(f"Unsafe or unsupported pack video path in manifest: {pack}/{relative_name}")
+            source_branches = ("embedded_contents_file",) if embedded else ("contents_file", "embedded_contents_file")
             source = next(
                 (
                     source_root / branch / pack / "videos" / relative
-                    for branch in ("contents_file", "embedded_contents_file")
+                    for branch in source_branches
                     if (source_root / branch / pack / "videos" / relative).is_file()
                 ),
                 None,
