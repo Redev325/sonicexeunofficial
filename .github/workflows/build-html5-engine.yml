@@ -34,6 +34,7 @@ on:
       - "patches/apply_robust_song_json_loading.py"
       - "patches/apply_sonicexe_direct_lane_ownership.py"
       - "patches/optimize_media_lossless.py"
+      - "patches/audit_html5_bundle.py"
       - "patches/validate_sonicexe_story_assets.py"
       - "patches/validate_all_sonicexe_songs.py"
       - "patches/assets/**"
@@ -1021,6 +1022,7 @@ jobs:
             patches/apply_html5_song_script_loading.py \
             patches/apply_html5_video_support.py \
             patches/optimize_media_lossless.py \
+            patches/audit_html5_bundle.py \
             patches/apply_robust_song_json_loading.py \
             patches/apply_sonicexe_direct_lane_ownership.py \
             patches/validate_sonicexe_story_assets.py \
@@ -1519,6 +1521,9 @@ jobs:
 
       - name: Add browser runtime error and freeze diagnostics
         run: python3 patches/inject_runtime_diagnostics.py engine/export/release/html5/bin/index.html
+
+      - name: Audit HTML5 payload and enforce GitHub Pages size target
+        run: python3 patches/audit_html5_bundle.py engine/export/release/html5/bin --limit-mb 900
 
       - name: Upload HTML5 engine test
         uses: actions/upload-artifact@v4

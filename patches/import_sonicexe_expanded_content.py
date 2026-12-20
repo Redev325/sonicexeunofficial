@@ -90,6 +90,10 @@ def copy_webp_tree(source: Path, destination: Path) -> int:
         elif suffix in {".xml", ".json", ".txt"}:
             target = destination / rel
             target.parent.mkdir(parents=True, exist_ok=True)
+            # The manifest importer may hard-link this into engine/assets.
+            # Skip an identical inode instead of raising shutil.SameFileError.
+            if target.exists() and os.path.samefile(path, target):
+                continue
             shutil.copy2(path, target)
             copied += 1
     return copied
