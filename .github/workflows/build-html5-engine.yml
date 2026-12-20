@@ -1116,6 +1116,14 @@ jobs:
           find engine/export/release/html5/bin -maxdepth 2 -type f | head -80
           du -sh engine/export/release/html5/bin
 
+      - name: Verify original Too Slow assets in the exported stage library
+        run: |
+          root="engine/export/release/html5/bin"
+          test -s "$root/assets/stage_assets_story_mode/story-mode/images/slow/screenstatic.xml"
+          test -s "$root/assets/stage_assets_story_mode/story-mode/images/slow/screenstatic.png"
+          grep -q "story-mode/images/slow/screenstatic.xml" "$root/manifest/stage_assets_story_mode.json"
+          echo "Verified Too Slow static atlas metadata and texture in the exported Story Mode library."
+
       - name: Preserve default pixel note skins in the HTML5 output
         run: |
           source="engine/assets/shared/images/pixelUI/noteSkins"

@@ -741,6 +741,25 @@ def main() -> None:
     cover_files = sorted((freeplay_source / "covers").glob("*.webp"), key=lambda p: p.stem.casefold())
     cover_slugs = {p.stem.casefold() for p in cover_files}
     pack_asset_counts = copy_pack_assets(source_root, output_assets)
+
+    # The browser Too Slow HScript creates the static overlay directly, so its
+    # atlas is not guaranteed to be discovered through chart asset references.
+    # Copy the complete original Story Mode slow-art folder explicitly.
+    slow_source = source_root / "contents_file" / "STORY MODE" / "images" / "slow"
+    slow_output = output_assets / "week_assets" / "story-mode" / "images" / "slow"
+    slow_art_count = copy_webp_tree(slow_source, slow_output)
+    required_slow_art = (
+        "screenstatic.png", "screenstatic.xml",
+        "dialogue.png", "dialogue.xml",
+        "lyricgod.png", "lyricgod.xml",
+        "montains.png", "montains.xml",
+        "ojos_tails.png", "ojos_tails.xml",
+    )
+    missing_slow_art = [name for name in required_slow_art if not (slow_output / name).is_file()]
+    if missing_slow_art:
+        raise SystemExit("Original Too Slow stage artwork is incomplete: " + ", ".join(missing_slow_art))
+    print(f"Explicitly imported {slow_art_count} original Too Slow art files.")
+
     story_character_assets = copy_story_mode_character_assets(source_root, output_assets)
     root_characters_imported = copy_root_base_characters(source_root, output_assets)
     copied_pack_sounds = copy_pack_sounds(source_root, output_assets)

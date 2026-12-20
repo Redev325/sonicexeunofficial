@@ -88,6 +88,17 @@ def main() -> None:
         # <library>:assets/<lowercase currentLevel>/<file>.
         target_level = target_root / directory.lower()
         shutil.copytree(source, target_level)
+        if slug == "story_mode":
+            # Keep the custom Too Slow event's atlas in the exact lazy-loaded
+            # Story Mode library path used by Paths.getSparrowAtlas().
+            for required in (
+                "images/slow/screenstatic.png",
+                "images/slow/screenstatic.xml",
+            ):
+                if not (source / required).is_file():
+                    raise SystemExit(f"Story Mode stage source is missing required asset: {source / required}")
+                if not (target_level / required).is_file():
+                    raise SystemExit(f"Story Mode stage library did not receive required asset: {target_level / required}")
         count = sum(1 for path in target_level.rglob("*") if path.is_file())
         if count == 0:
             raise SystemExit(f"Stage asset directory is empty: {source}")
