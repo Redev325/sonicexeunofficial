@@ -142,12 +142,6 @@ jobs:
             "site/assets/shared/custom_events/TooSlowFlashinShit.hx"
             "site/assets/shared/custom_events/SonicEXEEvents.hx"
             "site/assets/shared/custom_events/sonicspook.hx"
-            "site/assets/videos/story-mode/tooslow.mp4"
-            "site/assets/videos/story-mode/YRC.mp4"
-            "site/assets/videos/story-mode/tripletrouble.mp4"
-            "site/assets/videos/story-mode/fake intro.mp4"
-            "site/assets/videos/story-mode/you know.mp4"
-            "site/assets/videos/story-mode/what.mp4"
           )
           missing=0
           for file in "${required_files[@]}"; do
@@ -245,7 +239,23 @@ jobs:
             echo "Deployment preflight failed: one or more current EXEUNOFFICIAL assets are missing."
             exit 1
           fi
-          echo "Verified EXEUNOFFICIAL Story Mode charts, original atlases, Sunky assets, custom events, achievements, and all six required video cutscenes."
+          remote_video_keys=(
+            "assets/videos/story-mode/tooslow.mp4"
+            "assets/videos/story-mode/YRC.mp4"
+            "assets/videos/story-mode/tripletrouble.mp4"
+            "assets/videos/story-mode/fake intro.mp4"
+            "assets/videos/story-mode/you know.mp4"
+            "assets/videos/story-mode/what.mp4"
+          )
+          for key in "${remote_video_keys[@]}"; do
+            if grep -Fq "\"$key\":\"https://raw.githubusercontent.com/Wolfie1985yt/EXEUNOFFICIAL/" site/index.html; then
+              echo "Verified remote original cutscene mapping: $key"
+            else
+              echo "::error::Missing pinned remote video mapping in index.html: $key"
+              exit 1
+            fi
+          done
+          echo "Verified EXEUNOFFICIAL Story Mode charts, original atlases, Sunky assets, custom events, achievements, and remote cutscene mappings."
           du -sh site
 
       - name: Upload compiled game to GitHub Pages
