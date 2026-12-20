@@ -35,6 +35,7 @@ on:
       - "patches/apply_sonicexe_direct_lane_ownership.py"
       - "patches/optimize_media_lossless.py"
       - "patches/audit_html5_bundle.py"
+      - "patches/externalize_html5_media.py"
       - "patches/validate_sonicexe_story_assets.py"
       - "patches/validate_all_sonicexe_songs.py"
       - "patches/assets/**"
@@ -1568,6 +1569,18 @@ jobs:
           page.write_text(html, encoding="utf-8")
           print("Installed the original menu MP4 behind the transparent game canvas.")
           PY
+
+      - name: Externalize large original media without re-encoding
+        run: |
+          python3 patches/externalize_html5_media.py \
+            --source-root sonicexe-unofficial-source \
+            --output-root engine/export/release/html5/bin \
+            --pack-assets engine/sonicexe-pack-assets.json \
+            --pack-sounds engine/sonicexe-pack-sounds.json \
+            --pack-videos engine/sonicexe-pack-videos.json \
+            --song-source-manifest engine/assets/shared/data/sonicexe-song-source-manifest.json \
+            --source-revision "$(git -C sonicexe-unofficial-source rev-parse HEAD)"
+          du -sh engine/export/release/html5/bin
 
       - name: Add browser runtime error and freeze diagnostics
         run: python3 patches/inject_runtime_diagnostics.py engine/export/release/html5/bin/index.html
