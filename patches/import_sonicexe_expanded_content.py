@@ -1095,10 +1095,11 @@ def main() -> None:
                 continue
             song_slug = fmt_song(row[0])
             target = freeplay_output / "covers" / f"{song_slug}.webp"
-            if not target.is_file():
-                png_target = target.with_suffix(".png")
-                if png_target.is_file():
-                    continue
+            if target.is_file():
+                continue
+            png_target = target.with_suffix(".png")
+            if png_target.is_file():
+                continue
             alias = COVER_ALIASES.get(song_slug)
             alias_target = freeplay_output / "covers" / f"{alias}.webp" if alias else None
             if alias_target and alias_target.is_file():
