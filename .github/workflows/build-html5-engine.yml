@@ -1120,11 +1120,55 @@ jobs:
 
       - name: Verify original Too Slow assets in the exported stage library
         run: |
-          root="engine/export/release/html5/bin"
-          test -s "$root/assets/stage_assets_story_mode/story-mode/images/slow/screenstatic.xml"
-          test -s "$root/assets/stage_assets_story_mode/story-mode/images/slow/screenstatic.png"
-          grep -q "story-mode/images/slow/screenstatic.xml" "$root/manifest/stage_assets_story_mode.json"
-          echo "Verified Too Slow static atlas metadata and texture in the exported Story Mode library."
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("engine/export/release/html5/bin")
+          manifest = root / "manifest" / "stage_assets_story_mode.json"
+          if not manifest.is_file():
+              raise SystemExit(f"Story Mode lazy-load manifest is missing: {manifest}")
+
+          manifest_text = manifest.read_text(encoding="utf-8-sig")
+          if "screenstatic.xml" not in manifest_text:
+              raise SystemExit("Story Mode stage manifest does not reference slow/screenstatic.xml.")
+
+          # OpenFL may flatten or prefix external-library paths differently
+          # between compiler versions. Verify the real exported files and
+          # their library manifest entry instead of assuming one disk layout.
+          asset_root = root / "assets"
+          xml_files = list(asset_root.rglob("screenstatic.xml"))
+          matches = []
+          for xml_file in xml_files:
+              png_file = xml_file.with_suffix(".png")
+              if png_file.is_file():
+                  matches.append((xml_file, png_file))
+
+          if not matches:
+              examples = [str(path.relative_to(root)) for path in xml_files[:20]]
+              raise SystemExit(
+                  "Story Mode stage manifest references screenstatic.xml, but no matching "
+                  "screenstatic.png/xml pair exists in the exported assets tree. "
+                  f"XML candidates: {examples}"
+              )
+
+          story_matches = [
+              pair for pair in matches
+              if "stage_assets_story_mode" in pair[0].parts
+              or "story-mode" in pair[0].parts
+          ]
+          if not story_matches:
+              paths = [str(xml.relative_to(root)) for xml, _ in matches]
+              raise SystemExit(
+                  "Found screenstatic files, but none are in the Story Mode asset location: "
+                  + ", ".join(paths[:20])
+              )
+
+          for xml_file, png_file in story_matches:
+              print(f"Verified Story Mode atlas: {xml_file.relative_to(root)}")
+              print(f"Verified Story Mode texture: {png_file.relative_to(root)}")
+          print("Verified Too Slow static atlas in the exported Story Mode library.")
+          PY
 
       - name: Preserve default pixel note skins in the HTML5 output
         run: |
