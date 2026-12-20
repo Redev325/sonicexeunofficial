@@ -71,8 +71,57 @@ def fmt_song(value: str) -> str:
     return value.lower()
 
 
+def is_flxanimate_texture(source: Path) -> bool:
+    """FlxAnimate atlas textures use a separate JSON-driven loader and remain PNG."""
+    if (source.parent / "Animation.json").is_file():
+        return True
+    return any(source.parent.glob("spritemap*.json"))
+
+
+def copy_webp_image(source: Path, destination_base: Path) -> Path:
+    """Keep browser-native WebP bytes, except for FlxAnimate textures that require PNG."""
+    destination_base.parent.mkdir(parents=True, exist_ok=True)
+    if is_flxanimate_texture(source):
+        target = destination_base.with_suffix(".png")
+        with Image.open(source) as image:
+            image.convert("RGBA").save(target, format="PNG", optimize=False, compress_level=1)
+    else:
+        target = destination_base.with_suffix(".webp")
+        shutil.copy2(source, target)
+    return target
+
+
+def rewrite_atlas_image_path(source_xml: Path, target_xml: Path) -> None:
+    """Point Sparrow XML at the source image's actual exported extension."""
+    xml = target_xml.read_text(encoding="utf-8-sig")
+    match = re.search(r"""imagePath\s*=\s*["']([^"']+)["']""", xml)
+    if not match:
+        return
+
+    image_ref = Path(match.group(1))
+    source_image = source_xml.parent / image_ref
+    if not source_image.is_file():
+        candidates = (
+            source_xml.parent / image_ref.with_suffix(".webp"),
+            source_xml.parent / image_ref.with_suffix(".png"),
+        )
+        source_image = next((candidate for candidate in candidates if candidate.is_file()), source_image)
+    if not source_image.is_file():
+        return
+
+    output_suffix = (
+        ".png"
+        if source_image.suffix.casefold() == ".webp" and is_flxanimate_texture(source_image)
+        else source_image.suffix
+    )
+    new_reference = image_ref.with_suffix(output_suffix).as_posix()
+    if new_reference != match.group(1):
+        xml = xml[:match.start(1)] + new_reference + xml[match.end(1):]
+        target_xml.write_text(xml, encoding="utf-8")
+
+
 def copy_webp_tree(source: Path, destination: Path) -> int:
-    """Convert source WebP artwork to PNG while preserving original pixels/alpha."""
+    """Copy original browser-ready WebP artwork without expanding it into PNG."""
     if not source.is_dir():
         raise SystemExit(f"Required original art directory is missing: {source}")
     copied = 0
@@ -82,19 +131,20 @@ def copy_webp_tree(source: Path, destination: Path) -> int:
         rel = path.relative_to(source)
         suffix = path.suffix.casefold()
         if suffix == ".webp":
-            target = (destination / rel).with_suffix(".png")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with Image.open(path) as image:
-                image.convert("RGBA").save(target, format="PNG", optimize=False, compress_level=1)
+            copy_webp_image(path, destination / rel)
             copied += 1
         elif suffix in {".xml", ".json", ".txt"}:
             target = destination / rel
             target.parent.mkdir(parents=True, exist_ok=True)
-            # The manifest importer may hard-link this into engine/assets.
-            # Skip an identical inode instead of raising shutil.SameFileError.
-            if target.exists() and os.path.samefile(path, target):
-                continue
+            if target.exists():
+                try:
+                    if os.path.samefile(path, target):
+                        continue
+                except OSError:
+                    pass
             shutil.copy2(path, target)
+            if suffix == ".xml":
+                rewrite_atlas_image_path(path, target)
             copied += 1
     return copied
 
@@ -274,23 +324,13 @@ def copy_pack_assets(source_root: Path, output_assets: Path) -> dict[str, int]:
                 continue
             suffix = src.suffix.casefold()
             if suffix == ".webp":
-                target = (out_root / relative).with_suffix(".png")
-                target.parent.mkdir(parents=True, exist_ok=True)
-                with Image.open(src) as image:
-                    image.convert("RGBA").save(target, format="PNG", optimize=False, compress_level=1)
+                copy_webp_image(src, out_root / relative)
                 copied += 1
             elif suffix in {".png", ".xml", ".json", ".txt"}:
                 target = out_root / relative
                 if copy_file(src, target):
                     if suffix == ".xml":
-                        # WebP inputs were converted to PNG, so keep Sparrow's
-                        # imagePath in sync with the generated sibling image.
-                        xml = target.read_text(encoding="utf-8-sig")
-                        sibling_png = target.with_suffix(".png")
-                        if sibling_png.is_file():
-                            xml = re.sub(r"""imagePath\s*=\s*["'][^"']+["']""",
-                                         f'imagePath="{sibling_png.name}"', xml, count=1)
-                            target.write_text(xml, encoding="utf-8")
+                        rewrite_atlas_image_path(src, target)
                     copied += 1
         result[pack] = copied
     return result
@@ -700,9 +740,13 @@ def main() -> None:
     freeplay_source = source_root / "assets/exe/freeplayassets"
     freeplay_output = output_assets / "shared/images/sonicexe-freeplay"
     freeplay_count = copy_webp_tree(freeplay_source, freeplay_output)
-    for required in ("bgsonic.png", "spikesup.png", "FreeBox.png", "covers/placeholder.png"):
-        if not (freeplay_output / required).is_file():
-            raise SystemExit(f"Original Freeplay asset was not imported: {required}")
+    required_freeplay_images = ("bgsonic", "spikesup", "FreeBox", "covers/placeholder")
+    missing_freeplay_images = [
+        stem for stem in required_freeplay_images
+        if not any((freeplay_output / f"{stem}{extension}").is_file() for extension in (".webp", ".png"))
+    ]
+    if missing_freeplay_images:
+        raise SystemExit("Original Freeplay assets were not imported: " + ", ".join(missing_freeplay_images))
 
     # Original Sonic.EXE data-select assets: six cloud layers, animated static,
     # the DATA SELECT heading, character animation, boxes, arrows, and lock.
@@ -712,17 +756,24 @@ def main() -> None:
     cover_source = source_root / "assets/exe/cover"
     story_covers = story_output / "covers"
     story_cover_count = copy_webp_tree(cover_source, story_covers)
-    required_story = (
-        "SMMStatic.png", "SMMStatic.xml", "screenstatic.png", "screenstatic.xml",
-        "dataselect.png", "dataselect.xml", "greybox.png", "yellowbox.png",
-        "bf_menu.png", "bf_menu.xml", "cuadro.png", "cuadro.xml",
-        "arrow.png", "gf.png", "padLock.png", "padLock.xml",
-        "covers/too-slow.png", "covers/you-cant-run.png",
-        "covers/triple-trouble.png", "covers/final-escape.png",
+    required_story_files = (
+        "SMMStatic.xml", "screenstatic.xml", "dataselect.xml",
+        "bf_menu.xml", "cuadro.xml", "padLock.xml",
     )
-    missing_story = [name for name in required_story if not (story_output / name).is_file()]
-    if missing_story:
-        raise SystemExit("Original Story Mode artwork is incomplete: " + ", ".join(missing_story))
+    required_story_images = (
+        "SMMStatic", "screenstatic", "dataselect", "greybox", "yellowbox",
+        "bf_menu", "cuadro", "arrow", "gf", "padLock",
+        "covers/too-slow", "covers/you-cant-run",
+        "covers/triple-trouble", "covers/final-escape",
+    )
+    missing_story_files = [name for name in required_story_files if not (story_output / name).is_file()]
+    missing_story_images = [
+        stem for stem in required_story_images
+        if not any((story_output / f"{stem}{extension}").is_file() for extension in (".webp", ".png"))
+    ]
+    if missing_story_files or missing_story_images:
+        missing = missing_story_files + missing_story_images
+        raise SystemExit("Original Story Mode artwork is incomplete: " + ", ".join(missing))
 
     # Import the four source Story Mode charts' soundtrack if supplied.
     story_music = source_root / "assets/exe/music/story.ogg"
@@ -752,16 +803,18 @@ def main() -> None:
     slow_source = source_root / "contents_file" / "STORY MODE" / "images" / "slow"
     slow_output = output_assets / "week_assets" / "story-mode" / "images" / "slow"
     slow_art_count = copy_webp_tree(slow_source, slow_output)
-    required_slow_art = (
-        "screenstatic.png", "screenstatic.xml",
-        "dialogue.png", "dialogue.xml",
-        "lyricgod.png", "lyricgod.xml",
-        "montains.png", "montains.xml",
-        "ojos_tails.png", "ojos_tails.xml",
+    required_slow_files = (
+        "screenstatic.xml", "dialogue.xml", "lyricgod.xml", "montains.xml", "ojos_tails.xml",
     )
-    missing_slow_art = [name for name in required_slow_art if not (slow_output / name).is_file()]
-    if missing_slow_art:
-        raise SystemExit("Original Too Slow stage artwork is incomplete: " + ", ".join(missing_slow_art))
+    required_slow_images = ("screenstatic", "dialogue", "lyricgod", "montains", "ojos_tails")
+    missing_slow_files = [name for name in required_slow_files if not (slow_output / name).is_file()]
+    missing_slow_images = [
+        stem for stem in required_slow_images
+        if not any((slow_output / f"{stem}{extension}").is_file() for extension in (".webp", ".png"))
+    ]
+    if missing_slow_files or missing_slow_images:
+        missing = missing_slow_files + missing_slow_images
+        raise SystemExit("Original Too Slow stage artwork is incomplete: " + ", ".join(missing))
     print(f"Explicitly imported {slow_art_count} original Too Slow art files.")
 
     story_character_assets = copy_story_mode_character_assets(source_root, output_assets)

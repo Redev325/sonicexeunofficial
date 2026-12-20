@@ -256,6 +256,11 @@ jobs:
                   "animationJson = File.getContent(animationJson);",
                   "#if sys\n\t\t\tanimationJson = sys.io.File.getContent(animationJson);\n\t\t\t#else\n\t\t\tanimationJson = OpenFlAssets.getText(animationJson);\n\t\t\t#end",
                   "made animation JSON loading web-compatible"
+              ),
+              (
+                  "file = getPath('images/$key.png', IMAGE, library);",
+                  "file = getPath('images/$key.webp', IMAGE, library);\n\t\t\tif (!OpenFlAssets.exists(file, IMAGE))\n\t\t\t\tfile = getPath('images/$key.png', IMAGE, library);",
+                  "prefer original WebP artwork with PNG fallback"
               )
           ])
 
@@ -1140,15 +1145,16 @@ jobs:
           xml_files = list(asset_root.rglob("screenstatic.xml"))
           matches = []
           for xml_file in xml_files:
-              png_file = xml_file.with_suffix(".png")
-              if png_file.is_file():
-                  matches.append((xml_file, png_file))
+              for extension in (".webp", ".png"):
+                  texture_file = xml_file.with_suffix(extension)
+                  if texture_file.is_file():
+                      matches.append((xml_file, texture_file))
 
           if not matches:
               examples = [str(path.relative_to(root)) for path in xml_files[:20]]
               raise SystemExit(
                   "Story Mode stage manifest references screenstatic.xml, but no matching "
-                  "screenstatic.png/xml pair exists in the exported assets tree. "
+                  "screenstatic texture/XML pair exists in the exported assets tree. "
                   f"XML candidates: {examples}"
               )
 

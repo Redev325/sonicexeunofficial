@@ -91,14 +91,18 @@ def main() -> None:
         if slug == "story_mode":
             # Keep the custom Too Slow event's atlas in the exact lazy-loaded
             # Story Mode library path used by Paths.getSparrowAtlas().
-            for required in (
-                "images/slow/screenstatic.png",
-                "images/slow/screenstatic.xml",
-            ):
-                if not (source / required).is_file():
-                    raise SystemExit(f"Story Mode stage source is missing required asset: {source / required}")
-                if not (target_level / required).is_file():
-                    raise SystemExit(f"Story Mode stage library did not receive required asset: {target_level / required}")
+            for relative in ("images/slow/screenstatic.xml",):
+                if not (source / relative).is_file():
+                    raise SystemExit(f"Story Mode stage source is missing required asset: {source / relative}")
+                if not (target_level / relative).is_file():
+                    raise SystemExit(f"Story Mode stage library did not receive required asset: {target_level / relative}")
+            for directory in (source, target_level):
+                texture_candidates = (
+                    directory / "images/slow/screenstatic.webp",
+                    directory / "images/slow/screenstatic.png",
+                )
+                if not any(path.is_file() and path.stat().st_size for path in texture_candidates):
+                    raise SystemExit(f"Story Mode stage library is missing the Too Slow texture in {directory}")
         count = sum(1 for path in target_level.rglob("*") if path.is_file())
         if count == 0:
             raise SystemExit(f"Stage asset directory is empty: {source}")
