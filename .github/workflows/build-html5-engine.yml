@@ -1571,15 +1571,16 @@ jobs:
           PY
 
       - name: Externalize large original media without re-encoding
+        env:
+          SOURCE_REVISION: ${{ steps.source-revisions.outputs.unofficial }}
         run: |
+          test -n "$SOURCE_REVISION"
           python3 patches/externalize_html5_media.py \
-            --source-root sonicexe-unofficial-source \
             --output-root engine/export/release/html5/bin \
             --pack-assets engine/sonicexe-pack-assets.json \
-            --pack-sounds engine/sonicexe-pack-sounds.json \
             --pack-videos engine/sonicexe-pack-videos.json \
             --song-source-manifest engine/assets/shared/data/sonicexe-song-source-manifest.json \
-            --source-revision "$(git -C sonicexe-unofficial-source rev-parse HEAD)"
+            --source-revision "$SOURCE_REVISION"
           du -sh engine/export/release/html5/bin
 
       - name: Add browser runtime error and freeze diagnostics
