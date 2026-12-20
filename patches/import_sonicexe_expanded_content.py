@@ -1077,7 +1077,11 @@ def main() -> None:
     week_list_path.write_text("\n".join(week_ids) + "\n", encoding="utf-8")
 
     # Supply a genuine alias cover when one exists; only use the placeholder as a last resort.
-    placeholder = freeplay_output / "covers/placeholder.png"
+    placeholder = freeplay_output / "covers/placeholder.webp"
+    if not placeholder.is_file():
+        placeholder = freeplay_output / "covers/placeholder.png"
+    if not placeholder.is_file():
+        raise SystemExit("Original Freeplay placeholder cover is missing.")
     for week_id in week_ids:
         week_path = weeks_dir / f"{week_id}.json"
         if not week_path.is_file():
@@ -1090,11 +1094,13 @@ def main() -> None:
             if not isinstance(row, list) or not row:
                 continue
             song_slug = fmt_song(row[0])
-            target = freeplay_output / "covers" / f"{song_slug}.png"
-            if target.is_file():
-                continue
+            target = freeplay_output / "covers" / f"{song_slug}.webp"
+            if not target.is_file():
+                png_target = target.with_suffix(".png")
+                if png_target.is_file():
+                    continue
             alias = COVER_ALIASES.get(song_slug)
-            alias_target = freeplay_output / "covers" / f"{alias}.png" if alias else None
+            alias_target = freeplay_output / "covers" / f"{alias}.webp" if alias else None
             if alias_target and alias_target.is_file():
                 shutil.copy2(alias_target, target)
             else:
