@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import unquote
 
 
 def tree_stats(root: Path) -> tuple[int, int]:
@@ -37,6 +38,54 @@ def move_tree(source: Path, staging_root: Path, relative: Path, label: str) -> t
     shutil.move(str(source), str(target))
     print(f"EXTERNAL {label}: {count} files, {total / 1048576:.1f} MiB")
     return count, total
+
+
+
+def normalize_asset_folder(value: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", value.casefold())
+
+
+def manifest_asset_folders(manifest: Path) -> set[str]:
+    """Read the actual exported asset folder names from an OpenFL library manifest."""
+    try:
+        payload = json.loads(manifest.read_text(encoding="utf-8-sig"))
+    except Exception as exc:
+        raise SystemExit(f"Could not parse OpenFL library manifest {manifest}: {exc}")
+
+    serialized = unquote(json.dumps(payload, ensure_ascii=False))
+    folders = set(re.findall(r"(?:^|[\\\"'/])assets/([^/\\\"']+)(?:/|[\\\"'])", serialized))
+    return {folder for folder in folders if folder and folder not in {".", ".."}}
+
+
+def matching_asset_folders(assets: Path, slug: str) -> list[str]:
+    """Find asset roots whose names normalize to the generated library slug."""
+    if not assets.is_dir():
+        return []
+    expected = normalize_asset_folder(slug)
+    return sorted(
+        child.name for child in assets.iterdir()
+        if child.is_dir() and normalize_asset_folder(child.name) == expected
+    )
+
+
+def manifest_route_folders(manifest: Path, assets: Path, routes: list[str]) -> set[str]:
+    """Resolve exported folder names, including hyphen/underscore differences."""
+    folders = manifest_asset_folders(manifest)
+    if not folders:
+        slug = manifest.stem.removeprefix("stage_assets_")
+        folders = set(matching_asset_folders(assets, slug))
+        if not folders:
+            # An empty manifest has no files to move or fetch. This is a valid
+            # library entry and should not fail the entire bundle publication.
+            return set()
+
+    for folder in folders:
+        if f"assets/{folder}/" not in routes:
+            raise SystemExit(
+                f"Stage library {manifest.stem.removeprefix('stage_assets_')} "
+                f"references assets/{folder}/ but that folder has no external route."
+            )
+    return folders
 
 
 def build_stage(output: Path, staging: Path, version: str) -> None:
@@ -66,11 +115,25 @@ def build_stage(output: Path, staging: Path, version: str) -> None:
         slug = manifest.stem.removeprefix("stage_assets_")
         if slug == "story_mode":
             continue
-        result = move_tree(assets / slug, staging, Path("assets") / slug, f"stage library {slug}")
-        if result:
-            moved_count += result[0]
-            moved_bytes += result[1]
-            routes.append(f"assets/{slug}/")
+
+        # OpenFL exports the directory name from StageData, not the normalized
+        # library slug. A name such as "crazy-tails" therefore belongs to the
+        # library "stage_assets_crazy_tails". Read the actual root from its
+        # manifest instead of assuming underscores are preserved in the URL.
+        folders = manifest_asset_folders(manifest)
+        if not folders:
+            folders = set(matching_asset_folders(assets, slug))
+        for folder in sorted(folders):
+            result = move_tree(
+                assets / folder,
+                staging,
+                Path("assets") / folder,
+                f"stage library {slug} ({folder})",
+            )
+            if result:
+                moved_count += result[0]
+                moved_bytes += result[1]
+                routes.append(f"assets/{folder}/")
 
     # Keep the legacy fallback paths available, but store them remotely too.
     result = move_tree(assets / "week_assets", staging, Path("assets/week_assets"), "legacy week_assets fallback")
@@ -196,10 +259,23 @@ def finalize(output: Path, repository: str, commit: str) -> None:
         slug = manifest.stem.removeprefix("stage_assets_")
         if slug == "story_mode":
             continue
-        if (assets / slug).exists():
-            raise SystemExit(f"Stage library {slug} remains in the Pages bundle.")
-        if f"assets/{slug}/" not in routes:
-            raise SystemExit(f"Stage library {slug} has no external route.")
+
+        folders = manifest_asset_folders(manifest)
+        if not folders:
+            # Fallback to matching routes by normalized stage/library name.
+            folders = {
+                prefix[len("assets/"):-1]
+                for prefix in routes
+                if prefix.startswith("assets/")
+                and normalize_asset_folder(prefix[len("assets/"):-1]) == normalize_asset_folder(slug)
+            }
+            if not folders:
+                folders = set(matching_asset_folders(assets, slug))
+        for folder in folders:
+            if (assets / folder).exists():
+                raise SystemExit(f"Stage library {slug} remains in the Pages bundle: assets/{folder}/.")
+            if f"assets/{folder}/" not in routes:
+                raise SystemExit(f"Stage library {slug} has no external route for assets/{folder}/.")
 
     if (assets / "videos").is_dir():
         for pack_dir in sorted((assets / "videos").iterdir(), key=lambda p: p.name.casefold()):
