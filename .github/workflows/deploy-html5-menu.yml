@@ -148,6 +148,8 @@ jobs:
             "site/assets/videos/story-mode/fake intro.mp4"
             "site/assets/videos/story-mode/you know.mp4"
             "site/assets/videos/story-mode/what.mp4"
+            "site/sonicexe-asset-worker.js"
+            "site/sonicexe-asset-routes.json"
           )
           missing=0
           for file in "${required_files[@]}"; do
@@ -246,6 +248,43 @@ jobs:
             exit 1
           fi
           echo "Verified EXEUNOFFICIAL Story Mode charts, original atlases, Sunky assets, custom events, achievements, and all six required video cutscenes."
+
+          # Optional song/pack media is hosted on an immutable raw-GitHub
+          # revision. Confirm the route manifest covers every deferred stage
+          # library and that the matching media revision is publicly readable.
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          root = Path("site")
+          data = json.loads((root / "sonicexe-asset-routes.json").read_text(encoding="utf-8"))
+          routes = {item["prefix"] for item in data.get("routes", [])}
+          if "assets/songs/" not in routes:
+              raise SystemExit("External asset routes do not include per-song audio.")
+          for manifest in (root / "manifest").glob("stage_assets_*.json"):
+              slug = manifest.stem.removeprefix("stage_assets_")
+              if slug == "story_mode":
+                  continue
+              prefix = f"assets/{slug}/"
+              if prefix not in routes:
+                  raise SystemExit(f"External route missing for stage library {slug}.")
+              if (root / "assets" / slug).exists():
+                  raise SystemExit(f"Deferred stage assets were copied into Pages: {slug}.")
+          videos = root / "assets" / "videos"
+          if videos.is_dir():
+              unexpected = [
+                  p.name for p in videos.iterdir()
+                  if p.is_dir() and p.name.casefold() != "story-mode"
+              ]
+              if unexpected:
+                  raise SystemExit("Optional video folders remain in Pages: " + ", ".join(unexpected))
+          print(f"Verified {len(routes)} on-demand media route prefixes.")
+          PY
+
+          ASSET_COMMIT="$(python3 -c 'import json; print(json.load(open("site/sonicexe-asset-routes.json"))["commit"])')"
+          test "${#ASSET_COMMIT}" -eq 40
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/${GH_REPO}/${ASSET_COMMIT}/asset-version.txt" >/dev/null
+          echo "Verified external media revision: ${ASSET_COMMIT}"
           du -sh site
 
       - name: Upload compiled game to GitHub Pages
