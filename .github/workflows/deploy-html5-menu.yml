@@ -261,15 +261,40 @@ jobs:
           routes = {item["prefix"] for item in data.get("routes", [])}
           if "assets/songs/" not in routes:
               raise SystemExit("External asset routes do not include per-song audio.")
+          import re
+          from urllib.parse import unquote
+
+          def normalized(value):
+              return re.sub(r"[^a-z0-9]", "", value.casefold())
+
           for manifest in (root / "manifest").glob("stage_assets_*.json"):
               slug = manifest.stem.removeprefix("stage_assets_")
               if slug == "story_mode":
                   continue
-              prefix = f"assets/{slug}/"
-              if prefix not in routes:
-                  raise SystemExit(f"External route missing for stage library {slug}.")
-              if (root / "assets" / slug).exists():
-                  raise SystemExit(f"Deferred stage assets were copied into Pages: {slug}.")
+
+              # OpenFL may preserve the original hyphenated StageData
+              # directory even though the generated library name uses
+              # underscores. Resolve the actual exported root from the
+              # generated manifest instead of guessing from the library name.
+              serialized = unquote(manifest.read_text(encoding="utf-8-sig"))
+              folders = set(re.findall(r'(?:^|[\\\"\'/])assets/([^/\\\"\']+)(?:/|[\\\"\'])', serialized))
+              if not folders:
+                  folders = {
+                      prefix[len("assets/"):-1]
+                      for prefix in routes
+                      if prefix.startswith("assets/")
+                      and normalized(prefix[len("assets/"):-1]) == normalized(slug)
+                  }
+              if not folders:
+                  print(f"Stage library {slug} has no exported assets; no media route is needed.")
+                  continue
+
+              for folder in folders:
+                  prefix = f"assets/{folder}/"
+                  if prefix not in routes:
+                      raise SystemExit(f"External route missing for stage library {slug}: {prefix}")
+                  if (root / "assets" / folder).exists():
+                      raise SystemExit(f"Deferred stage assets were copied into Pages: {prefix}")
           videos = root / "assets" / "videos"
           if videos.is_dir():
               unexpected = [
