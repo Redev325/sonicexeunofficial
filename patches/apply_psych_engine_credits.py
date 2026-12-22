@@ -10,7 +10,7 @@ def once(s,o,n,label):
 def patch_menu(path):
     s=path.read_text(encoding="utf-8")
     s=once(s,"case 'extras':\n\t\t\t\t\t\t\t\tMusicBeatState.switchState(new CreditsState());",
-        "case 'extras':\n\t\t\t\t\t\t\t\tFreeplayState.sonicExeCustomSongMode = true;\n\t\t\t\t\t\t\t\tFreeplayState.sonicExeEncoreMode = true;\n\t\t\t\t\t\t\t\tMusicBeatState.switchState(new FreeplayState());",
+        "case 'extras':\n\t\t\t\t\t\t\t\tMusicBeatState.switchState(new SonicEXEExtrasState());",
         "open Encore bonus-song list from Extras")
     s=once(s,"var sonicMenuFloatTime:Float = 0;",
         "var sonicMenuFloatTime:Float = 0;\n\tvar psychCreditsButton:FlxText;",

@@ -674,6 +674,126 @@ def copy_pack_runtime_data(source_root: Path, output_assets: Path, pack: str,
     return mapped_stage
 
 
+
+def import_extras_browser_catalogues(source_root: Path, output_assets: Path,
+                                     source_manifest: dict[str, dict]) -> None:
+    """Prepare compact Extras catalogues for the HTML5 browser build."""
+    data_dir = output_assets / "shared/data"
+    data_dir.mkdir(parents=True, exist_ok=True)
+
+    def read_json(path: Path, label: str):
+        if not path.is_file():
+            raise SystemExit(f"Required original Extras data is missing ({label}): {path}")
+        try:
+            return json.loads(path.read_text(encoding="utf-8-sig"))
+        except Exception as exc:
+            raise SystemExit(f"Could not parse original Extras data ({label}) at {path}: {exc}")
+
+    def write_entries(name: str, entries: list[dict]) -> None:
+        target = data_dir / f"sonicexe-extras-{name}.json"
+        target.write_text(
+            json.dumps({"entries": entries}, ensure_ascii=False, separators=(",", ":")) + "\n",
+            encoding="utf-8",
+        )
+        print(f"Prepared Extras browser catalogue: {target} ({len(entries)} entries)")
+
+    # Character Bios keeps official names, variants, and artists. The browser
+    # port uses short catalogue descriptions instead of copying long lore text.
+    bios_dir = source_root / "assets/exe/extras/bios/characters"
+    if not bios_dir.is_dir():
+        raise SystemExit(f"Original Character Bios directory is missing: {bios_dir}")
+    bios_entries = []
+    for bio_file in sorted(bios_dir.glob("*.json"), key=lambda p: p.name.casefold()):
+        bio = read_json(bio_file, f"Character Bio {bio_file.name}")
+        parent_name = str(bio.get("display_name") or bio_file.stem).strip()
+        variants = bio.get("variants", [])
+        if not isinstance(variants, list) or not variants:
+            variants = [{}]
+        for variant_index, variant in enumerate(variants):
+            if not isinstance(variant, dict):
+                continue
+            display_name = str(variant.get("display_name") or parent_name).strip()
+            artist = str(variant.get("artist") or bio.get("artist") or "").strip()
+            suffix = f" — Variant {variant_index + 1}" if len(variants) > 1 and not variant.get("display_name") else ""
+            bios_entries.append({
+                "name": display_name + suffix,
+                "artist": artist,
+                "description": "Official EXEUNOFFICIAL character reference entry.",
+            })
+    write_entries("bios", bios_entries)
+
+    # D.A. Garden lists only imported chart + instrumental pairs, including Yourself.
+    garden_path = source_root / "assets/exe/extras/dagarden/dagarden_order.json"
+    garden_data = read_json(garden_path, "D.A. Garden order")
+    imported_by_key = {fmt_song(name): name for name in source_manifest.keys()}
+    garden_entries = []
+    for source_name in garden_data.get("order", []):
+        output_song = imported_by_key.get(fmt_song(source_name))
+        if output_song:
+            garden_entries.append({
+                "name": str(source_name).replace("-", " ").upper(),
+                "song": output_song,
+            })
+    if not any(entry["song"] == "yourself" for entry in garden_entries):
+        raise SystemExit("Yourself is missing from the D.A. Garden song catalogue.")
+    write_entries("dagarden", garden_entries)
+
+    # Only expose cutscenes copied into the HTML5 asset tree by the video importer.
+    cutscene_path = source_root / "assets/exe/extras/cutscenes/video.json"
+    cutscene_data = read_json(cutscene_path, "Cutscene index")
+    cutscene_entries = []
+    for item in cutscene_data.get("videos", []):
+        if not isinstance(item, dict):
+            continue
+        raw_path = str(item.get("path") or "").replace("\\", "/")
+        match = re.match(r"^(?:contents|contents_file|embedded_contents_file)/([^/]+)/videos/(.+)$", raw_path, re.I)
+        if not match:
+            continue
+        pack, relative = match.group(1), Path(match.group(2))
+        if ".." in relative.parts:
+            continue
+        relative_key = Path("videos") / pack_key(pack) / relative
+        if not (output_assets / relative_key).is_file():
+            continue
+        cutscene_entries.append({
+            "name": str(item.get("displayName") or item.get("name") or relative.stem),
+            "path": "assets/" + relative_key.as_posix(),
+        })
+    write_entries("cutscenes", cutscene_entries)
+
+    achievements_path = source_root / "assets/embed/exe/extras/achievements/achievements.json"
+    achievement_data = read_json(achievements_path, "Achievements")
+    achievement_entries = []
+    for item in achievement_data if isinstance(achievement_data, list) else []:
+        if not isinstance(item, dict):
+            continue
+        achievement_entries.append({
+            "name": str(item.get("name") or item.get("id") or "Achievement"),
+            "description": str(item.get("description") or ""),
+            "id": str(item.get("id") or ""),
+            "secret": bool(item.get("secret", False)),
+        })
+    write_entries("achievements", achievement_entries)
+
+    credits_path = source_root / "assets/exe/extras/credits/credits.json"
+    credits_data = read_json(credits_path, "Credits")
+    credits_entries = []
+    if isinstance(credits_data, dict):
+        for section, people in credits_data.items():
+            if not isinstance(people, list):
+                continue
+            for person in people:
+                if not isinstance(person, dict) or not person.get("name"):
+                    continue
+                credits_entries.append({
+                    "name": str(person.get("name")),
+                    "role": str(person.get("description") or ""),
+                    "section": str(section).replace("_", " ").title(),
+                })
+    write_entries("credits", credits_entries)
+
+
+
 def main() -> None:
     if len(sys.argv) != 3:
         raise SystemExit("Usage: import_sonicexe_expanded_content.py exe-source-root engine/assets")
@@ -747,6 +867,13 @@ def main() -> None:
     cover_source = source_root / "assets/exe/cover"
     story_covers = story_output / "covers"
     story_cover_count = copy_webp_tree(cover_source, story_covers)
+
+    # "Yourself" is a real standalone track in the STORY MODE content pack.
+    # Its cover is used in Freeplay; it is not a fifth Story Mode chapter.
+    yourself_cover = cover_source / "yourself.webp"
+    if not yourself_cover.is_file():
+        raise SystemExit("Original Yourself Freeplay cover is missing: " + str(yourself_cover))
+    copy_webp_image(yourself_cover, freeplay_output / "covers" / "yourself")
     required_story_files = (
         "SMMStatic.xml", "screenstatic.xml", "dataselect.xml",
         "bf_menu.xml", "cuadro.xml", "padLock.xml",
@@ -983,6 +1110,20 @@ def main() -> None:
             names = sorted(p.name for p in song_dir.glob("Voices*.mp3") if p.is_file())
             if names:
                 audio_index[song_dir.name] = names
+    # "Yourself" is part of the mod's standalone song catalogue. Keep it in
+    # Others/Freeplay, separate from the four selectable Story Mode chapters.
+    yourself_source = source_manifest.get("yourself")
+    if not yourself_source:
+        raise SystemExit("Standalone Yourself chart/audio pair was not imported.")
+    if not str(yourself_source.get("source_chart", "")).endswith("/STORY MODE/data/yourself/yourself.json"):
+        raise SystemExit("Yourself did not resolve to the official STORY MODE chart.")
+    if not str(yourself_source.get("source_instrumental", "")).endswith("/STORY MODE/songs/yourself/Inst.ogg"):
+        raise SystemExit("Yourself did not resolve to its official instrumental.")
+    if not any(str(row[0]).casefold() == "yourself" for row in others_rows):
+        raise SystemExit("Yourself is missing from the regular Freeplay/Others catalogue.")
+    if "yourself" in story_rows_by_slug:
+        raise SystemExit("Yourself must remain outside the four-chapter Story Mode selector.")
+
     index_file = output_assets / "shared/data/sonicexe-audio-index.json"
     index_file.parent.mkdir(parents=True, exist_ok=True)
     index_file.write_text(json.dumps(audio_index, ensure_ascii=False, separators=(",", ":")) + "\n",
@@ -1043,6 +1184,8 @@ def main() -> None:
         }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    import_extras_browser_catalogues(source_root, output_assets, source_manifest)
 
     # Add one unlocked Others category containing every imported track. The
     # four Story chapters also remain available in Freeplay, like the source mod.

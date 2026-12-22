@@ -187,7 +187,7 @@ def main() -> None:
 \t\t\treturn 'sonicexe-freeplay/covers/' + key;
 \t\treturn switch (key)
 \t\t{
-\t\t\tcase 'cycles': 'lord x';
+\t\t\tcase 'yourself': 'sonicexe-freeplay/covers/yourself';\n\t\t\tcase 'cycles': 'lord x';
 \t\t\tcase 'endless', 'endless-og': 'majin';
 \t\t\tcase 'sunshine', 'soulless': 'tails doll';
 \t\t\tcase 'chaos', 'black-sun': 'fleetway';

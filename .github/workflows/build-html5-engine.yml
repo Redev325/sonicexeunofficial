@@ -8,6 +8,8 @@ on:
       - "patches/apply_main_menu.py"
       - "patches/apply_title_screen.py"
       - "patches/SonicEXESettingsState.hx"
+      - "patches/SonicEXEExtrasState.hx"
+      - "patches/SonicEXEExtrasBrowserState.hx"
       - "patches/apply_soundtest_backgrounds.py"
       - "patches/apply_sonic_transition.py"
       - "patches/apply_sonicexe_menu_music.py"
@@ -740,7 +742,7 @@ jobs:
             engine/sonicexe-pack-assets.json
             engine/sonicexe-pack-sounds.json
             engine/sonicexe-pack-videos.json
-          key: sonicexe-assets-v4-${{ steps.source-revisions.outputs.unofficial }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
+          key: sonicexe-assets-v5-${{ steps.source-revisions.outputs.unofficial }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
 
       - name: Import all Sonic.EXE content from EXEUNOFFICIAL
         if: steps.imported-assets-cache.outputs.cache-hit != 'true'
@@ -754,6 +756,10 @@ jobs:
             '/assets/exe/cover/' \
             '/assets/exe/music/story.ogg' \
             '/assets/exe/extras/cutscenes/video.json' \
+            '/assets/exe/extras/bios/characters/' \
+            '/assets/exe/extras/dagarden/dagarden_order.json' \
+            '/assets/exe/extras/credits/credits.json' \
+            '/assets/embed/exe/extras/achievements/achievements.json' \
             '/assets/videos/' \
             '/contents_file/*/videos/' \
             '/embedded_contents_file/*/videos/' \
@@ -817,7 +823,7 @@ jobs:
             engine/sonicexe-pack-assets.json
             engine/sonicexe-pack-sounds.json
             engine/sonicexe-pack-videos.json
-          key: sonicexe-assets-v4-${{ steps.source-revisions.outputs.unofficial }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
+          key: sonicexe-assets-v5-${{ steps.source-revisions.outputs.unofficial }}-${{ steps.source-revisions.outputs.engine }}-${{ hashFiles('patches/import_sonicexe_expanded_content.py', 'patches/prepare_sonicexe_asset_checkout.py') }}
 
       - name: Install browser-safe Sonic.EXE song and event scripts
         run: |
@@ -954,6 +960,14 @@ jobs:
           mkdir -p engine/source/states
           cp patches/SonicEXESettingsState.hx engine/source/states/SonicEXESettingsState.hx
           test -s engine/source/states/SonicEXESettingsState.hx
+
+      - name: Install Sonic.EXE Extras hub and browser pages
+        run: |
+          mkdir -p engine/source/states
+          cp patches/SonicEXEExtrasState.hx engine/source/states/SonicEXEExtrasState.hx
+          cp patches/SonicEXEExtrasBrowserState.hx engine/source/states/SonicEXEExtrasBrowserState.hx
+          test -s engine/source/states/SonicEXEExtrasState.hx
+          test -s engine/source/states/SonicEXEExtrasBrowserState.hx
 
       - name: Apply Sonic.EXE styling to settings submenus
         run: |
