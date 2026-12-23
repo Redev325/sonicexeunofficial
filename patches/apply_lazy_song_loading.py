@@ -26,7 +26,7 @@ def patch_loading_state(path: Path) -> None:
     source = replace_once(
         source,
         "import haxe.io.Path;",
-        "import haxe.io.Path;\nimport haxe.Json;",
+        "import haxe.io.Path;\nimport haxe.Json;\nimport backend.SonicEXEAssetLoader;",
         "import JSON support for the per-song vocal index",
     )
 
@@ -57,6 +57,20 @@ def patch_loading_state(path: Path) -> None:
 \t}""",
         "use a manifest key for the instrumental asset",
     )
+    # Use OpenFL's public library registry for the audio library itself.
+    # The actual audio loads use openfl.utils.Assets.loadSound(), so registering
+    # only through LimeAssets can leave those requests without a usable library.
+    method, count = re.subn(
+        r"\tstatic function initSongsManifest\(\)\r?\n\t\{.*?\r?\n\t\}",
+        "\tstatic function initSongsManifest()\n\t{\n\t\treturn SonicEXEAssetLoader.loadSongLibrary();\n\t}",
+        source,
+        count=1,
+        flags=re.S,
+    )
+    if count != 1:
+        raise SystemExit(f"Lazy song loading stopped: expected one initSongsManifest() method, found {count}")
+    source = method
+
     source = replace_regex_once(
         source,
         r"if \(PlayState\.SONG\.needsVoices\)\r?\n\s*checkLoadSong\(getVocalPath\(\)\);",
