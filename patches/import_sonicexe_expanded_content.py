@@ -677,7 +677,7 @@ def copy_pack_runtime_data(source_root: Path, output_assets: Path, pack: str,
 
 def import_extras_browser_catalogues(source_root: Path, output_assets: Path,
                                      source_manifest: dict[str, dict]) -> None:
-    """Prepare compact Extras catalogues for the HTML5 browser build."""
+    """Import the original EXEUNOFFICIAL Extras artwork and browser catalogues."""
     data_dir = output_assets / "shared/data"
     data_dir.mkdir(parents=True, exist_ok=True)
 
@@ -695,51 +695,178 @@ def import_extras_browser_catalogues(source_root: Path, output_assets: Path,
             json.dumps({"entries": entries}, ensure_ascii=False, separators=(",", ":")) + "\n",
             encoding="utf-8",
         )
-        print(f"Prepared Extras browser catalogue: {target} ({len(entries)} entries)")
+        print(f"Prepared original Extras catalogue: {target} ({len(entries)} entries)")
 
-    # Character Bios keeps official names, variants, and artists. The browser
-    # port uses short catalogue descriptions instead of copying long lore text.
-    bios_dir = source_root / "assets/exe/extras/bios/characters"
+    extras_source = source_root / "assets/exe/extras"
+    images_out = output_assets / "shared/images/sonicexe-extras"
+    hub_out = images_out / "hub"
+    hub_out.mkdir(parents=True, exist_ok=True)
+
+    # These are the actual hub elements from the upstream EXEUNOFFICIAL pack.
+    hub_assets = ("extras.webp", "boxextras.webp", "boxhitbox.webp",
+                  "select.webp", "arrow.webp", "disco.webp")
+    for filename in hub_assets:
+        source = extras_source / filename
+        if not source.is_file():
+            raise SystemExit(f"Original Extras hub artwork is missing: {source}")
+        shutil.copy2(source, hub_out / filename)
+
+    # Preserve each original UI collection as WebP/XML/JSON. In particular,
+    # copy_webp_tree does not re-encode the normal WebP files.
+    bios_source = extras_source / "bios"
+    garden_source = extras_source / "dagarden"
+    cutscenes_source = extras_source / "cutscenes"
+    credits_source = extras_source / "credits"
+    copy_webp_tree(bios_source, images_out / "bios")
+    copy_webp_tree(extras_source / "EXTRAS RENDERS", images_out / "renders")
+    copy_webp_tree(garden_source, images_out / "dagarden")
+    copy_webp_tree(cutscenes_source, images_out / "cutscenes")
+
+    # Credits extras contains unrelated media and is deliberately excluded.
+    # Only the official UI atlas/art, contributor portraits, and country flags
+    # are included in the browser build.
+    credits_out = images_out / "credits"
+    credits_out.mkdir(parents=True, exist_ok=True)
+    for item in sorted(credits_source.iterdir(), key=lambda p: p.name.casefold()):
+        if item.is_file() and item.suffix.casefold() in {".webp", ".xml", ".json", ".txt"}:
+            shutil.copy2(item, credits_out / item.name)
+    for folder in ("icons", "countries"):
+        copy_webp_tree(credits_source / folder, credits_out / folder)
+
+    achievement_icons = source_root / "assets/embed/exe/extras/achievements/icons"
+    copy_webp_tree(achievement_icons, images_out / "achievements")
+    if not (images_out / "achievements/locked.webp").is_file():
+        raise SystemExit("The original locked achievement icon is missing.")
+
+    def make_bio_portrait(atlas_image: Image.Image, atlas_frames: dict,
+                          variant: dict, parent: dict, file_stem: str,
+                          variant_index: int) -> str:
+        char_id = str(variant.get("char") or parent.get("char") or "").strip()
+        mod_id = str(variant.get("mod") or parent.get("mod") or "").strip()
+        if not char_id:
+            return ""
+
+        frame = None
+        keys = []
+        if mod_id:
+            keys.append(f"{mod_id.upper()}|{char_id}")
+            keys.append(f"{mod_id}|{char_id}")
+        keys.extend(key for key in atlas_frames.keys()
+                    if key.split("|", 1)[-1].casefold() == char_id.casefold())
+
+        seen = set()
+        for key in keys:
+            if key in seen:
+                continue
+            seen.add(key)
+            frame = atlas_frames.get(key)
+            if frame is not None:
+                break
+            for atlas_key, atlas_value in atlas_frames.items():
+                if atlas_key.casefold() == key.casefold():
+                    frame = atlas_value
+                    break
+            if frame is not None:
+                break
+
+        if not isinstance(frame, dict):
+            return ""
+
+        try:
+            x, y = int(frame["x"]), int(frame["y"])
+            width, height = int(frame["w"]), int(frame["h"])
+            if width <= 0 or height <= 0:
+                return ""
+            portrait = atlas_image.crop((x, y, x + width, y + height))
+        except (KeyError, TypeError, ValueError):
+            return ""
+
+        portrait_dir = images_out / "bios/portraits"
+        portrait_dir.mkdir(parents=True, exist_ok=True)
+        portrait_name = f"{re.sub(r'[^a-z0-9]+', '-', file_stem.casefold()).strip('-')}-{variant_index + 1}.webp"
+        portrait.save(portrait_dir / portrait_name, format="WEBP", lossless=True, method=6)
+        return "sonicexe-extras/bios/portraits/" + portrait_name[:-5]
+
+    # Keep the actual full biographies and variant data. Their portrait crops
+    # are taken from the source pack's own idle_atlas.webp, not recreated art.
+    bios_dir = bios_source / "characters"
     if not bios_dir.is_dir():
         raise SystemExit(f"Original Character Bios directory is missing: {bios_dir}")
+    atlas_json_path = bios_source / "idle_atlas.json"
+    atlas_image_path = bios_source / "idle_atlas.webp"
+    atlas_frames = read_json(atlas_json_path, "Character Bio portrait atlas")
+    if not atlas_image_path.is_file():
+        raise SystemExit(f"Original Character Bio portrait atlas is missing: {atlas_image_path}")
+
     bios_entries = []
-    for bio_file in sorted(bios_dir.glob("*.json"), key=lambda p: p.name.casefold()):
-        bio = read_json(bio_file, f"Character Bio {bio_file.name}")
-        parent_name = str(bio.get("display_name") or bio_file.stem).strip()
-        variants = bio.get("variants", [])
-        if not isinstance(variants, list) or not variants:
-            variants = [{}]
-        for variant_index, variant in enumerate(variants):
-            if not isinstance(variant, dict):
+    with Image.open(atlas_image_path) as atlas_source:
+        atlas_image = atlas_source.convert("RGBA")
+        for bio_file in sorted(bios_dir.glob("*.json"), key=lambda p: p.name.casefold()):
+            bio = read_json(bio_file, f"Character Bio {bio_file.name}")
+            if bio.get("bio_appear") is False:
                 continue
-            display_name = str(variant.get("display_name") or parent_name).strip()
-            artist = str(variant.get("artist") or bio.get("artist") or "").strip()
-            suffix = f" — Variant {variant_index + 1}" if len(variants) > 1 and not variant.get("display_name") else ""
-            bios_entries.append({
-                "name": display_name + suffix,
-                "artist": artist,
-                "description": "Official EXEUNOFFICIAL character reference entry.",
-            })
+
+            variants = bio.get("variants", [])
+            if not isinstance(variants, list) or not variants:
+                variants = [bio]
+            output_variants = []
+            for variant_index, variant in enumerate(variants):
+                if not isinstance(variant, dict):
+                    continue
+                name = str(variant.get("display_name") or bio.get("display_name") or bio_file.stem).strip()
+                portrait = make_bio_portrait(
+                    atlas_image, atlas_frames, variant, bio, bio_file.stem, variant_index
+                )
+                output_variants.append({
+                    "name": name,
+                    "bio": str(variant.get("bio") or bio.get("bio") or "").strip(),
+                    "artist": str(variant.get("artist") or bio.get("artist") or "").strip(),
+                    "icon": str(variant.get("icon") or bio.get("icon") or ""),
+                    "mod": str(variant.get("mod") or bio.get("mod") or ""),
+                    "char": str(variant.get("char") or bio.get("char") or ""),
+                    "portrait": portrait,
+                    "scale": variant.get("char_scale", bio.get("char_scale", 0.5)),
+                    "flip_x": bool(variant.get("flip_x", bio.get("flip_x", False))),
+                    "char_angle": variant.get("char_angle", bio.get("char_angle", 0)),
+                    "char_offset": variant.get("char_offset", bio.get("char_offset", [300, 100])),
+                    "icon_offset": variant.get("icon_offset", bio.get("icon_offset", [786, 425])),
+                })
+
+            if output_variants:
+                bios_entries.append({
+                    "name": str(bio.get("display_name") or bio_file.stem).strip(),
+                    "list_position": int(bio.get("list_position", 9999)),
+                    "variants": output_variants,
+                })
+        atlas_image.close()
+
+    bios_entries.sort(key=lambda item: (item["list_position"], item["name"].casefold()))
     write_entries("bios", bios_entries)
 
-    # D.A. Garden lists only imported chart + instrumental pairs, including Yourself.
-    garden_path = source_root / "assets/exe/extras/dagarden/dagarden_order.json"
+    # D.A. Garden only lists chart+instrumental pairs imported into this build.
+    garden_path = garden_source / "dagarden_order.json"
     garden_data = read_json(garden_path, "D.A. Garden order")
     imported_by_key = {fmt_song(name): name for name in source_manifest.keys()}
     garden_entries = []
     for source_name in garden_data.get("order", []):
-        output_song = imported_by_key.get(fmt_song(source_name))
-        if output_song:
-            garden_entries.append({
-                "name": str(source_name).replace("-", " ").upper(),
-                "song": output_song,
-            })
+        song_key = fmt_song(source_name)
+        output_song = imported_by_key.get(song_key)
+        if not output_song:
+            continue
+        cover_file = garden_source / "cover" / f"{song_key}.webp"
+        cover = "sonicexe-extras/dagarden/cover/" + song_key if cover_file.is_file() else ""
+        garden_entries.append({
+            "name": str(source_name).replace("-", " ").upper(),
+            "song": output_song,
+            "cover": cover,
+        })
     if not any(entry["song"] == "yourself" for entry in garden_entries):
         raise SystemExit("Yourself is missing from the D.A. Garden song catalogue.")
     write_entries("dagarden", garden_entries)
 
-    # Only expose cutscenes copied into the HTML5 asset tree by the video importer.
-    cutscene_path = source_root / "assets/exe/extras/cutscenes/video.json"
+    # All cutscene entries are retained only when their original video made it
+    # into the HTML5 asset tree, so buttons never point at absent files.
+    cutscene_path = cutscenes_source / "video.json"
     cutscene_data = read_json(cutscene_path, "Cutscene index")
     cutscene_entries = []
     for item in cutscene_data.get("videos", []):
@@ -757,25 +884,33 @@ def import_extras_browser_catalogues(source_root: Path, output_assets: Path,
             continue
         cutscene_entries.append({
             "name": str(item.get("displayName") or item.get("name") or relative.stem),
+            "song": str(item.get("name") or relative.stem),
             "path": "assets/" + relative_key.as_posix(),
         })
     write_entries("cutscenes", cutscene_entries)
 
+    # Original 49 achievements and their actual matching icon filenames.
     achievements_path = source_root / "assets/embed/exe/extras/achievements/achievements.json"
     achievement_data = read_json(achievements_path, "Achievements")
     achievement_entries = []
     for item in achievement_data if isinstance(achievement_data, list) else []:
         if not isinstance(item, dict):
             continue
+        achievement_id = str(item.get("id") or "")
+        icon = "sonicexe-extras/achievements/" + achievement_id
+        if not (images_out / "achievements" / f"{achievement_id}.webp").is_file():
+            icon = "sonicexe-extras/achievements/locked"
         achievement_entries.append({
-            "name": str(item.get("name") or item.get("id") or "Achievement"),
+            "name": str(item.get("name") or achievement_id or "Achievement"),
             "description": str(item.get("description") or ""),
-            "id": str(item.get("id") or ""),
+            "id": achievement_id,
             "secret": bool(item.get("secret", False)),
+            "icon": icon,
         })
     write_entries("achievements", achievement_entries)
 
-    credits_path = source_root / "assets/exe/extras/credits/credits.json"
+    # Include the full credits text and matching portrait/flag/social metadata.
+    credits_path = credits_source / "credits.json"
     credits_data = read_json(credits_path, "Credits")
     credits_entries = []
     if isinstance(credits_data, dict):
@@ -785,13 +920,24 @@ def import_extras_browser_catalogues(source_root: Path, output_assets: Path,
             for person in people:
                 if not isinstance(person, dict) or not person.get("name"):
                     continue
+                icon_id = str(person.get("icon") or "").strip()
+                nation_id = str(person.get("nation") or "").strip()
+                icon_path = f"sonicexe-extras/credits/icons/{icon_id}" if icon_id else ""
+                nation_path = f"sonicexe-extras/credits/countries/{nation_id}" if nation_id else ""
                 credits_entries.append({
                     "name": str(person.get("name")),
                     "role": str(person.get("description") or ""),
                     "section": str(section).replace("_", " ").title(),
+                    "quote": str(person.get("quote") or ""),
+                    "icon": icon_path,
+                    "nation": nation_path,
+                    "twitter": str(person.get("twitter") or ""),
+                    "youtube": str(person.get("youtube") or ""),
+                    "discord": str(person.get("discord") or ""),
+                    "kofi": str(person.get("kofi") or ""),
+                    "colors": person.get("colors") or [],
                 })
     write_entries("credits", credits_entries)
-
 
 
 def main() -> None:
