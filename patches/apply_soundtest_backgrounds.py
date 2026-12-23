@@ -105,6 +105,13 @@ def main() -> None:
 
     source = replace_once(
         source,
+        "\t\t\t\tFlxG.sound.play(Paths.sound('cancelMenu'));\n\t\t\t\tMusicBeatState.switchState(new MainMenuState());",
+        "\t\t\t\tFlxG.sound.play(Paths.sound('cancelMenu'));\n\t\t\t\tif (sonicExeEncoreMode)\n\t\t\t\t{\n\t\t\t\t\tsonicExeEncoreMode = false;\n\t\t\t\t\tMusicBeatState.switchState(new SonicEXEExtrasState());\n\t\t\t\t}\n\t\t\t\telse MusicBeatState.switchState(new MainMenuState());",
+        "return to Extras after leaving the Encore song list",
+    )
+
+    source = replace_once(
+        source,
         "\t\tif (curSelected >= songs.length)\n\t\t\tcurSelected = 0;",
         "\t\tif (curSelected >= songs.length)\n\t\t\tcurSelected = 0;\n\t\tupdateSonicEXESoundTestBackdrop();",
         "refresh video when the selected song changes",
