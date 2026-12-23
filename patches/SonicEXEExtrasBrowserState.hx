@@ -119,7 +119,6 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
         detailText = new FlxText(750, 182, FlxG.width - 780, "", 16);
         detailText.setFormat(Paths.font("sonichud.ttf"), 16, FlxColor.WHITE, LEFT,
             FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-        detailText.lineSpacing = 2;
         detailText.scrollFactor.set();
         add(detailText);
 
