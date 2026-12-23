@@ -22,6 +22,17 @@ class SonicEXEAssetLoader
         );
     }
 
+    public static function loadSongLibrary():Future<AssetLibrary>
+    {
+        var loaded:AssetLibrary = Assets.getLibrary("songs");
+        if (loaded != null)
+            return Future.withValue(loaded);
+
+        if (songsFuture == null)
+            songsFuture = Assets.loadLibrary("songs");
+        return songsFuture;
+    }
+
     public static function ensureSongLibraryLoaded(
         onReady:Void->Void,
         onError:Dynamic->Void
