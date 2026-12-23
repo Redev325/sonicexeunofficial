@@ -6,7 +6,6 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxColor;
-import flixel.tweens.FlxTween;
 
 import backend.Highscore;
 #if ACHIEVEMENTS_ALLOWED
@@ -265,17 +264,6 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
         return Std.string(value).toLowerCase() == "true";
     }
 
-    function currentVariant(entry:Dynamic):Dynamic
-    {
-        if (category != "bios" || entry == null) return entry;
-        var values:Dynamic = Reflect.field(entry, "variants");
-        if (values == null) return entry;
-        var variants:Array<Dynamic> = cast values;
-        if (variants.length == 0) return entry;
-        selectedVariant = (selectedVariant + variants.length) % variants.length;
-        return variants[selectedVariant];
-    }
-
     function refreshSelection():Void
     {
         if (entries.length == 0 || selected < 0 || selected >= entries.length) return;
@@ -336,7 +324,12 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
                 detailText.text = bio;
                 if (artist.length > 0) detailText.text += "\n\nARTIST: " + artist;
                 var variants:Dynamic = Reflect.field(entry, "variants");
-                var variantCount = variants == null ? 1 : (cast variants:Array<Dynamic>).length;
+                var variantCount = 1;
+                if (variants != null)
+                {
+                    var variantListForCount:Array<Dynamic> = cast variants;
+                    variantCount = variantListForCount.length;
+                }
                 statusText.text = "CHARACTER REFERENCE     VARIANT " + (selectedVariant + 1) + " / " + variantCount;
             case "dagarden":
                 var cover = field(entry, "cover", "");
@@ -430,15 +423,27 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
     function registerAchievements():Void
     {
         Achievements.load();
-        for (entry in entries)
+        var raw:String = Paths.getTextFromFile("data/sonicexe-extras-achievements.json");
+        if (raw == null || raw.length == 0) return;
+        try
         {
-            var id = field(entry, "id", "");
-            if (id.length == 0 || Achievements.exists(id)) continue;
-            Achievements.createAchievement(id, {
-                name: field(entry, "name", id),
-                description: field(entry, "description", ""),
-                hidden: boolField(entry, "secret", false)
-            });
+            var payload:Dynamic = Json.parse(raw);
+            var catalogue:Array<Dynamic> = cast Reflect.field(payload, "entries");
+            if (catalogue == null) return;
+            for (entry in catalogue)
+            {
+                var id = field(entry, "id", "");
+                if (id.length == 0 || Achievements.exists(id)) continue;
+                Achievements.createAchievement(id, {
+                    name: field(entry, "name", id),
+                    description: field(entry, "description", ""),
+                    hidden: boolField(entry, "secret", false)
+                });
+            }
+        }
+        catch (error:Dynamic)
+        {
+            trace("Could not register EXEUNOFFICIAL achievements: " + error);
         }
     }
 
@@ -515,7 +520,7 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
                 var clip:String = field(entry, "path", "");
                 if (clip.length > 0)
                 {
-                    FlxG.sound.music.stop();
+                    if (FlxG.sound.music != null) FlxG.sound.music.stop();
                     #if web
                     WebVideoCutscene.start(clip, function():Void {});
                     #else
