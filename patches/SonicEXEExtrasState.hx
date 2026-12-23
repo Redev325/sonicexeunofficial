@@ -5,6 +5,8 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxColor;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
 
 class SonicEXEExtrasState extends MusicBeatState
 {
@@ -17,45 +19,103 @@ class SonicEXEExtrasState extends MusicBeatState
         "CREDITS"
     ];
     var optionLabels:Array<FlxText> = [];
+    var optionBoxes:Array<FlxSprite> = [];
     var selected:Int = 0;
+    var selector:FlxSprite;
+    var arrow:FlxSprite;
+    var disco:FlxSprite;
+    var render:FlxSprite;
 
     override function create():Void
     {
         super.create();
-        FlxG.mouse.visible = false;
+        FlxG.mouse.visible = true;
         FlxG.sound.playMusic(Paths.music("menu"), 0.72, true);
 
-        var bg:FlxSprite = new FlxSprite().loadGraphic(Paths.image("sonicexe-options/bg"));
-        bg.setGraphicSize(FlxG.width, FlxG.height);
-        bg.updateHitbox();
+        // Keep the original EXE red palette and use the original hub art.
+        var bg:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFFBD0033);
         bg.scrollFactor.set();
-        bg.color = 0xFFB52A32;
         add(bg);
 
-        var shade:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0x99000000);
-        shade.scrollFactor.set();
-        add(shade);
+        var rightShade:FlxSprite = new FlxSprite(FlxG.width * 0.52, 0)
+            .makeGraphic(Std.int(FlxG.width * 0.48), FlxG.height, 0x6657000B);
+        rightShade.scrollFactor.set();
+        add(rightShade);
 
-        var heading:FlxText = new FlxText(0, 35, FlxG.width, "EXTRAS", 38);
-        heading.setFormat(Paths.font("sonichud.ttf"), 38, FlxColor.WHITE, CENTER,
-            FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-        heading.scrollFactor.set();
-        add(heading);
+        var checker:FlxSprite = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0x00000000);
+        checker.scrollFactor.set();
+        add(checker);
+
+        var logo:FlxSprite = new FlxSprite(44, 38).loadGraphic(Paths.image("sonicexe-extras/hub/extras"));
+        logo.scale.set(0.18, 0.18);
+        logo.updateHitbox();
+        logo.scrollFactor.set();
+        add(logo);
+
+        // The official render sheets are used as the right-side character collage.
+        render = new FlxSprite(730, 82).loadGraphic(Paths.image("sonicexe-extras/renders/3"));
+        render.setGraphicSize(Std.int(FlxG.width * 0.40), Std.int(FlxG.height * 0.70));
+        render.updateHitbox();
+        render.alpha = 0.84;
+        render.angle = -1.5;
+        render.scrollFactor.set();
+        add(render);
+
+        var renderFrame:FlxSprite = new FlxSprite(1010, 370).loadGraphic(Paths.image("sonicexe-extras/renders/5"));
+        renderFrame.setGraphicSize(220, 220);
+        renderFrame.updateHitbox();
+        renderFrame.alpha = 0.70;
+        renderFrame.angle = 4;
+        renderFrame.scrollFactor.set();
+        add(renderFrame);
 
         for (i in 0...options.length)
         {
-            var label:FlxText = new FlxText(FlxG.width * 0.18, 125 + i * 68,
-                FlxG.width * 0.64, options[i], 27);
-            label.setFormat(Paths.font("sonichud.ttf"), 27, FlxColor.WHITE, CENTER,
+            var box:FlxSprite = new FlxSprite(38, 160 + i * 61)
+                .loadGraphic(Paths.image("sonicexe-extras/hub/boxextras"));
+            box.setGraphicSize(440, 52);
+            box.updateHitbox();
+            box.scrollFactor.set();
+            optionBoxes.push(box);
+            add(box);
+
+            var label:FlxText = new FlxText(55, 166 + i * 61, 405, options[i], 24);
+            label.setFormat(Paths.font("sonichud.ttf"), 24, FlxColor.WHITE, LEFT,
                 FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
             label.scrollFactor.set();
             optionLabels.push(label);
             add(label);
         }
 
-        var help:FlxText = new FlxText(0, FlxG.height - 45, FlxG.width,
-            "UP / DOWN: SELECT     ENTER: OPEN     ESC: BACK", 16);
-        help.setFormat(Paths.font("sonichud.ttf"), 16, 0xFFFFC4CC, CENTER,
+        selector = new FlxSprite().loadGraphic(Paths.image("sonicexe-extras/hub/select"));
+        selector.setGraphicSize(455, 58);
+        selector.updateHitbox();
+        selector.scrollFactor.set();
+        add(selector);
+
+        arrow = new FlxSprite().loadGraphic(Paths.image("sonicexe-extras/hub/arrow"));
+        arrow.setGraphicSize(32, 32);
+        arrow.updateHitbox();
+        arrow.scrollFactor.set();
+        add(arrow);
+
+        disco = new FlxSprite(48, FlxG.height - 170).loadGraphic(Paths.image("sonicexe-extras/hub/disco"));
+        disco.scale.set(0.29, 0.29);
+        disco.updateHitbox();
+        disco.scrollFactor.set();
+        add(disco);
+        FlxTween.angle(disco, 0, 360, 5.0, {type: FlxTween.LOOPING, ease: FlxEase.linear});
+
+        var description:FlxText = new FlxText(510, FlxG.height - 112, FlxG.width - 550,
+            "THE EXEUNOFFICIAL EXTRAS COLLECTION", 17);
+        description.setFormat(Paths.font("sonichud.ttf"), 17, 0xFFFFDDE1, LEFT,
+            FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+        description.scrollFactor.set();
+        add(description);
+
+        var help:FlxText = new FlxText(0, FlxG.height - 34, FlxG.width,
+            "UP / DOWN: SELECT     ENTER: OPEN     ESC: BACK", 14);
+        help.setFormat(Paths.font("sonichud.ttf"), 14, FlxColor.WHITE, CENTER,
             FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
         help.scrollFactor.set();
         add(help);
@@ -69,10 +129,15 @@ class SonicEXEExtrasState extends MusicBeatState
         for (i in 0...optionLabels.length)
         {
             var active:Bool = i == selected;
-            optionLabels[i].color = active ? FlxColor.WHITE : 0xFFB7A9AB;
-            optionLabels[i].alpha = active ? 1.0 : 0.72;
-            optionLabels[i].scale.set(active ? 1.06 : 1.0, active ? 1.06 : 1.0);
+            optionLabels[i].color = active ? FlxColor.WHITE : 0xFFE3B6BC;
+            optionLabels[i].alpha = active ? 1.0 : 0.78;
+            optionLabels[i].scale.set(active ? 1.04 : 1.0, active ? 1.04 : 1.0);
+            optionLabels[i].updateHitbox();
         }
+
+        selector.setPosition(optionBoxes[selected].x - 8, optionBoxes[selected].y - 3);
+        arrow.setPosition(optionBoxes[selected].x + optionBoxes[selected].width - 2,
+            optionBoxes[selected].y + (optionBoxes[selected].height - arrow.height) * 0.5);
         if (change != 0) FlxG.sound.play(Paths.sound("scrollMenu"));
     }
 
@@ -99,6 +164,18 @@ class SonicEXEExtrasState extends MusicBeatState
         if (controls.UI_UP_P) changeSelection(-1);
         if (controls.UI_DOWN_P) changeSelection(1);
         if (controls.ACCEPT) openSelection();
+
+        if (FlxG.mouse.justPressed)
+        {
+            for (i in 0...optionBoxes.length)
+            {
+                if (!FlxG.mouse.overlaps(optionBoxes[i])) continue;
+                if (selected == i) openSelection();
+                else changeSelection(i - selected);
+                break;
+            }
+        }
+
         if (controls.BACK)
         {
             FlxG.sound.play(Paths.sound("cancelMenu"));
