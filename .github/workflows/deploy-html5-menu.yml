@@ -113,10 +113,6 @@ jobs:
             "site/assets/shared/weeks/weekList.txt"
             "site/manifest/stage_assets_story_mode.json"
             "site/manifest/stage_assets_sunky.json"
-            # Sunky's atlas is copied as a direct EXE image asset, not an
-            # entry inside stage_assets_sunky.json.
-            "site/assets/exe/images/sunky/sunker.png"
-            "site/assets/exe/images/sunky/sunker.xml"
             "site/assets/shared/data/too-slow/too-slow-hard.json"
             "site/assets/shared/data/too-slow/modchart.hx.txt"
             "site/assets/shared/stages/tooslow-story-mode.json"
@@ -312,7 +308,12 @@ jobs:
           ASSET_COMMIT="$(python3 -c 'import json; print(json.load(open("site/sonicexe-asset-routes.json"))["commit"])')"
           test "${#ASSET_COMMIT}" -eq 40
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/${GH_REPO}/${ASSET_COMMIT}/asset-version.txt" >/dev/null
+          # Sunky's original vanilla atlas is an on-demand asset in the
+          # external sunky pack. Its XML points to sunker.webp (not .png).
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/${GH_REPO}/${ASSET_COMMIT}/assets/sunky/images/vanilla/sunker.webp" >/dev/null
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/${GH_REPO}/${ASSET_COMMIT}/assets/sunky/images/vanilla/sunker.xml" >/dev/null
           echo "Verified external media revision: ${ASSET_COMMIT}"
+          echo "Verified original Sunky vanilla atlas (sunker.webp + sunker.xml) on the external media branch."
           du -sh site
 
       - name: Upload compiled game to GitHub Pages
