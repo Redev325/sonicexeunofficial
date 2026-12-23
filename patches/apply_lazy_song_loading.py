@@ -240,7 +240,7 @@ def patch_loading_state(path: Path) -> None:
 \t\t\tif (!finished) { finished = true; callback(); }
 \t\t}
 \t\tMusicBeatState.sonicEXEDebug("LOADING STATE: requesting stage library " + library);
-\t\tAssets.loadLibrary(library).onComplete(function (_) {
+\t\tSonicEXEAssetLoader.loadLibraryManifest(library).onComplete(function (_) {
 \t\t\tMusicBeatState.sonicEXEDebug("LOADING STATE: stage library ready " + library);
 \t\t\tfinish();
 \t\t}).onError(function (error) {
