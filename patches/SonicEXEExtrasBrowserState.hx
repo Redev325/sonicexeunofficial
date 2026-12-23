@@ -33,6 +33,8 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
     var flagSprite:FlxSprite;
     var pageLogo:FlxSprite;
     var activePreviewSong:String = "";
+    var previewLoadToken:Int = 0;
+    var previewLoading:Bool = false;
 
     public function new(category:String, screenTitle:String)
     {
@@ -374,6 +376,8 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
                 statusText.text = "TRACK: " + field(entry, "song", "");
                 if (activePreviewSong == field(entry, "song", "") && FlxG.sound.music != null && FlxG.sound.music.playing)
                     statusText.text += "     NOW PLAYING";
+                else if (previewLoading)
+                    statusText.text += "     LOADING INSTRUMENTAL...";
             case "cutscenes":
                 setPreview("sonicexe-extras/cutscenes/cutscene", "", 390, 160, 330, 285);
                 detailText.text = "ORIGINAL EXEUNOFFICIAL CUTSCENE\n\nPress ENTER to play this scene. The video opens in the browser's native video layer.";
@@ -558,10 +562,27 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
                         if (FlxG.sound.music.playing) FlxG.sound.music.pause();
                         else FlxG.sound.music.resume();
                     }
-                    else
+                    else if (!previewLoading)
                     {
-                        activePreviewSong = song;
-                        FlxG.sound.playMusic(Paths.inst(song), 0.82, false);
+                        if (FlxG.sound.music != null) FlxG.sound.music.stop();
+                        var requestedSong = song;
+                        var token = ++previewLoadToken;
+                        previewLoading = true;
+                        statusText.text = "LOADING " + requestedSong.toUpperCase() + "...";
+                        LoadingState.loadSongAudio(requestedSong, false, function():Void
+                        {
+                            if (token != previewLoadToken) return;
+                            previewLoading = false;
+                            activePreviewSong = requestedSong;
+                            FlxG.sound.playMusic(Paths.inst(requestedSong), 0.82, false);
+                            refreshSelection();
+                        }, function(error:Dynamic):Void
+                        {
+                            if (token != previewLoadToken) return;
+                            previewLoading = false;
+                            activePreviewSong = "";
+                            statusText.text = "COULD NOT LOAD THIS INSTRUMENTAL: " + Std.string(error);
+                        });
                     }
                     refreshSelection();
                 }
@@ -630,6 +651,8 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
         if (controls.BACK)
         {
             FlxG.sound.play(Paths.sound("cancelMenu"));
+            previewLoadToken++;
+            previewLoading = false;
             if (activePreviewSong.length > 0 && FlxG.sound.music != null) FlxG.sound.music.stop();
             MusicBeatState.switchState(new SonicEXEExtrasState());
         }
