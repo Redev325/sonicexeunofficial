@@ -22,7 +22,7 @@ class SonicEXEExtrasState extends MusicBeatState
     var selector:FlxSprite;
     var arrow:FlxSprite;
     var disco:FlxSprite;
-    var render:FlxSprite;
+    var renders:Array<FlxSprite> = [];
 
     override function create():Void
     {
@@ -50,22 +50,12 @@ class SonicEXEExtrasState extends MusicBeatState
         logo.scrollFactor.set();
         add(logo);
 
-        // The official render sheets are used as the right-side character collage.
-        render = new FlxSprite(730, 82).loadGraphic(Paths.image("sonicexe-extras/renders/3"));
-        render.setGraphicSize(Std.int(FlxG.width * 0.40), Std.int(FlxG.height * 0.70));
-        render.updateHitbox();
-        render.alpha = 0.84;
-        render.angle = -1.5;
-        render.scrollFactor.set();
-        add(render);
-
-        var renderFrame:FlxSprite = new FlxSprite(1010, 370).loadGraphic(Paths.image("sonicexe-extras/renders/5"));
-        renderFrame.setGraphicSize(220, 220);
-        renderFrame.updateHitbox();
-        renderFrame.alpha = 0.70;
-        renderFrame.angle = 4;
-        renderFrame.scrollFactor.set();
-        add(renderFrame);
+        // The five original Extras renders are Sparrow animations, not flat images.
+        addRender("3", "characters instancia");
+        addRender("2", "xaf instancia");
+        addRender("1", "cutscene instancia");
+        addRender("5", "oro instancia");
+        addRender("6", "quien instancia");
 
         for (i in 0...options.length)
         {
@@ -135,7 +125,36 @@ class SonicEXEExtrasState extends MusicBeatState
         selector.setPosition(optionBoxes[selected].x - 8, optionBoxes[selected].y - 3);
         arrow.setPosition(optionBoxes[selected].x + optionBoxes[selected].width - 2,
             optionBoxes[selected].y + (optionBoxes[selected].height - arrow.height) * 0.5);
+        refreshRender();
         if (change != 0) FlxG.sound.play(Paths.sound("scrollMenu"));
+    }
+
+    function addRender(sheet:String, prefix:String):Void
+    {
+        var sprite:FlxSprite = new FlxSprite(750, 120);
+        sprite.frames = Paths.getSparrowAtlas("sonicexe-extras/renders/" + sheet);
+        sprite.animation.addByPrefix("loop", prefix, 24, true);
+        sprite.animation.play("loop", true);
+        sprite.scale.set(0.30, 0.30);
+        sprite.updateHitbox();
+        sprite.scrollFactor.set();
+        sprite.visible = false;
+        sprite.active = false;
+        renders.push(sprite);
+        add(sprite);
+    }
+
+    function refreshRender():Void
+    {
+        if (renders.length == 0) return;
+        var renderIndex = selected >= renders.length ? renders.length - 1 : selected;
+        for (i in 0...renders.length)
+        {
+            var active = i == renderIndex;
+            renders[i].visible = active;
+            renders[i].active = active;
+            renders[i].alpha = active ? 1.0 : 0.0;
+        }
     }
 
     function openSelection():Void
