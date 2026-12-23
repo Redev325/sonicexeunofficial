@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="simulation-error.webp">
+<SubTexture name="simulation-error error0000" x="835" y="2027" width="825" height="222" frameX="-231" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0001" x="830" y="0" width="810" height="225" frameX="-253" frameY="-190" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0002" x="0" y="1354" width="816" height="223" frameX="-241" frameY="-195" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0003" x="819" y="904" width="843" height="223" frameX="-223" frameY="-195" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0004" x="840" y="1803" width="836" height="222" frameX="-222" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0005" x="0" y="0" width="828" height="227" frameX="-227" frameY="-196" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0006" x="0" y="453" width="840" height="224" frameX="-193" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0007" x="818" y="1354" width="811" height="223" frameX="-198" frameY="-196" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0008" x="830" y="227" width="848" height="224" frameX="-202" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0009" x="0" y="229" width="827" height="222" frameX="-236" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0010" x="0" y="2027" width="833" height="222" frameX="-198" frameY="-192" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0011" x="0" y="679" width="817" height="224" frameX="-246" frameY="-196" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0012" x="852" y="2251" width="831" height="221" frameX="-228" frameY="-194" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0013" x="819" y="679" width="849" height="223" frameX="-186" frameY="-190" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0014" x="0" y="1129" width="840" height="223" frameX="-201" frameY="-194" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0015" x="0" y="2474" width="843" height="220" frameX="-213" frameY="-195" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0016" x="845" y="2474" width="809" height="220" frameX="-206" frameY="-195" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0017" x="842" y="1129" width="818" height="223" frameX="-201" frameY="-195" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0018" x="0" y="1579" width="850" height="222" frameX="-184" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0019" x="842" y="453" width="837" height="224" frameX="-200" frameY="-195" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0020" x="852" y="1579" width="839" height="222" frameX="-227" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0021" x="0" y="2251" width="850" height="221" frameX="-205" frameY="-194" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0022" x="0" y="905" width="815" height="222" frameX="-203" frameY="-193" frameWidth="1264" frameHeight="586" />
+<SubTexture name="simulation-error error0023" x="0" y="1803" width="838" height="222" frameX="-199" frameY="-193" frameWidth="1264" frameHeight="586" />
+</TextureAtlas>

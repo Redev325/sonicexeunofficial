@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="fuegocaca.webp">
+	<!-- Created with Adobe Animate version 24.0.3.19 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="fuegocaca instancia 10000" x="0" y="0" width="2695" height="1293" frameX="0" frameY="0" frameWidth="2695" frameHeight="1294" />
+	<SubTexture name="fuegocaca instancia 10001" x="0" y="0" width="2695" height="1293" frameX="0" frameY="0" frameWidth="2695" frameHeight="1294" />
+	<SubTexture name="fuegocaca instancia 10002" x="0" y="0" width="2695" height="1293" frameX="0" frameY="0" frameWidth="2695" frameHeight="1294" />
+	<SubTexture name="fuegocaca instancia 10003" x="0" y="0" width="2695" height="1293" frameX="0" frameY="0" frameWidth="2695" frameHeight="1294" />
+	<SubTexture name="fuegocaca instancia 10004" x="0" y="0" width="2695" height="1293" frameX="0" frameY="0" frameWidth="2695" frameHeight="1294" />
+	<SubTexture name="fuegocaca instancia 10005" x="2697" y="0" width="2695" height="1281" frameX="0" frameY="-12" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10006" x="2697" y="0" width="2695" height="1281" frameX="0" frameY="-12" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10007" x="2697" y="0" width="2695" height="1281" frameX="0" frameY="-12" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10008" x="2697" y="0" width="2695" height="1281" frameX="0" frameY="-12" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10009" x="2697" y="0" width="2695" height="1281" frameX="0" frameY="-12" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10010" x="2697" y="1283" width="2695" height="1258" frameX="0" frameY="-36" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10011" x="2697" y="1283" width="2695" height="1258" frameX="0" frameY="-36" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10012" x="2697" y="1283" width="2695" height="1258" frameX="0" frameY="-36" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10013" x="2697" y="1283" width="2695" height="1258" frameX="0" frameY="-36" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10014" x="2697" y="1283" width="2695" height="1258" frameX="0" frameY="-36" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10015" x="0" y="1295" width="2695" height="1243" frameX="0" frameY="-51" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10016" x="0" y="1295" width="2695" height="1243" frameX="0" frameY="-51" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10017" x="0" y="1295" width="2695" height="1243" frameX="0" frameY="-51" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10018" x="0" y="1295" width="2695" height="1243" frameX="0" frameY="-51" frameWidth="2695" frameHeight="1294"/>
+	<SubTexture name="fuegocaca instancia 10019" x="0" y="1295" width="2695" height="1243" frameX="0" frameY="-51" frameWidth="2695" frameHeight="1294"/>
+</TextureAtlas>

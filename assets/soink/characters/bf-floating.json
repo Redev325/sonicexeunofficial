@@ -1,0 +1,87 @@
+{
+	"animations": [
+		{
+			"offsets": [-329, 285],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"loop": false,
+			"offsets": [-340, 324],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "arriba",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-311, 268],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "abajo",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-337, 280],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "derecha",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-312, 288],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "izquierda bf instancia 1",
+			"indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+		},
+		{
+			"offsets": [-335, 280],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUPmiss",
+			"loop": false,
+			"name": "miss"
+		},
+		{
+			"offsets": [-335, 280],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"loop": false,
+			"name": "miss"
+		},
+		{
+			"offsets": [-335, 280],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"loop": false,
+			"name": "miss"
+		},
+		{
+			"offsets": [-335, 280],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"loop": false,
+			"name": "miss"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/bf-floating",
+	"position": [390, -110],
+	"healthicon": "bf-lightblue",
+	"flip_x": true,
+	"healthbar_colors": [224, 255, 254],
+	"camera_position": [-850, -300],
+	"sing_duration": 6.1,
+	"scale": 1,
+	"_editor_isPlayer": true
+}

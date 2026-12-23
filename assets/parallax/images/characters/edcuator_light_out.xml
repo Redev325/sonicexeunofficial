@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="edcuator_light_out.webp">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="edcuator down pose 00010000" x="792" y="1499" width="188" height="179" frameX="-37" frameY="-48" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00020000" x="1201" y="1556" width="188" height="179" frameX="-37" frameY="-47" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00030000" x="594" y="1645" width="185" height="179" frameX="-37" frameY="-45" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00040000" x="781" y="1680" width="185" height="179" frameX="-37" frameY="-44" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00050000" x="1391" y="1579" width="187" height="179" frameX="-37" frameY="-42" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00060000" x="601" y="1464" width="189" height="179" frameX="-37" frameY="-40" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00070000" x="223" y="1440" width="179" height="190" frameX="-37" frameY="-39" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator down pose 00080000" x="1008" y="1401" width="191" height="179" frameX="-37" frameY="-38" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00090000" x="0" y="1265" width="192" height="179" frameX="-37" frameY="-37" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00100000" x="620" y="1283" width="192" height="179" frameX="-37" frameY="-37" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00110000" x="407" y="1301" width="192" height="179" frameX="-37" frameY="-37" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00120000" x="814" y="1318" width="192" height="179" frameX="-37" frameY="-37" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00130000" x="1264" y="1375" width="192" height="179" frameX="-37" frameY="-37" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator down pose 00140000" x="1668" y="1382" width="192" height="179" frameX="-37" frameY="-37" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00010000" x="215" y="483" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00020000" x="0" y="503" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00030000" x="645" y="522" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00040000" x="860" y="532" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00050000" x="430" y="534" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00060000" x="1342" y="535" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00070000" x="1075" y="548" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00080000" x="1557" y="550" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00090000" x="215" y="611" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00100000" x="1710" y="892" width="153" height="206" frameX="-84" frameY="-32" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator idle 00110000" x="0" y="374" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00120000" x="697" y="393" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00130000" x="912" y="403" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00140000" x="215" y="739" width="212" height="128" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00150000" x="0" y="759" width="212" height="128" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00160000" x="1290" y="663" width="212" height="129" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00170000" x="1075" y="676" width="212" height="129" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00180000" x="0" y="220" width="213" height="152" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00190000" x="1504" y="678" width="212" height="129" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00200000" x="1718" y="678" width="128" height="212" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator idle 00210000" x="645" y="778" width="212" height="128" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00220000" x="859" y="788" width="212" height="128" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00230000" x="429" y="790" width="212" height="128" frameX="-86" frameY="-26" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00240000" x="215" y="223" width="213" height="128" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00250000" x="215" y="353" width="213" height="128" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00260000" x="430" y="405" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00270000" x="1387" y="406" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00280000" x="1127" y="419" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00290000" x="1602" y="421" width="213" height="127" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00300000" x="0" y="631" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00310000" x="645" y="650" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00320000" x="860" y="660" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00330000" x="430" y="662" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator idle 00340000" x="215" y="483" width="213" height="126" frameX="-86" frameY="-25" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00010000" x="404" y="1482" width="188" height="222" frameX="-9" frameY="-51" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00020000" x="0" y="1446" width="221" height="190" frameX="-10" frameY="-49" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator left pose00030000" x="1048" y="1205" width="214" height="194" frameX="-14" frameY="-44" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator left pose00040000" x="839" y="1117" width="207" height="199" frameX="-19" frameY="-38" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator left pose00050000" x="1062" y="1005" width="204" height="198" frameX="-27" frameY="-33" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00060000" x="853" y="918" width="207" height="197" frameX="-28" frameY="-29" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00070000" x="1073" y="807" width="208" height="196" frameX="-31" frameY="-28" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00080000" x="1289" y="794" width="209" height="194" frameX="-35" frameY="-27" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00090000" x="1500" y="809" width="208" height="194" frameX="-38" frameY="-28" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00100000" x="214" y="869" width="208" height="193" frameX="-41" frameY="-28" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00110000" x="643" y="908" width="208" height="192" frameX="-44" frameY="-29" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00120000" x="0" y="889" width="208" height="193" frameX="-45" frameY="-29" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00130000" x="424" y="920" width="207" height="195" frameX="-44" frameY="-30" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator left pose00140000" x="1283" y="990" width="207" height="195" frameX="-44" frameY="-30" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00010000" x="1469" y="1188" width="197" height="196" frameX="-70" frameY="-35" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator right pose00020000" x="206" y="1246" width="199" height="192" frameX="-70" frameY="-39" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator right pose00030000" x="982" y="1582" width="202" height="186" frameX="-70" frameY="-45" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator right pose00040000" x="0" y="1638" width="203" height="185" frameX="-70" frameY="-46" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator right pose00050000" x="205" y="1638" width="185" height="203" frameX="-70" frameY="-46" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00060000" x="1657" y="1563" width="201" height="187" frameX="-70" frameY="-44" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator right pose00070000" x="1458" y="1386" width="197" height="191" frameX="-70" frameY="-40" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="edcuator right pose00080000" x="1668" y="1188" width="195" height="192" frameX="-70" frameY="-36" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00090000" x="1268" y="1187" width="199" height="186" frameX="-70" frameY="-32" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00100000" x="416" y="1117" width="202" height="182" frameX="-70" frameY="-29" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00110000" x="1492" y="1005" width="204" height="181" frameX="-70" frameY="-27" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00120000" x="210" y="1064" width="204" height="180" frameX="-70" frameY="-27" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00130000" x="0" y="1084" width="204" height="179" frameX="-70" frameY="-27" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator right pose00140000" x="633" y="1102" width="204" height="179" frameX="-70" frameY="-27" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00010000" x="0" y="0" width="233" height="218" frameX="-34" frameY="-7" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00020000" x="235" y="0" width="231" height="221" frameX="-31" frameY="-8" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00030000" x="1162" y="0" width="228" height="216" frameX="-34" frameY="-11" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00040000" x="1621" y="211" width="226" height="208" frameX="-36" frameY="-13" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00050000" x="1160" y="218" width="225" height="199" frameX="-39" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00060000" x="1392" y="212" width="226" height="192" frameX="-42" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00070000" x="697" y="203" width="227" height="188" frameX="-45" frameY="-13" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00080000" x="931" y="0" width="229" height="191" frameX="-45" frameY="-11" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00090000" x="468" y="0" width="230" height="196" frameX="-45" frameY="-9" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00100000" x="700" y="0" width="229" height="201" frameX="-45" frameY="-10" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00110000" x="468" y="198" width="227" height="205" frameX="-46" frameY="-12" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00120000" x="931" y="193" width="227" height="208" frameX="-46" frameY="-12" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00130000" x="1621" y="0" width="227" height="209" frameX="-46" frameY="-12" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="edcuator up pose00140000" x="1392" y="0" width="227" height="210" frameX="-46" frameY="-12" frameWidth="320" frameHeight="240" rotated="true" />
+</TextureAtlas>

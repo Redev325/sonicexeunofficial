@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="waterfalls.webp">
+<SubTexture name="idle0000" x="0" y="0" width="3640" height="1121" frameX="-199" frameY="-302" frameWidth="4470" frameHeight="1862" />
+<SubTexture name="idle0001" x="3642" y="0" width="3565" height="1111" frameX="-274" frameY="-312" frameWidth="4470" frameHeight="1862" />
+<SubTexture name="idle0002" x="3642" y="1113" width="3565" height="1111" frameX="-274" frameY="-312" frameWidth="4470" frameHeight="1862" />
+<SubTexture name="idle0003" x="0" y="1123" width="3565" height="1111" frameX="-274" frameY="-312" frameWidth="4470" frameHeight="1862" />
+</TextureAtlas>

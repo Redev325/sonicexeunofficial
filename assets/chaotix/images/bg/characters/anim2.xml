@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="anim2.webp">
+<SubTexture name="idle0000" x="0" y="379" width="236" height="198" frameX="-14" frameY="-20" frameWidth="232" frameHeight="256" rotated="true" />
+<SubTexture name="idle0001" x="249" y="251" width="198" height="241" frameX="-14" frameY="-15" frameWidth="232" frameHeight="256" />
+<SubTexture name="idle0002" x="0" y="186" width="247" height="191" frameX="-17" frameY="-9" frameWidth="232" frameHeight="256" rotated="true" />
+<SubTexture name="idle0003" x="258" y="0" width="186" height="249" frameX="-20" frameY="-7" frameWidth="232" frameHeight="256" />
+<SubTexture name="idle0004" x="0" y="0" width="256" height="184" frameX="-21" frameY="0" frameWidth="232" frameHeight="256" rotated="true" />
+</TextureAtlas>

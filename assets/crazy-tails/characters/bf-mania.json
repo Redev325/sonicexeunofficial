@@ -1,0 +1,95 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "danceLeft",
+			"fps": 24,
+			"name": "l",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-6, 0],
+			"anim": "danceRight",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/r",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [79, 15],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [12, -41],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-5, 76],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [1, -6],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [68, 9],
+			"anim": "singLEFTmiss",
+			"fps": 24,
+			"name": "left miss",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [14, -67],
+			"anim": "singDOWNmiss",
+			"fps": 24,
+			"name": "down miss",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-6, 48],
+			"anim": "singUPmiss",
+			"fps": 24,
+			"name": "up miss",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-6, -4],
+			"anim": "singRIGHTmiss",
+			"fps": 24,
+			"name": "right miss",
+			"indices": []
+		}
+	],
+	"vocals_file": "bf",
+	"no_antialiasing": false,
+	"image": "characters/dumpbf p1",
+	"position": [250, 150],
+	"healthicon": "crazybf",
+	"flip_x": true,
+	"healthbar_colors": [51, 134, 207],
+	"camera_position": [0, 0],
+	"sing_duration": 6.1,
+	"scale": 0.6,
+	"_editor_isPlayer": true
+}

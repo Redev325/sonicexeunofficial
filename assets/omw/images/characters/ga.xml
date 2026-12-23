@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ga.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="feto instancia 10000" x="1453" y="1950" width="450" height="447" frameX="-171" frameY="-1" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10001" x="0" y="1988" width="457" height="436" frameX="-165" frameY="-10" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10002" x="987" y="1924" width="464" height="425" frameX="-158" frameY="-18" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10003" x="1535" y="1534" width="470" height="414" frameX="-152" frameY="-27" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10004" x="0" y="1580" width="477" height="406" frameX="-145" frameY="-35" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10005" x="500" y="1572" width="485" height="399" frameX="-138" frameY="-43" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10006" x="1042" y="1532" width="491" height="390" frameX="-132" frameY="-52" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10007" x="0" y="1195" width="498" height="383" frameX="-125" frameY="-60" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10008" x="535" y="1189" width="505" height="381" frameX="-118" frameY="-63" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10009" x="1652" y="1152" width="511" height="380" frameX="-112" frameY="-66" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10010" x="1131" y="1152" width="519" height="378" frameX="-105" frameY="-69" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10011" x="1544" y="773" width="526" height="377" frameX="-98" frameY="-72" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10012" x="0" y="816" width="533" height="377" frameX="-92" frameY="-74" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10013" x="588" y="808" width="541" height="379" frameX="-85" frameY="-74" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10014" x="1161" y="580" width="381" height="549" frameX="-78" frameY="-74" frameWidth="642" frameHeight="548" rotated="true" />
+	<SubTexture name="feto instancia 10015" x="1607" y="388" width="555" height="383" frameX="-72" frameY="-73" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10016" x="1607" y="0" width="563" height="386" frameX="-65" frameY="-72" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10017" x="588" y="417" width="571" height="389" frameX="-58" frameY="-71" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10018" x="1213" y="0" width="392" height="578" frameX="-52" frameY="-70" frameWidth="642" frameHeight="548" rotated="true" />
+	<SubTexture name="feto instancia 10019" x="0" y="416" width="586" height="398" frameX="-45" frameY="-68" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10020" x="607" y="0" width="604" height="415" frameX="-38" frameY="-65" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10021" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10022" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10023" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10024" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10025" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10026" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10027" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10028" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10029" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10030" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10031" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10032" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10033" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10034" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="feto instancia 10035" x="0" y="0" width="605" height="414" frameX="-37" frameY="-64" frameWidth="642" frameHeight="548"/>
+	<SubTexture name="xd instancia 10000" x="479" y="1973" width="460" height="451" frameX="-1" frameY="-1" frameWidth="514" frameHeight="466" rotated="true" />
+</TextureAtlas>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="red.webp">
+	<!-- Created with Adobe Animate version 22.0.7.214 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="red0000" x="0" y="0" width="125" height="112" frameX="0" frameY="-13" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0001" x="0" y="0" width="125" height="112" frameX="0" frameY="-13" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0002" x="127" y="0" width="125" height="112" frameX="0" frameY="-13" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0003" x="127" y="0" width="125" height="112" frameX="0" frameY="-13" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0004" x="0" y="114" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0005" x="0" y="114" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0006" x="127" y="114" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+	<SubTexture name="red0007" x="127" y="114" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+</TextureAtlas>

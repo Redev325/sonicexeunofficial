@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [195, -1],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-57, -135],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-13, 98],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-69, -83],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [35, 15],
+			"anim": "laugh",
+			"fps": 24,
+			"name": "risa",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [99, 23],
+			"anim": "anim",
+			"fps": 24,
+			"name": "escape",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [106, 23],
+			"anim": "s",
+			"fps": 24,
+			"name": "enconder",
+			"indices": []
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+			"name": "idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/exeteiros",
+	"position": [0, 0],
+	"healthicon": "exetior",
+	"flip_x": false,
+	"healthbar_colors": [0, 49, 106],
+	"camera_position": [0, 0],
+	"sing_duration": 6.1,
+	"scale": 1.05,
+	"_editor_isPlayer": false
+}

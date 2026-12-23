@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="hogwaterfall.webp">
+	<!-- Created with FNF Spritesheet and XML Maker -->
+	<SubTexture name="leftwatermark0000" x="732" y="0" width="259" height="240" frameX="-26" frameY="-20" frameWidth="315" frameHeight="295"/>
+	<SubTexture name="leftwatermark0001" x="706" y="673" width="282" height="278" frameX="-24" frameY="-5" frameWidth="315" frameHeight="295"/>
+	<SubTexture name="leftwatermark0002" x="721" y="355" width="261" height="273" frameX="-29" frameY="-12" frameWidth="315" frameHeight="295"/>
+	<SubTexture name="leftwatermark0003" x="704" y="1017" width="286" height="258" frameX="-12" frameY="-18" frameWidth="315" frameHeight="295"/>
+	<SubTexture name="rightwaterfall0000" x="0" y="1017" width="702" height="307" frameX="-8" frameY="-28" frameWidth="750" frameHeight="375"/>
+	<SubTexture name="rightwaterfall0001" x="0" y="355" width="719" height="316" frameX="-16" frameY="-36" frameWidth="750" frameHeight="375"/>
+	<SubTexture name="rightwaterfall0002" x="0" y="673" width="704" height="342" frameX="-8" frameY="-20" frameWidth="750" frameHeight="375"/>
+	<SubTexture name="rightwaterfall0003" x="0" y="0" width="730" height="353" frameX="-9" frameY="-12" frameWidth="750" frameHeight="375"/>
+</TextureAtlas>

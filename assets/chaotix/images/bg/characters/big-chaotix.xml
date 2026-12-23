@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="big-chaotix.webp">
+<SubTexture name="big-chaotix stance0000" x="0" y="0" width="381" height="268" frameX="-65" frameY="-14" frameWidth="512" frameHeight="288" />
+<SubTexture name="big-chaotix stance0001" x="0" y="270" width="380" height="265" frameX="-65" frameY="-17" frameWidth="512" frameHeight="288" />
+<SubTexture name="big-chaotix stance0002" x="0" y="537" width="379" height="262" frameX="-65" frameY="-20" frameWidth="512" frameHeight="288" />
+<SubTexture name="big-chaotix stance0003" x="0" y="801" width="379" height="257" frameX="-65" frameY="-25" frameWidth="512" frameHeight="288" />
+</TextureAtlas>

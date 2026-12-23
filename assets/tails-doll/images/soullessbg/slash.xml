@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="slash.webp">
+	<!-- Created with Adobe Animate version 21.0.1.37179 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="slash0000" x="0" y="0" width="1045" height="779"/>
+	<SubTexture name="slash0001" x="1047" y="0" width="1045" height="779"/>
+	<SubTexture name="slash0002" x="1047" y="0" width="1045" height="779"/>
+	<SubTexture name="slash0003" x="2094" y="0" width="1045" height="779"/>
+	<SubTexture name="slash0004" x="3141" y="0" width="1045" height="779"/>
+	<SubTexture name="slash0005" x="0" y="781" width="1045" height="779"/>
+	<SubTexture name="slash0006" x="1047" y="781" width="1045" height="779"/>
+	<SubTexture name="slash0007" x="2094" y="781" width="1045" height="779"/>
+	<SubTexture name="slash0008" x="3141" y="781" width="1045" height="779"/>
+	<SubTexture name="slash0009" x="0" y="1562" width="1045" height="779"/>
+	<SubTexture name="slash0010" x="1047" y="1562" width="1045" height="779"/>
+	<SubTexture name="slash0011" x="2094" y="1562" width="1045" height="779"/>
+	<SubTexture name="slash0012" x="3141" y="1562" width="1045" height="779"/>
+	<SubTexture name="slash0013" x="0" y="2343" width="1045" height="779"/>
+	<SubTexture name="slash0014" x="1047" y="2343" width="1045" height="779"/>
+	<SubTexture name="slash0015" x="2094" y="2343" width="1045" height="779"/>
+	<SubTexture name="slash0016" x="3141" y="2343" width="1044" height="778" frameX="0" frameY="0" frameWidth="1045" frameHeight="779" />
+</TextureAtlas>

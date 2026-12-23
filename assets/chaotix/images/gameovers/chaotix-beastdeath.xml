@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="chaotix-beastdeath.webp">
+<SubTexture name="chaotix-beastdeath gore0000" x="0" y="0" width="362" height="205" frameX="0" frameY="0" frameWidth="362" frameHeight="205" />
+<SubTexture name="chaotix-beastdeath gore0001" x="0" y="207" width="362" height="205" frameX="0" frameY="0" frameWidth="362" frameHeight="205" />
+<SubTexture name="chaotix-beastdeath gore0002" x="0" y="414" width="362" height="205" frameX="0" frameY="0" frameWidth="362" frameHeight="205" />
+<SubTexture name="chaotix-beastdeath gore0003" x="0" y="621" width="362" height="205" frameX="0" frameY="0" frameWidth="362" frameHeight="205" />
+<SubTexture name="chaotix-beastdeath gore0004" x="0" y="828" width="362" height="205" frameX="0" frameY="0" frameWidth="362" frameHeight="205" />
+</TextureAtlas>

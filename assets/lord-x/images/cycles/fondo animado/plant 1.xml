@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="plant 1.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 43 instancia 10000" x="0" y="1916" width="1392" height="955" frameX="0" frameY="0" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10001" x="0" y="1916" width="1392" height="955" frameX="0" frameY="0" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10002" x="2789" y="1395" width="955" height="1390" frameX="0" frameY="-2" frameWidth="958" frameHeight="1393"/>
+	<SubTexture name="Símbolo 43 instancia 10003" x="2789" y="1395" width="955" height="1390" frameX="0" frameY="-2" frameWidth="958" frameHeight="1393"/>
+	<SubTexture name="Símbolo 43 instancia 10004" x="2782" y="2787" width="955" height="1385" frameX="0" frameY="-7" frameWidth="958" frameHeight="1393"/>
+	<SubTexture name="Símbolo 43 instancia 10005" x="1388" y="2875" width="1385" height="955" frameX="0" frameY="-7" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10006" x="1395" y="959" width="1392" height="957" frameX="0" frameY="0" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10007" x="0" y="0" width="1393" height="957" frameX="0" frameY="0" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10008" x="2790" y="0" width="955" height="1393" frameX="0" frameY="0" frameWidth="958" frameHeight="1393"/>
+	<SubTexture name="Símbolo 43 instancia 10009" x="0" y="959" width="1393" height="955" frameX="0" frameY="0" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10010" x="2789" y="1395" width="955" height="1390" frameX="0" frameY="-2" frameWidth="958" frameHeight="1393"/>
+	<SubTexture name="Símbolo 43 instancia 10011" x="2789" y="1395" width="955" height="1390" frameX="0" frameY="-2" frameWidth="958" frameHeight="1393"/>
+	<SubTexture name="Símbolo 43 instancia 10012" x="1394" y="1918" width="1386" height="955" frameX="0" frameY="-7" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10013" x="0" y="2873" width="1386" height="955" frameX="0" frameY="-7" frameWidth="958" frameHeight="1393" rotated="true" />
+	<SubTexture name="Símbolo 43 instancia 10014" x="1395" y="0" width="1393" height="957" frameX="0" frameY="0" frameWidth="958" frameHeight="1393" rotated="true" />
+</TextureAtlas>

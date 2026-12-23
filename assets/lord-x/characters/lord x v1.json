@@ -1,0 +1,55 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [-46, 61],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [73, -52],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [15, -78],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Carpeta de elementos duplicados/down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-82, -31],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"offsets": [-87, -83],
+			"loop": true,
+			"fps": 12,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/LordXFATEP1",
+	"position": [-240, -100],
+	"healthicon": "lordx-p2",
+	"flip_x": false,
+	"healthbar_colors": [86, 90, 103],
+	"camera_position": [-30, 260],
+	"sing_duration": 10,
+	"scale": 0.63,
+	"_editor_isPlayer": false
+}

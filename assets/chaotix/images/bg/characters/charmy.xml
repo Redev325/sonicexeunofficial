@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="charmy.webp">
+<SubTexture name="scared0000" x="30" y="24" width="15" height="22" frameX="-3" frameY="-2" frameWidth="21" frameHeight="24" />
+<SubTexture name="scared0001" x="57" y="0" width="15" height="22" frameX="-3" frameY="-2" frameWidth="21" frameHeight="24" />
+<SubTexture name="charmy idle0000" x="57" y="22" width="15" height="21" frameX="-25" frameY="-18" frameWidth="72" frameHeight="47" />
+<SubTexture name="charmy idle0001" x="0" y="24" width="15" height="22" frameX="-25" frameY="-18" frameWidth="72" frameHeight="47" />
+<SubTexture name="charmy idle0002" x="15" y="24" width="15" height="22" frameX="-25" frameY="-18" frameWidth="72" frameHeight="47" />
+<SubTexture name="charmy idle0003" x="28" y="0" width="15" height="23" frameX="-25" frameY="-17" frameWidth="72" frameHeight="47" />
+<SubTexture name="charmy idle0004" x="0" y="0" width="14" height="24" frameX="-26" frameY="-16" frameWidth="72" frameHeight="47" />
+<SubTexture name="charmy idle0005" x="14" y="0" width="14" height="24" frameX="-26" frameY="-15" frameWidth="72" frameHeight="47" />
+<SubTexture name="charmy idle0006" x="43" y="0" width="14" height="23" frameX="-26" frameY="-16" frameWidth="72" frameHeight="47" />
+</TextureAtlas>

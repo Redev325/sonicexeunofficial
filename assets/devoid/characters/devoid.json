@@ -1,0 +1,119 @@
+{
+	"animations": [
+		{
+			"offsets": [136, -1],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left"
+		},
+		{
+			"offsets": [18, 16],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down"
+		},
+		{
+			"offsets": [14, 145],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up"
+		},
+		{
+			"offsets": [42, -5],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "right"
+		},
+		{
+			"offsets": [134, 32],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "altleft"
+		},
+		{
+			"offsets": [40, -38],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "altdown"
+		},
+		{
+			"offsets": [22, 130],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "altup"
+		},
+		{
+			"offsets": [-8, 20],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "altright"
+		},
+		{
+			"offsets": [20, -80],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-hard",
+			"indices": [],
+			"name": "hleft"
+		},
+		{
+			"offsets": [80, -210],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-hard",
+			"indices": [],
+			"name": "hdown"
+		},
+		{
+			"offsets": [18, -116],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-hard",
+			"indices": [],
+			"name": "hup"
+		},
+		{
+			"offsets": [-60, -130],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-hard",
+			"indices": [],
+			"name": "hright"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/devoid",
+	"position": [0, 0],
+	"healthicon": "devoid",
+	"flip_x": false,
+	"healthbar_colors": [66, 55, 162],
+	"camera_position": [0, 0],
+	"sing_duration": 10,
+	"scale": 0.9,
+	"_editor_isPlayer": false
+}

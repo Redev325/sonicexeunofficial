@@ -1,0 +1,191 @@
+{
+	"animations": [
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "Idle"
+		},
+		{
+			"offsets": [237, 29],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Left"
+		},
+		{
+			"offsets": [126, -13],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Down"
+		},
+		{
+			"offsets": [126, 93],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Up"
+		},
+		{
+			"offsets": [61, -4],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Right"
+		},
+		{
+			"offsets": [-30, 20],
+			"loop": false,
+			"fps": 24,
+			"anim": "myturn",
+			"indices": [],
+			"name": "MyTurn"
+		},
+		{
+			"offsets": [70, 542],
+			"loop": false,
+			"fps": 24,
+			"anim": "ending",
+			"indices": [],
+			"name": "Ending"
+		},
+		{
+			"offsets": [627, 321],
+			"loop": false,
+			"fps": 24,
+			"anim": "attack",
+			"indices": [],
+			"name": "Dodge"
+		},
+		{
+			"offsets": [0, 5],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle-alt",
+			"indices": [],
+			"name": "IdleAlt"
+		},
+		{
+			"offsets": [237, 29],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "LeftAlt"
+		},
+		{
+			"offsets": [126, -13],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "DownAlt"
+		},
+		{
+			"offsets": [126, 93],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-alt",
+			"indices": [],
+			"name": "UpAlt"
+		},
+		{
+			"offsets": [61, -5],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "RightAlt"
+		},
+		{
+			"offsets": [424, 225],
+			"loop": false,
+			"fps": 24,
+			"anim": "attack-alt",
+			"indices": [],
+			"name": "DodgeAlt"
+		},
+		{
+			"loop": true,
+			"offsets": [-245, -94],
+			"anim": "trans1",
+			"fps": 12,
+			"name": "trans1",
+			"indices": []
+		},
+		{
+			"offsets": [-151, -122],
+			"loop": true,
+			"fps": 12,
+			"anim": "trans2",
+			"indices": [],
+			"name": "trans2"
+		},
+		{
+			"offsets": [-133, -99],
+			"loop": true,
+			"fps": 12,
+			"anim": "trans3",
+			"indices": [],
+			"name": "trans3"
+		},
+		{
+			"offsets": [-46, 49],
+			"loop": true,
+			"fps": 12,
+			"anim": "trans4",
+			"indices": [],
+			"name": "trans4"
+		},
+		{
+			"offsets": [228, 291],
+			"loop": true,
+			"fps": 12,
+			"anim": "trans5",
+			"indices": [],
+			"name": "trans5"
+		},
+		{
+			"offsets": [137, 263],
+			"loop": true,
+			"fps": 12,
+			"anim": "trans6",
+			"indices": [],
+			"name": "trans6"
+		},
+		{
+			"offsets": [333, 850],
+			"loop": true,
+			"fps": 12,
+			"anim": "trans7",
+			"indices": [],
+			"name": "trans7"
+		},
+		{
+			"offsets": [359, 729],
+			"loop": false,
+			"fps": 12,
+			"anim": "trans8",
+			"indices": [],
+			"name": "trans8"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/hog",
+	"position": [0, 0],
+	"healthicon": "hog",
+	"flip_x": false,
+	"healthbar_colors": [28, 45, 166],
+	"camera_position": [0, 0],
+	"sing_duration": 8,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

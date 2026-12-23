@@ -1,0 +1,55 @@
+{
+	"animations": [
+		{
+			"offsets": [138, -7],
+			"indices": [],
+			"fps": 18,
+			"anim": "idle",
+			"loop": true,
+			"name": "idle"
+		},
+		{
+			"offsets": [1108, -19],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT",
+			"loop": false,
+			"name": "left"
+		},
+		{
+			"offsets": [531, -159],
+			"indices": [],
+			"fps": 24,
+			"anim": "singDOWN",
+			"loop": false,
+			"name": "down"
+		},
+		{
+			"offsets": [264, 245],
+			"indices": [],
+			"fps": 24,
+			"anim": "singUP",
+			"loop": false,
+			"name": "up"
+		},
+		{
+			"offsets": [228, -30],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT",
+			"loop": false,
+			"name": "right"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/crazy tails 2",
+	"position": [350, -330],
+	"healthicon": "crazytails",
+	"flip_x": false,
+	"healthbar_colors": [255, 178, 109],
+	"camera_position": [-170, 120],
+	"sing_duration": 10,
+	"scale": 0.9,
+	"_editor_isPlayer": false
+}

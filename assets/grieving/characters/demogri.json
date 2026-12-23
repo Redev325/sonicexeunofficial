@@ -1,0 +1,263 @@
+{
+	"animations": [
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"loop": false,
+			"offsets": [207, 8],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [54, 0],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [47, 103],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [45, 6],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [30, 29],
+			"anim": "idle2",
+			"fps": 24,
+			"name": "idle2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [207, 46],
+			"anim": "singLEFT2",
+			"fps": 24,
+			"name": "left2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [30, 29],
+			"anim": "singDOWN2",
+			"fps": 24,
+			"name": "down2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [35, 97],
+			"anim": "singUP2",
+			"fps": 24,
+			"name": "up2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [30, 29],
+			"anim": "singRIGHT2",
+			"fps": 24,
+			"name": "right2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [53, 17],
+			"anim": "idle3",
+			"fps": 24,
+			"name": "idle3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [207, 18],
+			"anim": "singLEFT3",
+			"fps": 24,
+			"name": "left3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [54, 23],
+			"anim": "singDOWN3",
+			"fps": 24,
+			"name": "down3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [52, 103],
+			"anim": "singUP3",
+			"fps": 24,
+			"name": "up3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [52, 17],
+			"anim": "singRIGHT3",
+			"fps": 24,
+			"name": "right3",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [53, 63],
+			"anim": "o",
+			"fps": 24,
+			"name": "looking",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [55, 33],
+			"anim": "aydiosmio",
+			"fps": 24,
+			"name": "aikemiedoyomevoid",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [110, 110],
+			"anim": "singLEFT-alt",
+			"fps": 24,
+			"name": "altleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-40, -80],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "altdown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [150, 129],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "altup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [36, 60],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "altright",
+			"indices": []
+		},
+		{
+			"offsets": [4, 21],
+			"loop": false,
+			"fps": 24,
+			"anim": "uh oh",
+			"indices": [],
+			"name": "uhoh"
+		},
+		{
+			"loop": false,
+			"offsets": [90, 85],
+			"anim": "singLEFT-alt2",
+			"fps": 24,
+			"name": "altleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-30, -90],
+			"anim": "singDOWN-alt2",
+			"fps": 24,
+			"name": "altdown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [140, 130],
+			"anim": "singUP-alt2",
+			"fps": 24,
+			"name": "altup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [10, 50],
+			"anim": "singRIGHT-alt2",
+			"fps": 24,
+			"name": "altright",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [84, 92],
+			"anim": "singLEFT-alt3",
+			"fps": 24,
+			"name": "altleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -84],
+			"anim": "singDOWN-alt3",
+			"fps": 24,
+			"name": "altdown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [160, 130],
+			"anim": "singUP-alt3",
+			"fps": 24,
+			"name": "altup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [40, 60],
+			"anim": "singRIGHT-alt3",
+			"fps": 24,
+			"name": "altright",
+			"indices": []
+		},
+		{
+			"offsets": [53, 62],
+			"loop": false,
+			"fps": 24,
+			"anim": "o3",
+			"indices": [],
+			"name": "looking"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/demogri",
+	"position": [68, 205],
+	"healthicon": "demogri",
+	"flip_x": false,
+	"healthbar_colors": [53, 54, 102],
+	"camera_position": [0, 0],
+	"sing_duration": 10,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

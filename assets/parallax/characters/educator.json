@@ -1,0 +1,143 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 24,
+			"name": "edcuator idle0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -3],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "edcuator up0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -9],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "edcuator down0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-13, 0],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "edcuator right0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [30, -5],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "edcuator left0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [15, 12],
+			"anim": "singLEFT-alt",
+			"fps": 24,
+			"name": "edcuator left pose",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-15, 12],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "edcuator up pose",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-15, -2],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "edcuator down pose",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [-7, 4],
+			"anim": "idle-alt",
+			"fps": 24,
+			"name": "edcuator idle 0",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-3, 0],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "edcuator right pose",
+			"indices": []
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "problem",
+			"indices": [],
+			"name": "Edcuator If you got problem"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "character",
+			"indices": [],
+			"name": "Edcuator If you don"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "im",
+			"indices": [],
+			"name": "Edcuator im sonic"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "hi",
+			"indices": [],
+			"name": "edcuator sonic"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "click",
+			"indices": [],
+			"name": "edcuator click"
+		},
+		{
+			"offsets": [0, 0],
+			"indices": [],
+			"fps": 24,
+			"anim": "find",
+			"loop": false,
+			"name": "Edcuator find me last line"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/edcuator, characters/edcuator_find_me, characters/edcuator_if_you_got_problem, characters/edcuator_if_you_dont_believe, characters/edcuator_im_sonic, characters/edcuator_hi_me_sonic, characters/edcuator_click_me_for_help, characters/edcuator_light_out",
+	"position": [0, 0],
+	"healthicon": "sonic",
+	"flip_x": false,
+	"healthbar_colors": [0, 76, 250],
+	"camera_position": [0, 0],
+	"sing_duration": 6,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

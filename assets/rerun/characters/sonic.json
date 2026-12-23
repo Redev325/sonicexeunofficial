@@ -1,0 +1,127 @@
+{
+	"animations": [
+		{
+			"offsets": [114, -164],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-alt",
+			"indices": [],
+			"name": "Down 2"
+		},
+		{
+			"offsets": [47, -168],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-alt",
+			"indices": [],
+			"name": "Right 2"
+		},
+		{
+			"offsets": [433, -168],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "Left 2"
+		},
+		{
+			"offsets": [284, 524],
+			"loop": true,
+			"fps": 24,
+			"anim": "trans",
+			"indices": [],
+			"name": "trans"
+		},
+		{
+			"loop": true,
+			"offsets": [40, -180],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [152, -70],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "Up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [40, -180],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [40, -155],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "Right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [168, -179],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "Left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [56, -164],
+			"anim": "danceLeft-alt",
+			"fps": 24,
+			"name": "Idle2",
+			"indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+		},
+		{
+			"loop": false,
+			"offsets": [56, -164],
+			"anim": "danceRight-alt",
+			"fps": 24,
+			"name": "Idle2",
+			"indices": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+		},
+		{
+			"loop": false,
+			"offsets": [88, -59],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "Up 2",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [56, -164],
+			"anim": "danceRight",
+			"fps": 24,
+			"name": "Idle2",
+			"indices": [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25]
+		},
+		{
+			"loop": false,
+			"offsets": [56, -164],
+			"anim": "danceLeft",
+			"fps": 24,
+			"name": "Idle2",
+			"indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/RERUN",
+	"position": [0, 0],
+	"healthicon": "sonic",
+	"flip_x": false,
+	"healthbar_colors": [0, 76, 250],
+	"camera_position": [0, 0],
+	"sing_duration": 8,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

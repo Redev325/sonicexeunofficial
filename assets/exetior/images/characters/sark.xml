@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sark.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="sark instancia 10000" x="1804" y="1078" width="888" height="1054" frameX="-32" frameY="-23" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10001" x="1804" y="1078" width="888" height="1054" frameX="-32" frameY="-23" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10002" x="896" y="1074" width="906" height="1056" frameX="-32" frameY="-21" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10003" x="896" y="1074" width="906" height="1056" frameX="-32" frameY="-21" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10004" x="0" y="0" width="911" height="1065" frameX="-23" frameY="-12" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10005" x="0" y="0" width="911" height="1065" frameX="-23" frameY="-12" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10006" x="913" y="0" width="901" height="1072" frameX="-6" frameY="-5" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10007" x="913" y="0" width="901" height="1072" frameX="-6" frameY="-5" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10008" x="0" y="1067" width="894" height="1076" frameX="0" frameY="-1" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10009" x="0" y="1067" width="894" height="1076" frameX="0" frameY="-1" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10010" x="1816" y="0" width="892" height="1076" frameX="0" frameY="-1" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10011" x="1816" y="0" width="892" height="1076" frameX="0" frameY="-1" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10012" x="1816" y="0" width="892" height="1076" frameX="0" frameY="-1" frameWidth="938" frameHeight="1077"/>
+	<SubTexture name="sark instancia 10013" x="1816" y="0" width="892" height="1076" frameX="0" frameY="-1" frameWidth="938" frameHeight="1077"/>
+</TextureAtlas>

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="xterion evil intro.webp">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="xterion intro00010000" x="1227" y="5925" width="310" height="186" frameX="-212" frameY="-176" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00020000" x="2890" y="5925" width="310" height="186" frameX="-212" frameY="-176" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00030000" x="3202" y="5925" width="310" height="186" frameX="-212" frameY="-176" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00040000" x="1539" y="5928" width="310" height="186" frameX="-212" frameY="-176" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00050000" x="914" y="5925" width="311" height="186" frameX="-212" frameY="-176" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00060000" x="4841" y="5923" width="312" height="187" frameX="-212" frameY="-175" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00070000" x="5430" y="5895" width="313" height="188" frameX="-211" frameY="-175" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00080000" x="4526" y="5923" width="313" height="188" frameX="-211" frameY="-175" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00090000" x="0" y="5895" width="315" height="188" frameX="-211" frameY="-174" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00100000" x="6048" y="5867" width="316" height="190" frameX="-210" frameY="-174" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00110000" x="2363" y="5830" width="318" height="190" frameX="-210" frameY="-173" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00120000" x="2696" y="5629" width="192" height="319" frameX="-209" frameY="-172" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00130000" x="592" y="5753" width="320" height="192" frameX="-209" frameY="-172" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00140000" x="4201" y="5733" width="323" height="194" frameX="-208" frameY="-171" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00150000" x="928" y="5550" width="195" height="325" frameX="-207" frameY="-170" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00160000" x="6048" y="5669" width="327" height="196" frameX="-207" frameY="-169" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00170000" x="4539" y="5530" width="197" height="329" frameX="-206" frameY="-168" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00180000" x="2363" y="5629" width="331" height="199" frameX="-205" frameY="-167" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00190000" x="592" y="5550" width="334" height="201" frameX="-204" frameY="-166" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00200000" x="4201" y="5530" width="336" height="201" frameX="-204" frameY="-165" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00210000" x="6132" y="4719" width="339" height="203" frameX="-203" frameY="-164" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00220000" x="6184" y="4376" width="205" height="341" frameX="-202" frameY="-163" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00230000" x="6185" y="4029" width="206" height="345" frameX="-201" frameY="-161" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00240000" x="6208" y="3679" width="208" height="348" frameX="-200" frameY="-160" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00250000" x="6208" y="3327" width="210" height="350" frameX="-199" frameY="-159" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00260000" x="6210" y="2971" width="212" height="354" frameX="-198" frameY="-157" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00270000" x="6210" y="2612" width="214" height="357" frameX="-196" frameY="-156" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00280000" x="6210" y="2249" width="216" height="361" frameX="-195" frameY="-154" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00290000" x="6210" y="1883" width="218" height="364" frameX="-193" frameY="-153" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00300000" x="6210" y="1514" width="220" height="367" frameX="-192" frameY="-151" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00310000" x="6210" y="1141" width="222" height="371" frameX="-190" frameY="-149" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00320000" x="6210" y="765" width="224" height="374" frameX="-188" frameY="-148" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00330000" x="6210" y="385" width="226" height="378" frameX="-187" frameY="-146" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00340000" x="6210" y="0" width="228" height="383" frameX="-185" frameY="-144" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro00350000" x="2452" y="3892" width="604" height="488" frameX="-49" frameY="-15" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00360000" x="3096" y="3762" width="610" height="497" frameX="-43" frameY="-9" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00370000" x="5589" y="3320" width="617" height="507" frameX="-36" frameY="-2" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00380000" x="4968" y="2286" width="619" height="516" frameX="-29" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00390000" x="5589" y="2285" width="619" height="524" frameX="-23" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00400000" x="4347" y="2279" width="619" height="532" frameX="-17" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00410000" x="1863" y="1732" width="619" height="541" frameX="-10" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00420000" x="0" y="1730" width="619" height="549" frameX="-4" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00430000" x="2484" y="1729" width="619" height="555" frameX="0" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00440000" x="3105" y="1727" width="619" height="557" frameX="0" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00450000" x="5589" y="1160" width="619" height="562" frameX="0" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00460000" x="3726" y="1159" width="619" height="568" frameX="0" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00470000" x="621" y="582" width="619" height="574" frameX="-2" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00480000" x="4347" y="581" width="619" height="575" frameX="-9" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00490000" x="1242" y="582" width="619" height="574" frameX="-18" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00500000" x="1863" y="582" width="619" height="573" frameX="-28" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00510000" x="621" y="1158" width="619" height="572" frameX="-38" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00520000" x="619" y="3321" width="616" height="570" frameX="-48" frameY="-3" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00530000" x="2480" y="3321" width="614" height="569" frameX="-57" frameY="-5" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00540000" x="4347" y="3319" width="617" height="559" frameX="-67" frameY="-2" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00550000" x="1242" y="1731" width="619" height="549" frameX="-77" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00560000" x="1863" y="2275" width="619" height="539" frameX="-87" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00570000" x="1242" y="2282" width="619" height="530" frameX="-96" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00580000" x="2484" y="2286" width="619" height="522" frameX="-104" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00590000" x="4968" y="2804" width="619" height="515" frameX="-111" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00600000" x="2484" y="2810" width="619" height="509" frameX="-117" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00610000" x="621" y="2813" width="619" height="506" frameX="-120" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00620000" x="4347" y="2813" width="619" height="504" frameX="-122" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00630000" x="1242" y="2814" width="619" height="503" frameX="-123" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00640000" x="1242" y="3319" width="619" height="502" frameX="-124" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00650000" x="1863" y="2816" width="619" height="503" frameX="-123" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00660000" x="0" y="2814" width="619" height="504" frameX="-122" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00670000" x="5589" y="2811" width="619" height="507" frameX="-119" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00680000" x="3726" y="2810" width="619" height="509" frameX="-117" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00690000" x="3105" y="2805" width="619" height="512" frameX="-114" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00700000" x="3105" y="2286" width="619" height="517" frameX="-109" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00710000" x="3726" y="2283" width="619" height="525" frameX="-101" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00720000" x="621" y="2277" width="619" height="534" frameX="-92" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00730000" x="621" y="1732" width="619" height="543" frameX="-83" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00740000" x="3726" y="1729" width="619" height="552" frameX="-74" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00750000" x="5589" y="1724" width="619" height="559" frameX="-67" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00760000" x="4968" y="1160" width="619" height="563" frameX="-63" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00770000" x="3105" y="1160" width="619" height="565" frameX="-61" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00780000" x="2484" y="1160" width="619" height="567" frameX="-59" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00790000" x="0" y="1159" width="619" height="569" frameX="-57" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00800000" x="1242" y="1158" width="619" height="571" frameX="-55" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00810000" x="1863" y="1157" width="619" height="573" frameX="-53" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00820000" x="0" y="582" width="619" height="575" frameX="-51" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00830000" x="3726" y="581" width="619" height="576" frameX="-50" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00840000" x="2484" y="581" width="619" height="577" frameX="-49" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00850000" x="4968" y="0" width="619" height="578" frameX="-48" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00860000" x="2484" y="0" width="619" height="579" frameX="-47" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00870000" x="3105" y="0" width="619" height="579" frameX="-47" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00880000" x="0" y="0" width="619" height="580" frameX="-46" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00890000" x="621" y="0" width="619" height="580" frameX="-46" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00900000" x="1242" y="0" width="619" height="580" frameX="-46" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00910000" x="1863" y="0" width="619" height="580" frameX="-46" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00920000" x="3726" y="0" width="619" height="579" frameX="-47" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00930000" x="4347" y="0" width="619" height="579" frameX="-47" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00940000" x="5589" y="0" width="619" height="578" frameX="-48" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00950000" x="4968" y="580" width="619" height="578" frameX="-48" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00960000" x="5589" y="580" width="619" height="578" frameX="-48" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00970000" x="3105" y="581" width="619" height="577" frameX="-49" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00980000" x="4347" y="1158" width="619" height="571" frameX="-49" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro00990000" x="4968" y="1725" width="619" height="559" frameX="-51" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01000000" x="4347" y="1731" width="619" height="546" frameX="-53" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01010000" x="0" y="2281" width="619" height="531" frameX="-56" frameY="0" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01020000" x="0" y="3320" width="617" height="516" frameX="-60" frameY="-2" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01030000" x="1863" y="3321" width="615" height="502" frameX="-64" frameY="-4" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01040000" x="3725" y="3321" width="614" height="488" frameX="-69" frameY="-5" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01050000" x="4966" y="3321" width="611" height="474" frameX="-75" frameY="-8" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01060000" x="3708" y="3811" width="609" height="461" frameX="-81" frameY="-10" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01070000" x="1237" y="3823" width="606" height="449" frameX="-87" frameY="-13" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01080000" x="3058" y="4261" width="602" height="439" frameX="-93" frameY="-17" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01090000" x="2450" y="4382" width="599" height="430" frameX="-99" frameY="-20" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01100000" x="1198" y="5097" width="594" height="420" frameX="-106" frameY="-25" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01110000" x="597" y="5135" width="591" height="413" frameX="-112" frameY="-28" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01120000" x="5456" y="5482" width="590" height="411" frameX="-113" frameY="-29" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01130000" x="4840" y="5511" width="588" height="410" frameX="-113" frameY="-31" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01140000" x="0" y="5484" width="590" height="409" frameX="-114" frameY="-29" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01150000" x="4246" y="5120" width="592" height="408" frameX="-115" frameY="-27" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01160000" x="3014" y="5110" width="594" height="407" frameX="-116" frameY="-25" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01170000" x="2416" y="4814" width="596" height="407" frameX="-117" frameY="-23" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01180000" x="4869" y="4678" width="597" height="407" frameX="-118" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01190000" x="0" y="4669" width="598" height="408" frameX="-119" frameY="-21" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01200000" x="5531" y="4664" width="599" height="410" frameX="-119" frameY="-20" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01210000" x="606" y="4310" width="600" height="411" frameX="-120" frameY="-19" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01220000" x="4266" y="4298" width="601" height="412" frameX="-121" frameY="-18" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01230000" x="1213" y="4274" width="602" height="413" frameX="-122" frameY="-17" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01240000" x="3662" y="4274" width="602" height="413" frameX="-123" frameY="-17" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01250000" x="1845" y="4258" width="603" height="415" frameX="-123" frameY="-16" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01260000" x="607" y="3893" width="604" height="415" frameX="-124" frameY="-15" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01270000" x="5578" y="4247" width="604" height="415" frameX="-125" frameY="-15" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01280000" x="5578" y="3829" width="605" height="416" frameX="-125" frameY="-14" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01290000" x="0" y="3838" width="605" height="416" frameX="-126" frameY="-14" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01300000" x="4319" y="3880" width="605" height="416" frameX="-126" frameY="-14" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01310000" x="3105" y="3319" width="618" height="441" frameX="-113" frameY="0" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01320000" x="3610" y="5507" width="589" height="421" frameX="-115" frameY="-29" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01330000" x="0" y="4256" width="604" height="411" frameX="-127" frameY="-14" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01340000" x="1845" y="3825" width="605" height="431" frameX="-136" frameY="-13" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01350000" x="4966" y="3797" width="610" height="458" frameX="-83" frameY="-8" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01360000" x="4926" y="4257" width="603" height="419" frameX="-102" frameY="-15" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01370000" x="4860" y="5087" width="594" height="422" frameX="-127" frameY="-24" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01380000" x="1817" y="4675" width="597" height="440" frameX="-125" frameY="-21" frameWidth="626" frameHeight="618" rotated="true" />
+	<SubTexture name="xterion intro01390000" x="600" y="4723" width="596" height="410" frameX="-124" frameY="-23" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01400000" x="3650" y="5097" width="594" height="408" frameX="-122" frameY="-25" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01410000" x="2390" y="5223" width="591" height="404" frameX="-119" frameY="-28" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01420000" x="1190" y="5519" width="587" height="404" frameX="-114" frameY="-32" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01430000" x="1779" y="5522" width="582" height="404" frameX="-110" frameY="-37" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01440000" x="2983" y="5519" width="587" height="404" frameX="-106" frameY="-32" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01450000" x="6066" y="5076" width="404" height="591" frameX="-102" frameY="-28" frameWidth="626" frameHeight="619"/>
+	<SubTexture name="xterion intro01460000" x="1794" y="5117" width="594" height="403" frameX="-100" frameY="-25" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01470000" x="0" y="5079" width="595" height="403" frameX="-98" frameY="-24" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01480000" x="5468" y="5076" width="596" height="404" frameX="-96" frameY="-23" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01490000" x="1208" y="4689" width="597" height="406" frameX="-94" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01500000" x="3662" y="4689" width="597" height="406" frameX="-93" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01510000" x="3051" y="4702" width="597" height="406" frameX="-93" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01520000" x="4261" y="4712" width="597" height="406" frameX="-93" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01530000" x="4261" y="4712" width="597" height="406" frameX="-93" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+	<SubTexture name="xterion intro01540000" x="4261" y="4712" width="597" height="406" frameX="-93" frameY="-22" frameWidth="626" frameHeight="619" rotated="true" />
+</TextureAtlas>

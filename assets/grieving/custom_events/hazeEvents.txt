@@ -1,0 +1,7 @@
+[
+    tweenObject(object, alpha, time), 
+    stageMode[1 - 4], 
+    hudMode(healthStuff[hide, time], Notes(strum, hide, time), zoomIn, changeNotesColor, zoomBack, returnNotesColor)
+    modchart(middle, returnMiddle, dance, reverseNotesPosition),
+    bfAnims[anim], setCharShaders, removeUhOhShaders
+]

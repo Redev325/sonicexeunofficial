@@ -1,0 +1,127 @@
+{
+	"animations": [
+		{
+			"offsets": [0, -1],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"loop": false,
+			"offsets": [0, -34],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "fleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, 19],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "fdown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, 65],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "fup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -37],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "fright",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -32],
+			"anim": "singLEFT-flow",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, 19],
+			"anim": "singDOWN-flow",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, 65],
+			"anim": "singUP-flow",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -37],
+			"anim": "singRIGHT-flow",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, 47],
+			"anim": "singLEFT-alt",
+			"fps": 24,
+			"name": "aleft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [106, -245],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "adown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-1, 138],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "aup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-1, -25],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "aright",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [0, -1],
+			"anim": "look",
+			"fps": 24,
+			"name": "xd",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/omw",
+	"position": [0, 0],
+	"healthicon": "omw-1",
+	"flip_x": false,
+	"healthbar_colors": [78, 72, 179],
+	"camera_position": [0, 0],
+	"sing_duration": 7,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

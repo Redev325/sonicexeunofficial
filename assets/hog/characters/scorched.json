@@ -1,0 +1,191 @@
+{
+	"animations": [
+		{
+			"offsets": [621, 1048],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "Idle"
+		},
+		{
+			"offsets": [1222, 1127],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Left"
+		},
+		{
+			"offsets": [765, 1010],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Down"
+		},
+		{
+			"offsets": [881, 1467],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Up"
+		},
+		{
+			"offsets": [829, 1012],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Right"
+		},
+		{
+			"offsets": [621, 1135],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle-g1",
+			"indices": [],
+			"name": "glitch1 Idle"
+		},
+		{
+			"offsets": [1273, 1233],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-g1",
+			"indices": [],
+			"name": "glitch1 Left"
+		},
+		{
+			"offsets": [765, 1014],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-g1",
+			"indices": [],
+			"name": "glitch1 Down"
+		},
+		{
+			"offsets": [881, 1489],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-g1",
+			"indices": [],
+			"name": "glitch1 Up"
+		},
+		{
+			"offsets": [829, 1016],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-g1",
+			"indices": [],
+			"name": "glitch1 Right"
+		},
+		{
+			"offsets": [621, 1135],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle-g2",
+			"indices": [],
+			"name": "glitch2 Idle"
+		},
+		{
+			"offsets": [1222, 1187],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-g2",
+			"indices": [],
+			"name": "glitch2 Left"
+		},
+		{
+			"offsets": [765, 1010],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-g2",
+			"indices": [],
+			"name": "glitch2 Down"
+		},
+		{
+			"offsets": [881, 1489],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-g2",
+			"indices": [],
+			"name": "glitch2 Up"
+		},
+		{
+			"offsets": [829, 1083],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-g2",
+			"indices": [],
+			"name": "glitch2 Right"
+		},
+		{
+			"offsets": [621, 1135],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle-g3",
+			"indices": [],
+			"name": "glitch3 Idle"
+		},
+		{
+			"offsets": [1528, 1451],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-g3",
+			"indices": [],
+			"name": "glitch3 Left"
+		},
+		{
+			"offsets": [765, 1010],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN-g3",
+			"indices": [],
+			"name": "glitch3 Down"
+		},
+		{
+			"offsets": [881, 1489],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP-g3",
+			"indices": [],
+			"name": "glitch3 Up"
+		},
+		{
+			"offsets": [829, 1049],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT-g3",
+			"indices": [],
+			"name": "glitch3 Right"
+		},
+		{
+			"loop": false,
+			"offsets": [806, 1217],
+			"anim": "sad",
+			"fps": 24,
+			"name": "triste",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [803, 1327],
+			"anim": "replace",
+			"fps": 24,
+			"name": "no replace",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/scorched",
+	"position": [-146, 0],
+	"healthicon": "scorched",
+	"flip_x": false,
+	"healthbar_colors": [23, 30, 74],
+	"camera_position": [0, 0],
+	"sing_duration": 14,
+	"scale": 0.77,
+	"_editor_isPlayer": false
+}

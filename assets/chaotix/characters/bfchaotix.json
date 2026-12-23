@@ -1,0 +1,87 @@
+{
+	"animations": [
+		{
+			"offsets": [-78, 0],
+			"loop": false,
+			"fps": 11,
+			"anim": "singRIGHTmiss",
+			"indices": [],
+			"name": "bf-chaotix missright"
+		},
+		{
+			"offsets": [96, 42],
+			"loop": false,
+			"fps": 11,
+			"anim": "singLEFTmiss",
+			"indices": [],
+			"name": "bf-chaotix missleft"
+		},
+		{
+			"offsets": [-66, 0],
+			"loop": false,
+			"fps": 11,
+			"anim": "singUPmiss",
+			"indices": [],
+			"name": "bf-chaotix missup"
+		},
+		{
+			"offsets": [-60, 0],
+			"loop": false,
+			"fps": 11,
+			"anim": "singDOWNmiss",
+			"indices": [],
+			"name": "bf-chaotix missdown"
+		},
+		{
+			"offsets": [18, 24],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [0, 0, 1, 1],
+			"name": "bf-chaotix left"
+		},
+		{
+			"offsets": [12, 24],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [0, 0, 1, 1],
+			"name": "bf-chaotix up"
+		},
+		{
+			"offsets": [18, 24],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [0, 0, 1, 1],
+			"name": "bf-chaotix down"
+		},
+		{
+			"offsets": [18, 24],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [0, 0, 1, 1],
+			"name": "bf-chaotix right"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 18,
+			"anim": "idle",
+			"indices": [0, 0, 1, 1, 2, 2, 3, 3, 4, 4],
+			"name": "bf-chaotix idle"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/bf-chaotix",
+	"position": [0, 0],
+	"healthicon": "icon-bf-chaotix",
+	"flip_x": true,
+	"healthbar_colors": [0, 100, 255],
+	"camera_position": [80, -60],
+	"sing_duration": 6.1,
+	"scale": 6,
+	"_editor_isPlayer": true
+}

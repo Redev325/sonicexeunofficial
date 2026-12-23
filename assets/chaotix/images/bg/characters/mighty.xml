@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="mighty.webp">
+<SubTexture name="idle0000" x="0" y="90" width="42" height="26" frameX="-3" frameY="-3" frameWidth="32" frameHeight="45" rotated="true" />
+<SubTexture name="idle0001" x="45" y="30" width="43" height="27" frameX="-2" frameY="-2" frameWidth="32" frameHeight="45" rotated="true" />
+<SubTexture name="idle0002" x="0" y="0" width="43" height="28" frameX="-1" frameY="-2" frameWidth="32" frameHeight="45" rotated="true" />
+<SubTexture name="idle0003" x="45" y="0" width="43" height="28" frameX="-2" frameY="-2" frameWidth="32" frameHeight="45" rotated="true" />
+<SubTexture name="idle0004" x="0" y="30" width="43" height="28" frameX="-2" frameY="-2" frameWidth="32" frameHeight="45" rotated="true" />
+<SubTexture name="idle0005" x="45" y="59" width="43" height="27" frameX="-3" frameY="-2" frameWidth="32" frameHeight="45" rotated="true" />
+<SubTexture name="scared0000" x="0" y="60" width="42" height="28" frameX="-9" frameY="-5" frameWidth="42" frameHeight="50" rotated="true" />
+<SubTexture name="scared0001" x="44" y="88" width="42" height="28" frameX="-9" frameY="-5" frameWidth="42" frameHeight="50" rotated="true" />
+</TextureAtlas>

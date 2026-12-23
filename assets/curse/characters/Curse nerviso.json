@@ -1,0 +1,223 @@
+{
+	"animations": [
+		{
+			"offsets": [156, 100],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Up"
+		},
+		{
+			"loop": false,
+			"offsets": [42, 2],
+			"anim": "2idle",
+			"fps": 24,
+			"name": "nIdle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [168, 93],
+			"anim": "sing2UP",
+			"fps": 24,
+			"name": "nUp",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [51, -14],
+			"anim": "3idle",
+			"fps": 24,
+			"name": "e1Idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [150, 46],
+			"anim": "sing3LEFT",
+			"fps": 24,
+			"name": "e1Left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [21, -72],
+			"anim": "sing3DOWN",
+			"fps": 24,
+			"name": "e1Down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [26, 18],
+			"anim": "sing3RIGHT",
+			"fps": 24,
+			"name": "e1Right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [118, 136],
+			"anim": "sing3UP",
+			"fps": 24,
+			"name": "e1Up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [34, -13],
+			"anim": "idle4",
+			"fps": 24,
+			"name": "idle2alt",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [105, 132],
+			"anim": "sing4UP",
+			"fps": 24,
+			"name": "up2alt",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [310, 59],
+			"anim": "sing4LEFT",
+			"fps": 24,
+			"name": "left2alt",
+			"indices": []
+		},
+		{
+			"offsets": [58, 16],
+			"loop": false,
+			"fps": 24,
+			"anim": "wrong",
+			"indices": [],
+			"name": "Something's wrong"
+		},
+		{
+			"loop": false,
+			"offsets": [177, -12],
+			"anim": "sing4DOWN",
+			"fps": 24,
+			"name": "down2alt",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [26, 18],
+			"anim": "sing4RIGHT",
+			"fps": 24,
+			"name": "right2alt",
+			"indices": []
+		},
+		{
+			"offsets": [231, 31],
+			"loop": false,
+			"fps": 24,
+			"anim": "try",
+			"indices": [],
+			"name": "Things are ok"
+		},
+		{
+			"offsets": [62, 43],
+			"loop": false,
+			"fps": 24,
+			"anim": "just",
+			"indices": [],
+			"name": "Just admit it"
+		},
+		{
+			"loop": false,
+			"offsets": [127, 41],
+			"anim": "sing2LEFT",
+			"fps": 24,
+			"name": "nLeft",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [37, -52],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [36, -51],
+			"anim": "sing2DOWN",
+			"fps": 24,
+			"name": "nDown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [27, 10],
+			"anim": "sing2RIGHT",
+			"fps": 24,
+			"name": "nRight",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [27, 9],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "Right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [98, 14],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "Left",
+			"indices": []
+		},
+		{
+			"offsets": [49, 5],
+			"loop": false,
+			"fps": 24,
+			"anim": "happy",
+			"indices": [],
+			"name": "happy"
+		},
+		{
+			"offsets": [43, 3],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "hIdle"
+		},
+		{
+			"offsets": [151, 76],
+			"indices": [],
+			"fps": 24,
+			"anim": "singLEFT-dance",
+			"loop": false,
+			"name": "dancel"
+		},
+		{
+			"offsets": [133, 84],
+			"indices": [],
+			"fps": 24,
+			"anim": "singRIGHT-dance",
+			"loop": false,
+			"name": "dancer"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/curse",
+	"position": [-220, -125],
+	"healthicon": "cursenerv",
+	"flip_x": false,
+	"healthbar_colors": [52, 59, 113],
+	"camera_position": [-1700, -880],
+	"sing_duration": 6.1,
+	"scale": 0.9,
+	"_editor_isPlayer": false
+}

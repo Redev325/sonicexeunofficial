@@ -1,0 +1,127 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [110, 144],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [364, 174],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [109, 142],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [144, 225],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [177, 149],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [41, 117],
+			"anim": "singDOWN-alt",
+			"fps": 24,
+			"name": "adown",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [119, 213],
+			"anim": "singUP-alt",
+			"fps": 24,
+			"name": "aup",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [97, 165],
+			"anim": "singRIGHT-alt",
+			"fps": 24,
+			"name": "aright",
+			"indices": []
+		},
+		{
+			"offsets": [166, 188],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT-alt",
+			"indices": [],
+			"name": "aleft"
+		},
+		{
+			"loop": false,
+			"offsets": [110, 170],
+			"anim": "intro",
+			"fps": 24,
+			"name": "intro",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [444, 363],
+			"anim": "singLEFT-final",
+			"fps": 24,
+			"name": "TransformationLEFT",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [109, 435],
+			"anim": "singDOWN-final",
+			"fps": 24,
+			"name": "TransformationDOWN",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [304, 542],
+			"anim": "singUP-final",
+			"fps": 24,
+			"name": "TransformationUP",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [821, 642],
+			"anim": "singRIGHT-final",
+			"fps": 24,
+			"name": "TransformationRIGHT",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/fakernew",
+	"position": [-710, -510],
+	"healthicon": "faker",
+	"flip_x": false,
+	"healthbar_colors": [36, 37, 146],
+	"camera_position": [-1110, -1080],
+	"sing_duration": 7,
+	"scale": 0.7,
+	"_editor_isPlayer": false
+}

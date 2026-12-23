@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="exit.webp">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="digitalized new exit frames00010000" x="0" y="0" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00020000" x="321" y="0" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00030000" x="642" y="0" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00040000" x="963" y="0" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00050000" x="1284" y="0" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00060000" x="0" y="287" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00070000" x="321" y="287" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00080000" x="642" y="287" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00090000" x="963" y="287" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00100000" x="1284" y="287" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00110000" x="0" y="574" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00120000" x="321" y="574" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00130000" x="642" y="574" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00140000" x="963" y="574" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00150000" x="1284" y="574" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00160000" x="0" y="861" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00170000" x="321" y="861" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00180000" x="642" y="861" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00190000" x="963" y="861" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00200000" x="1284" y="861" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00210000" x="0" y="1148" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00220000" x="321" y="1148" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00230000" x="642" y="1148" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00240000" x="963" y="1148" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00250000" x="1284" y="1148" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00260000" x="0" y="1435" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00270000" x="321" y="1435" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00280000" x="642" y="1435" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00290000" x="963" y="1435" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00300000" x="1284" y="1435" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00310000" x="0" y="1722" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00320000" x="321" y="1722" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00330000" x="642" y="1722" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00340000" x="963" y="1722" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00350000" x="1284" y="1722" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00360000" x="0" y="2009" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00370000" x="321" y="2009" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00380000" x="642" y="2009" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00390000" x="963" y="2009" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+	<SubTexture name="digitalized new exit frames00400000" x="1284" y="2009" width="319" height="285" frameX="-585" frameY="-401" frameWidth="1471" frameHeight="1068"/>
+</TextureAtlas>

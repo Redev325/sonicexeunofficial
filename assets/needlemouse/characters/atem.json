@@ -1,0 +1,55 @@
+{
+	"animations": [
+		{
+			"offsets": [174, 362],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "sarah idle"
+		},
+		{
+			"loop": false,
+			"offsets": [258, 397],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "sarah right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [408, 284],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "sarah left",
+			"indices": []
+		},
+		{
+			"offsets": [170, 454],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "sarah up"
+		},
+		{
+			"offsets": [242, 405],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "s down"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/atem",
+	"position": [-150, 30],
+	"healthicon": "atem",
+	"flip_x": false,
+	"healthbar_colors": [76, 5, 202],
+	"camera_position": [70, 200],
+	"sing_duration": 4,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

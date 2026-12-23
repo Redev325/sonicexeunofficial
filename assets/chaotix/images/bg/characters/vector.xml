@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="vector.webp">
+<SubTexture name="vector idle0000" x="0" y="118" width="55" height="37" frameX="-10" frameY="-3" frameWidth="75" frameHeight="58" rotated="true" />
+<SubTexture name="vector idle0001" x="118" y="60" width="38" height="56" frameX="-9" frameY="-2" frameWidth="75" frameHeight="58" />
+<SubTexture name="vector idle0002" x="59" y="39" width="57" height="37" frameX="-11" frameY="-1" frameWidth="75" frameHeight="58" rotated="true" />
+<SubTexture name="vector idle0003" x="0" y="39" width="57" height="38" frameX="-12" frameY="-1" frameWidth="75" frameHeight="58" rotated="true" />
+<SubTexture name="vector idle0004" x="0" y="157" width="52" height="40" frameX="-12" frameY="-6" frameWidth="75" frameHeight="58" rotated="true" />
+<SubTexture name="vector idle0005" x="57" y="156" width="54" height="37" frameX="-11" frameY="-4" frameWidth="75" frameHeight="58" rotated="true" />
+<SubTexture name="vector scared0000" x="117" y="118" width="36" height="55" frameX="-3" frameY="-6" frameWidth="44" frameHeight="63" />
+<SubTexture name="vector scared0001" x="59" y="117" width="56" height="37" frameX="-3" frameY="-5" frameWidth="44" frameHeight="63" rotated="true" />
+<SubTexture name="vector scared0002" x="59" y="78" width="57" height="37" frameX="-3" frameY="-4" frameWidth="44" frameHeight="63" rotated="true" />
+<SubTexture name="vector scared0003" x="61" y="0" width="58" height="37" frameX="-3" frameY="-3" frameWidth="44" frameHeight="63" rotated="true" />
+<SubTexture name="vector scared0004" x="0" y="0" width="59" height="37" frameX="-3" frameY="-2" frameWidth="44" frameHeight="63" rotated="true" />
+<SubTexture name="vector scared0005" x="121" y="0" width="37" height="58" frameX="-3" frameY="-3" frameWidth="44" frameHeight="63" />
+<SubTexture name="vector scared0006" x="0" y="79" width="57" height="37" frameX="-3" frameY="-4" frameWidth="44" frameHeight="63" rotated="true" />
+</TextureAtlas>

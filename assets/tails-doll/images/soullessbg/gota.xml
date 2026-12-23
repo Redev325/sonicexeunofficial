@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="gota.webp">
+<SubTexture name="idle0000" x="107" y="0" width="123" height="1589" frameX="-1919" frameY="0" frameWidth="3840" frameHeight="2160" />
+<SubTexture name="idle0001" x="0" y="0" width="105" height="1620" frameX="-1932" frameY="0" frameWidth="3840" frameHeight="2160" />
+<SubTexture name="idle0002" x="232" y="0" width="97" height="1578" frameX="-1932" frameY="0" frameWidth="3840" frameHeight="2160" />
+</TextureAtlas>

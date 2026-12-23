@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="mania.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="confirm instancia 10000" x="0" y="3028" width="283" height="157" frameX="-9" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10001" x="2642" y="1781" width="295" height="212" frameX="-9" frameY="-30" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10002" x="2642" y="1509" width="295" height="270" frameX="-9" frameY="-1" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10003" x="4859" y="2037" width="295" height="212" frameX="-9" frameY="-30" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10004" x="5964" y="2350" width="295" height="206" frameX="-9" frameY="-33" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10005" x="5385" y="2478" width="295" height="206" frameX="-9" frameY="-33" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10006" x="5682" y="2558" width="295" height="206" frameX="-9" frameY="-33" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10007" x="5979" y="2558" width="295" height="206" frameX="-9" frameY="-33" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10008" x="5385" y="2686" width="295" height="206" frameX="-9" frameY="-33" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10009" x="5682" y="2766" width="295" height="206" frameX="-9" frameY="-33" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10010" x="4258" y="2814" width="295" height="202" frameX="-9" frameY="-35" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10011" x="4555" y="2814" width="295" height="202" frameX="-9" frameY="-35" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10012" x="0" y="2826" width="296" height="200" frameX="-9" frameY="-36" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10013" x="5979" y="2766" width="298" height="200" frameX="-9" frameY="-36" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10014" x="298" y="2826" width="301" height="196" frameX="-9" frameY="-38" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10015" x="601" y="2826" width="303" height="193" frameX="-9" frameY="-39" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10016" x="906" y="2826" width="306" height="191" frameX="-9" frameY="-40" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10017" x="1214" y="2826" width="308" height="183" frameX="-8" frameY="-43" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10018" x="1524" y="2826" width="312" height="177" frameX="-6" frameY="-46" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10019" x="1838" y="2826" width="316" height="168" frameX="-4" frameY="-50" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10020" x="1524" y="3005" width="318" height="157" frameX="-3" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10021" x="2156" y="2985" width="320" height="157" frameX="-2" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10022" x="5979" y="2968" width="322" height="157" frameX="-1" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10023" x="5385" y="2974" width="322" height="157" frameX="-1" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10024" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10025" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10026" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10027" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10028" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10029" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10030" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10031" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10032" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="confirm instancia 10033" x="2156" y="2826" width="324" height="157" frameX="0" frameY="-54" frameWidth="324" frameHeight="274"/>
+	<SubTexture name="loop instancia 10000" x="4258" y="3018" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10001" x="4544" y="3018" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10002" x="4544" y="3018" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10003" x="906" y="3019" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10004" x="906" y="3019" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10005" x="601" y="3021" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10006" x="601" y="3021" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10007" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10008" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10009" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10010" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10011" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10012" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10013" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10014" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10015" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10016" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10017" x="4258" y="3018" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10018" x="4544" y="3018" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10019" x="4544" y="3018" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10020" x="906" y="3019" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10021" x="906" y="3019" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10022" x="601" y="3021" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10023" x="601" y="3021" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10024" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10025" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10026" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10027" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10028" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10029" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10030" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10031" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10032" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="loop instancia 10033" x="298" y="3024" width="284" height="157" frameX="0" frameY="-1" frameWidth="284" frameHeight="158" />
+	<SubTexture name="muerte instancia 10000" x="5914" y="1554" width="550" height="794" frameX="-1489" frameY="-1191" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10001" x="5313" y="1554" width="599" height="794" frameX="-1481" frameY="-1191" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10002" x="4258" y="2037" width="599" height="775" frameX="-1481" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10003" x="5313" y="0" width="636" height="775" frameX="-1473" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10004" x="5313" y="0" width="636" height="775" frameX="-1473" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10005" x="5313" y="777" width="636" height="775" frameX="-1473" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10006" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10007" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10008" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10009" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10010" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10011" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10012" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10013" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10014" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10015" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10016" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10017" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10018" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10019" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10020" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10021" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10022" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10023" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10024" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10025" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10026" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10027" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10028" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10029" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10030" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10031" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10032" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10033" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10034" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10035" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10036" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10037" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10038" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10039" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10040" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10041" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10042" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10043" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10044" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10045" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10046" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10047" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10048" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10049" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10050" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10051" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10052" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10053" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10054" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10055" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10056" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10057" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10058" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10059" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10060" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10061" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10062" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10063" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10064" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10065" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10066" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10067" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10068" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10069" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10070" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10071" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10072" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10073" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10074" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10075" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10076" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10077" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10078" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10079" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10080" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10081" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10082" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10083" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10084" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10085" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10086" x="5951" y="0" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10087" x="5951" y="777" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10088" x="4859" y="2350" width="524" height="775" frameX="-1489" frameY="-1212" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10089" x="2642" y="2037" width="1614" height="1166" frameX="-1101" frameY="-822" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10090" x="3205" y="0" width="2106" height="2035" frameX="-661" frameY="0" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10091" x="0" y="1509" width="2640" height="1315" frameX="-263" frameY="-881" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10092" x="0" y="0" width="3203" height="1507" frameX="0" frameY="-855" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10093" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10094" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10095" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10096" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10097" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10098" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10099" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10100" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10101" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10102" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10103" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10104" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10105" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10106" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10107" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10108" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10109" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10110" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10111" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10112" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10113" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10114" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10115" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10116" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10117" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10118" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10119" x="5899" y="3181" width="0" height="0" frameX="-1129" frameY="-1261" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10120" x="6303" y="2350" width="26" height="869" frameX="-1713" frameY="-641" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10121" x="5385" y="2350" width="577" height="126" frameX="-1422" frameY="-1838" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10122" x="2939" y="1509" width="264" height="172" frameX="-1582" frameY="-1793" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10123" x="1844" y="2996" width="276" height="163" frameX="-1576" frameY="-1802" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10124" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10125" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10126" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10127" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10128" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10129" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10130" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10131" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10132" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10133" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10134" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10135" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10136" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10137" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10138" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10139" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10140" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10141" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10142" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10143" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10144" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10145" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10146" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10147" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10148" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10149" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10150" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+	<SubTexture name="muerte instancia 10151" x="1214" y="3011" width="283" height="158" frameX="-1572" frameY="-1807" frameWidth="3203" frameHeight="2362"/>
+</TextureAtlas>

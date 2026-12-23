@@ -1,0 +1,6 @@
+[
+    strums[check LUA],
+    stageMode[check LUA],
+    songEvents[check LUA],
+    HUD[check LUA],
+]

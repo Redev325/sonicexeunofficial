@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="purple.webp">
+	<!-- Created with Adobe Animate version 22.0.7.214 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="purple0000" x="0" y="0" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0001" x="0" y="0" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0002" x="0" y="113" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0003" x="0" y="113" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0004" x="0" y="226" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0005" x="0" y="226" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0006" x="0" y="338" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+	<SubTexture name="purple0007" x="0" y="338" width="125" height="110" frameX="0" frameY="-15" frameWidth="125" frameHeight="125" />
+</TextureAtlas>

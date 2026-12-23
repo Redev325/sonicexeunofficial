@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flor.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Símbolo 39 instancia 10000" x="0" y="0" width="415" height="504" frameX="-1" frameY="0" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10001" x="2083" y="0" width="413" height="503" frameX="-2" frameY="-1" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10002" x="0" y="0" width="415" height="504" frameX="-1" frameY="0" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10003" x="1664" y="505" width="413" height="502" frameX="-2" frameY="-2" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10004" x="834" y="0" width="415" height="503" frameX="-1" frameY="-1" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10005" x="1664" y="505" width="413" height="502" frameX="-2" frameY="-2" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10006" x="2079" y="505" width="415" height="500" frameX="0" frameY="-4" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10007" x="1664" y="1009" width="413" height="499" frameX="-1" frameY="-5" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10008" x="2079" y="505" width="415" height="500" frameX="0" frameY="-4" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10009" x="2079" y="1007" width="414" height="499" frameX="0" frameY="-5" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10010" x="0" y="1008" width="414" height="499" frameX="0" frameY="-5" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10011" x="416" y="1008" width="414" height="499" frameX="0" frameY="-5" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10012" x="0" y="506" width="414" height="500" frameX="0" frameY="-4" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10013" x="832" y="1010" width="414" height="499" frameX="-1" frameY="-5" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10014" x="416" y="506" width="414" height="500" frameX="0" frameY="-4" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10015" x="834" y="505" width="413" height="503" frameX="-2" frameY="-1" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10016" x="1251" y="0" width="414" height="503" frameX="-1" frameY="-1" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10017" x="1249" y="505" width="413" height="503" frameX="-2" frameY="-1" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10018" x="417" y="0" width="415" height="504" frameX="-1" frameY="0" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10019" x="1667" y="0" width="414" height="503" frameX="-2" frameY="-1" frameWidth="416" frameHeight="505"/>
+	<SubTexture name="Símbolo 39 instancia 10020" x="0" y="0" width="415" height="504" frameX="-1" frameY="0" frameWidth="416" frameHeight="505"/>
+</TextureAtlas>

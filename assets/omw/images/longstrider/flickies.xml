@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="flickies.webp">
+	<SubTexture name="big_red0000" x="0" y="0" width="16" height="15"/>
+	<SubTexture name="big_red0001" x="108" y="34" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_red0002" x="18" y="0" width="16" height="15"/>
+	<SubTexture name="big_red0003" x="36" y="0" width="16" height="15"/>
+	<SubTexture name="big_red0004" x="108" y="50" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_red0005" x="0" y="51" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_red0006" x="18" y="51" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_red0007" x="54" y="0" width="16" height="15"/>
+	<SubTexture name="big_red0008" x="72" y="0" width="16" height="15"/>
+	<SubTexture name="big_pink0000" x="90" y="0" width="16" height="15"/>
+	<SubTexture name="big_pink0001" x="36" y="51" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_pink0002" x="108" y="0" width="16" height="15"/>
+	<SubTexture name="big_pink0003" x="0" y="17" width="16" height="15"/>
+	<SubTexture name="big_pink0004" x="54" y="51" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_pink0005" x="72" y="51" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_pink0006" x="90" y="51" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_pink0007" x="18" y="17" width="16" height="15"/>
+	<SubTexture name="big_pink0008" x="36" y="17" width="16" height="15"/>
+	<SubTexture name="big_orange0000" x="54" y="17" width="16" height="15"/>
+	<SubTexture name="big_orange0001" x="108" y="66" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_orange0002" x="72" y="17" width="16" height="15"/>
+	<SubTexture name="big_orange0003" x="90" y="17" width="16" height="15"/>
+	<SubTexture name="big_orange0004" x="0" y="67" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_orange0005" x="18" y="67" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_orange0006" x="36" y="67" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_orange0007" x="108" y="17" width="16" height="15"/>
+	<SubTexture name="big_orange0008" x="0" y="34" width="16" height="15"/>
+	<SubTexture name="big_blue0000" x="18" y="34" width="16" height="15"/>
+	<SubTexture name="big_blue0001" x="54" y="67" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_blue0002" x="36" y="34" width="16" height="15"/>
+	<SubTexture name="big_blue0003" x="54" y="34" width="16" height="15"/>
+	<SubTexture name="big_blue0004" x="72" y="67" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_blue0005" x="90" y="67" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_blue0006" x="108" y="82" width="16" height="14" frameX="0" frameY="-1" frameWidth="16" frameHeight="15" />
+	<SubTexture name="big_blue0007" x="72" y="34" width="16" height="15"/>
+	<SubTexture name="big_blue0008" x="90" y="34" width="16" height="15"/>
+	<SubTexture name="baby_red0000" x="45" y="96" width="13" height="10"/>
+	<SubTexture name="baby_red0001" x="60" y="96" width="13" height="10"/>
+	<SubTexture name="baby_red0002" x="75" y="96" width="13" height="10"/>
+	<SubTexture name="baby_red0003" x="90" y="96" width="13" height="10"/>
+	<SubTexture name="baby_red0004" x="105" y="98" width="13" height="10"/>
+	<SubTexture name="baby_red0005" x="45" y="108" width="13" height="10"/>
+	<SubTexture name="baby_red0006" x="60" y="108" width="13" height="10"/>
+	<SubTexture name="baby_red0007" x="75" y="108" width="13" height="10"/>
+	<SubTexture name="baby_red0008" x="90" y="108" width="13" height="10"/>
+	<SubTexture name="baby_pink0000" x="0" y="83" width="13" height="11"/>
+	<SubTexture name="baby_pink0001" x="0" y="109" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_pink0002" x="15" y="83" width="13" height="11"/>
+	<SubTexture name="baby_pink0003" x="15" y="109" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_pink0004" x="30" y="109" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_pink0005" x="105" y="110" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_pink0006" x="45" y="120" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_pink0007" x="30" y="83" width="13" height="11"/>
+	<SubTexture name="baby_pink0008" x="45" y="83" width="13" height="11"/>
+	<SubTexture name="baby_orange0000" x="60" y="120" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0001" x="75" y="120" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0002" x="90" y="120" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0003" x="60" y="83" width="13" height="11"/>
+	<SubTexture name="baby_orange0004" x="0" y="121" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0005" x="90" y="132" width="13" height="9" frameX="0" frameY="-2" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0006" x="0" y="133" width="13" height="9" frameX="0" frameY="-2" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0007" x="15" y="121" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_orange0008" x="30" y="121" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_blue0000" x="75" y="83" width="13" height="11"/>
+	<SubTexture name="baby_blue0001" x="105" y="122" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_blue0002" x="90" y="83" width="13" height="11"/>
+	<SubTexture name="baby_blue0003" x="0" y="96" width="13" height="11"/>
+	<SubTexture name="baby_blue0004" x="45" y="132" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_blue0005" x="60" y="132" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_blue0006" x="75" y="132" width="13" height="10" frameX="0" frameY="-1" frameWidth="13" frameHeight="11" />
+	<SubTexture name="baby_blue0007" x="15" y="96" width="13" height="11"/>
+	<SubTexture name="baby_blue0008" x="30" y="96" width="13" height="11"/>
+</TextureAtlas>

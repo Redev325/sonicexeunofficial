@@ -1,0 +1,175 @@
+{
+	"animations": [
+		{
+			"loop": true,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 10,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 10,
+			"anim": "singLEFT",
+			"indices": [0, 1, 1, 2],
+			"name": "left"
+		},
+		{
+			"loop": false,
+			"offsets": [3, 3],
+			"anim": "singDOWN",
+			"fps": 10,
+			"name": "down",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "singUP",
+			"fps": 10,
+			"name": "up",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [0, 3],
+			"anim": "singRIGHT",
+			"fps": 10,
+			"name": "right",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "intro-alt",
+			"fps": 10,
+			"name": "freneticintro",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [36, 3],
+			"anim": "idle-alt",
+			"fps": 10,
+			"name": "freneticidle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [24, 105],
+			"anim": "singLEFT-alt",
+			"fps": 10,
+			"name": "freneticleft",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [57, -51],
+			"anim": "singDOWN-alt",
+			"fps": 10,
+			"name": "freneticdown",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [354, 21],
+			"anim": "singUP-alt",
+			"fps": 10,
+			"name": "freneticup",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [275, 243],
+			"anim": "singRIGHT-alt",
+			"fps": 10,
+			"name": "freneticright",
+			"indices": [0, 1, 1, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [102, 309],
+			"anim": "laugh",
+			"fps": 10,
+			"name": "laugh",
+			"indices": [0, 1, 2, 2, 2, 2, 2, 2, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [102, 309],
+			"anim": "laugh-slow",
+			"fps": 10,
+			"name": "laugh",
+			"indices": [0, 1, 1, 2, 2, 2, 2, 2, 2]
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "normal-alt",
+			"fps": 10,
+			"name": "freneticintro",
+			"indices": [5, 4, 3, 2, 1, 0]
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "intro-reverse",
+			"fps": 10,
+			"name": "intro",
+			"indices": [8, 7, 6, 5, 4, 3, 2, 1, 0]
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "intro",
+			"fps": 10,
+			"name": "intro",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-144, -70],
+			"anim": "sonic",
+			"fps": 10,
+			"name": "sonic",
+			"indices": []
+		},
+		{
+			"offsets": [24, -42],
+			"loop": false,
+			"fps": 10,
+			"anim": "outro",
+			"indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 10],
+			"name": "outro"
+		},
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "shadows",
+			"fps": 10,
+			"name": "shadows",
+			"indices": []
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 10,
+			"anim": "shadows-alt",
+			"indices": [9, 8, 7, 6, 5, 4, 3, 2, 1, 0],
+			"name": "shadows"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/genesys-eggman",
+	"position": [0, 0],
+	"healthicon": "face",
+	"flip_x": false,
+	"healthbar_colors": [161, 161, 161],
+	"camera_position": [0, 0],
+	"sing_duration": 6,
+	"scale": 3,
+	"_editor_isPlayer": false
+}

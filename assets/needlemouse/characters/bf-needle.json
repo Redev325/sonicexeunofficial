@@ -1,0 +1,95 @@
+{
+	"animations": [
+		{
+			"offsets": [-63, -222],
+			"loop": false,
+			"fps": 24,
+			"anim": "danceLeft",
+			"indices": [],
+			"name": "r "
+		},
+		{
+			"loop": false,
+			"offsets": [-48, -227],
+			"anim": "danceRight",
+			"fps": 24,
+			"name": "l ",
+			"indices": []
+		},
+		{
+			"offsets": [-49, -277],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"indices": [],
+			"name": "down miss"
+		},
+		{
+			"offsets": [-78, -226],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHTmiss",
+			"indices": [],
+			"name": "right copia"
+		},
+		{
+			"offsets": [-64, -225],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"indices": [],
+			"name": "left miss"
+		},
+		{
+			"offsets": [-98, -195],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUPmiss",
+			"indices": [],
+			"name": "up miss"
+		},
+		{
+			"offsets": [-47, -278],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down i"
+		},
+		{
+			"offsets": [-52, -224],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left i"
+		},
+		{
+			"offsets": [-97, -186],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up i"
+		},
+		{
+			"offsets": [-78, -225],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "right i"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/needle-bf",
+	"position": [-30, 20],
+	"healthicon": "bf-needle",
+	"flip_x": true,
+	"healthbar_colors": [52, 174, 223],
+	"camera_position": [-230, 230],
+	"sing_duration": 4,
+	"scale": 1,
+	"_editor_isPlayer": true
+}

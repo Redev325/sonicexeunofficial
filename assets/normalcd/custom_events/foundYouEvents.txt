@@ -1,0 +1,5 @@
+[
+    fadeBG[checkLUA], fadeHUD[checkLUA],
+    fadeHealth[checkLUA], fadeGame[checkLUA],
+    showNotes[checkLUA], activateVignette[checkLUA]
+]

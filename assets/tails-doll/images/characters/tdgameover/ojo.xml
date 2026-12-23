@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="ojo.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="ojos instancia 10000" x="12" y="12" width="0" height="0" frameX="173" frameY="130" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10001" x="12" y="12" width="0" height="0" frameX="173" frameY="130" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10002" x="12" y="12" width="0" height="0" frameX="173" frameY="130" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10003" x="12" y="12" width="0" height="0" frameX="173" frameY="130" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10004" x="12" y="12" width="0" height="0" frameX="173" frameY="130" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10005" x="12" y="12" width="0" height="0" frameX="173" frameY="130" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10006" x="12" y="12" width="0" height="0" frameX="0" frameY="0" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10007" x="0" y="292" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10008" x="690" y="800" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10009" x="690" y="878" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10010" x="0" y="883" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10011" x="0" y="214" width="338" height="76" frameX="-279" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10012" x="339" y="883" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10013" x="678" y="956" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10014" x="0" y="961" width="337" height="76" frameX="-280" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10015" x="0" y="0" width="339" height="212" frameX="-280" frameY="-221" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10016" x="341" y="0" width="447" height="203" frameX="-225" frameY="-221" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10017" x="0" y="380" width="428" height="158" frameX="-232" frameY="-241" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10018" x="341" y="205" width="433" height="173" frameX="-236" frameY="-236" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10019" x="790" y="0" width="159" height="419" frameX="-243" frameY="-243" frameWidth="905" frameHeight="645" rotated="true" />
+	<SubTexture name="ojos instancia 10020" x="430" y="421" width="407" height="147" frameX="-249" frameY="-249" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10021" x="0" y="540" width="395" height="135" frameX="-255" frameY="-255" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10022" x="397" y="570" width="385" height="125" frameX="-260" frameY="-260" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10023" x="0" y="677" width="377" height="117" frameX="-264" frameY="-264" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10024" x="839" y="421" width="109" height="369" frameX="-268" frameY="-268" frameWidth="905" frameHeight="645" rotated="true" />
+	<SubTexture name="ojos instancia 10025" x="379" y="697" width="361" height="101" frameX="-272" frameY="-272" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10026" x="951" y="0" width="95" height="355" frameX="-275" frameY="-275" frameWidth="905" frameHeight="645" rotated="true" />
+	<SubTexture name="ojos instancia 10027" x="951" y="357" width="91" height="351" frameX="-277" frameY="-277" frameWidth="905" frameHeight="645" rotated="true" />
+	<SubTexture name="ojos instancia 10028" x="0" y="796" width="345" height="85" frameX="-280" frameY="-280" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10029" x="347" y="800" width="341" height="81" frameX="-281" frameY="-281" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10030" x="339" y="961" width="334" height="76" frameX="-283" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10031" x="675" y="1034" width="334" height="76" frameX="-283" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10032" x="0" y="1039" width="334" height="76" frameX="-283" frameY="-284" frameWidth="905" frameHeight="645"/>
+	<SubTexture name="ojos instancia 10033" x="336" y="1039" width="330" height="70" frameX="-286" frameY="-286" frameWidth="905" frameHeight="645"/>
+</TextureAtlas>

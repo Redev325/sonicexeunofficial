@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="bf.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Altidle instancia 10000" x="4765" y="4041" width="584" height="461" frameX="-3" frameY="-15" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10001" x="4765" y="4041" width="584" height="461" frameX="-3" frameY="-15" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10002" x="4176" y="4030" width="587" height="465" frameX="0" frameY="-12" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10003" x="4176" y="4030" width="587" height="465" frameX="0" frameY="-12" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10004" x="4238" y="3004" width="593" height="462" frameX="-3" frameY="-6" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10005" x="4238" y="3004" width="593" height="462" frameX="-3" frameY="-6" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10006" x="3038" y="2635" width="598" height="462" frameX="-3" frameY="-1" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10007" x="3038" y="2635" width="598" height="462" frameX="-3" frameY="-1" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10008" x="2437" y="2601" width="599" height="463" frameX="-3" frameY="0" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10009" x="2437" y="2601" width="599" height="463" frameX="-3" frameY="0" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10010" x="2437" y="2601" width="599" height="463" frameX="-3" frameY="0" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10011" x="2437" y="2601" width="599" height="463" frameX="-3" frameY="0" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10012" x="2437" y="2601" width="599" height="463" frameX="-3" frameY="0" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="Altidle instancia 10013" x="2437" y="2601" width="599" height="463" frameX="-3" frameY="0" frameWidth="467" frameHeight="599" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10000" x="619" y="4498" width="546" height="620" frameX="0" frameY="-17" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10001" x="619" y="4498" width="546" height="620" frameX="0" frameY="-17" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10002" x="0" y="4524" width="617" height="558" frameX="-5" frameY="-7" frameWidth="624" frameHeight="566"/>
+	<SubTexture name="AltsingDown instancia 10003" x="0" y="4524" width="617" height="558" frameX="-5" frameY="-7" frameWidth="624" frameHeight="566"/>
+	<SubTexture name="AltsingDown instancia 10004" x="4155" y="4504" width="613" height="563" frameX="-10" frameY="-3" frameWidth="624" frameHeight="566"/>
+	<SubTexture name="AltsingDown instancia 10005" x="4155" y="4504" width="613" height="563" frameX="-10" frameY="-3" frameWidth="624" frameHeight="566"/>
+	<SubTexture name="AltsingDown instancia 10006" x="2927" y="4139" width="613" height="565" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566"/>
+	<SubTexture name="AltsingDown instancia 10007" x="2927" y="4139" width="613" height="565" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566"/>
+	<SubTexture name="AltsingDown instancia 10008" x="1180" y="4137" width="565" height="613" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10009" x="1180" y="4137" width="565" height="613" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10010" x="1180" y="4137" width="565" height="613" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10011" x="1180" y="4137" width="565" height="613" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10012" x="1180" y="4137" width="565" height="613" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingDown instancia 10013" x="1180" y="4137" width="565" height="613" frameX="-10" frameY="-1" frameWidth="624" frameHeight="566" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10000" x="1814" y="3066" width="590" height="560" frameX="0" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10001" x="1814" y="3066" width="590" height="560" frameX="0" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10002" x="0" y="3479" width="589" height="558" frameX="-5" frameY="-1" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10003" x="0" y="3479" width="589" height="558" frameX="-5" frameY="-1" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10004" x="2406" y="3066" width="590" height="560" frameX="-12" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10005" x="2406" y="3066" width="590" height="560" frameX="-12" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10006" x="2998" y="3099" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10007" x="2998" y="3099" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10008" x="3590" y="3103" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10009" x="3590" y="3103" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10010" x="3590" y="3103" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10011" x="3590" y="3103" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10012" x="3590" y="3103" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingLeft instancia 10013" x="3590" y="3103" width="590" height="560" frameX="-14" frameY="0" frameWidth="574" frameHeight="590" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10000" x="3715" y="2116" width="605" height="521" frameX="-26" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10001" x="3715" y="2116" width="605" height="521" frameX="-26" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10002" x="4322" y="2486" width="604" height="516" frameX="-17" frameY="-1" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10003" x="4322" y="2486" width="604" height="516" frameX="-17" frameY="-1" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10004" x="3108" y="2110" width="605" height="523" frameX="-2" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10005" x="3108" y="2110" width="605" height="523" frameX="-2" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10006" x="2501" y="2075" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10007" x="2501" y="2075" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10008" x="1830" y="2076" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10009" x="1830" y="2076" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10010" x="1830" y="2076" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10011" x="1830" y="2076" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10012" x="1830" y="2076" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingRight instancia 10013" x="1830" y="2076" width="605" height="524" frameX="0" frameY="0" frameWidth="547" frameHeight="606" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10000" x="1941" y="564" width="637" height="519" frameX="-11" frameY="0" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10001" x="1941" y="564" width="637" height="519" frameX="-11" frameY="0" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10002" x="637" y="1439" width="624" height="521" frameX="-8" frameY="-10" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10003" x="637" y="1439" width="624" height="521" frameX="-8" frameY="-10" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10004" x="1263" y="1491" width="618" height="525" frameX="-1" frameY="-15" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10005" x="1263" y="1491" width="618" height="525" frameX="-1" frameY="-15" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10006" x="2563" y="1547" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10007" x="2563" y="1547" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10008" x="1883" y="1548" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10009" x="1883" y="1548" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10010" x="1883" y="1548" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10011" x="1883" y="1548" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10012" x="1883" y="1548" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="AltsingUp instancia 10013" x="1883" y="1548" width="616" height="526" frameX="0" frameY="-17" frameWidth="530" frameHeight="637" rotated="true" />
+	<SubTexture name="altHEY instancia 10000" x="2358" y="4091" width="567" height="466" frameX="-1" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10001" x="2358" y="4091" width="567" height="466" frameX="-1" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10002" x="5351" y="4152" width="466" height="565" frameX="0" frameY="-2" frameWidth="468" frameHeight="568"/>
+	<SubTexture name="altHEY instancia 10003" x="5351" y="4152" width="466" height="565" frameX="0" frameY="-2" frameWidth="468" frameHeight="568"/>
+	<SubTexture name="altHEY instancia 10004" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10005" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10006" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10007" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10008" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10009" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10010" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10011" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10012" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10013" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10014" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10015" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10016" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10017" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10018" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10019" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10020" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10021" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10022" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10023" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10024" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="altHEY instancia 10025" x="3586" y="4135" width="567" height="463" frameX="-3" frameY="0" frameWidth="468" frameHeight="568" rotated="true" />
+	<SubTexture name="idle instancia 10000" x="1772" y="4091" width="584" height="461" frameX="-2" frameY="-15" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10001" x="1772" y="4091" width="584" height="461" frameX="-2" frameY="-15" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10002" x="591" y="4032" width="587" height="464" frameX="0" frameY="-12" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10003" x="591" y="4032" width="587" height="464" frameX="0" frameY="-12" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10004" x="0" y="3015" width="593" height="462" frameX="-2" frameY="-6" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10005" x="0" y="3015" width="593" height="462" frameX="-2" frameY="-6" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10006" x="3638" y="2639" width="598" height="462" frameX="-2" frameY="-1" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10007" x="3638" y="2639" width="598" height="462" frameX="-2" frameY="-1" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10008" x="1823" y="2602" width="599" height="462" frameX="-3" frameY="0" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10009" x="1823" y="2602" width="599" height="462" frameX="-3" frameY="0" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10010" x="1823" y="2602" width="599" height="462" frameX="-3" frameY="0" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10011" x="1823" y="2602" width="599" height="462" frameX="-3" frameY="0" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10012" x="1823" y="2602" width="599" height="462" frameX="-3" frameY="0" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="idle instancia 10013" x="1823" y="2602" width="599" height="462" frameX="-3" frameY="0" frameWidth="466" frameHeight="599" rotated="true" />
+	<SubTexture name="missAltsingDown instancia 10000" x="1747" y="4559" width="621" height="546" frameX="0" frameY="-61" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10001" x="5071" y="1912" width="612" height="589" frameX="-22" frameY="0" frameWidth="630" frameHeight="612" rotated="true" />
+	<SubTexture name="missAltsingDown instancia 10002" x="5071" y="1912" width="612" height="589" frameX="-22" frameY="0" frameWidth="630" frameHeight="612" rotated="true" />
+	<SubTexture name="missAltsingDown instancia 10003" x="1221" y="3027" width="591" height="625" frameX="-5" frameY="-19" frameWidth="630" frameHeight="612" rotated="true" />
+	<SubTexture name="missAltsingDown instancia 10004" x="1221" y="3027" width="591" height="625" frameX="-5" frameY="-19" frameWidth="630" frameHeight="612" rotated="true" />
+	<SubTexture name="missAltsingDown instancia 10005" x="4928" y="2967" width="614" height="594" frameX="-10" frameY="-16" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10006" x="4928" y="2967" width="614" height="594" frameX="-10" frameY="-16" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10007" x="605" y="2973" width="614" height="593" frameX="-10" frameY="-17" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10008" x="605" y="2973" width="614" height="593" frameX="-10" frameY="-17" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10009" x="4928" y="2967" width="614" height="594" frameX="-10" frameY="-16" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10010" x="4928" y="2967" width="614" height="594" frameX="-10" frameY="-16" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10011" x="605" y="2973" width="614" height="593" frameX="-10" frameY="-17" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10012" x="605" y="2973" width="614" height="593" frameX="-10" frameY="-17" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingDown instancia 10013" x="4928" y="2967" width="614" height="594" frameX="-10" frameY="-16" frameWidth="630" frameHeight="612"/>
+	<SubTexture name="missAltsingLeft instancia 10000" x="4182" y="3468" width="590" height="560" frameX="0" frameY="-75" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10001" x="2033" y="0" width="665" height="562" frameX="-19" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10002" x="2033" y="0" width="665" height="562" frameX="-19" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10003" x="2700" y="0" width="665" height="561" frameX="-13" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10004" x="2700" y="0" width="665" height="561" frameX="-13" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10005" x="3367" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10006" x="3367" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10007" x="4034" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10008" x="4034" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10009" x="3367" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10010" x="3367" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10011" x="4034" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10012" x="4034" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingLeft instancia 10013" x="3367" y="0" width="665" height="560" frameX="-14" frameY="0" frameWidth="581" frameHeight="665" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10000" x="3715" y="2116" width="605" height="521" frameX="-32" frameY="-35" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10001" x="2700" y="563" width="641" height="522" frameX="0" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10002" x="2700" y="563" width="641" height="522" frameX="0" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10003" x="4701" y="520" width="641" height="525" frameX="-7" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10004" x="4701" y="520" width="641" height="525" frameX="-7" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10005" x="3367" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10006" x="3367" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10007" x="4010" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10008" x="4010" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10009" x="3367" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10010" x="3367" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10011" x="4010" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10012" x="4010" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingRight instancia 10013" x="3367" y="562" width="641" height="525" frameX="-6" frameY="0" frameWidth="553" frameHeight="641" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10000" x="1294" y="970" width="636" height="519" frameX="-20" frameY="0" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10001" x="0" y="1920" width="612" height="572" frameX="0" frameY="-18" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10002" x="0" y="1920" width="612" height="572" frameX="0" frameY="-18" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10003" x="3194" y="1089" width="628" height="545" frameX="-12" frameY="-4" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10004" x="3194" y="1089" width="628" height="545" frameX="-12" frameY="-4" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10005" x="3824" y="1089" width="626" height="551" frameX="-9" frameY="-6" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10006" x="3824" y="1089" width="626" height="551" frameX="-9" frameY="-6" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10007" x="5284" y="1285" width="551" height="625" frameX="-9" frameY="-7" frameWidth="573" frameHeight="636"/>
+	<SubTexture name="missAltsingUp instancia 10008" x="5284" y="1285" width="551" height="625" frameX="-9" frameY="-7" frameWidth="573" frameHeight="636"/>
+	<SubTexture name="missAltsingUp instancia 10009" x="3824" y="1089" width="626" height="551" frameX="-9" frameY="-6" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10010" x="3824" y="1089" width="626" height="551" frameX="-9" frameY="-6" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missAltsingUp instancia 10011" x="5284" y="1285" width="551" height="625" frameX="-9" frameY="-7" frameWidth="573" frameHeight="636"/>
+	<SubTexture name="missAltsingUp instancia 10012" x="5284" y="1285" width="551" height="625" frameX="-9" frameY="-7" frameWidth="573" frameHeight="636"/>
+	<SubTexture name="missAltsingUp instancia 10013" x="3824" y="1089" width="626" height="551" frameX="-9" frameY="-6" frameWidth="573" frameHeight="636" rotated="true" />
+	<SubTexture name="missDown instancia 10000" x="5315" y="4719" width="524" height="498" frameX="0" frameY="-74" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10001" x="4928" y="2503" width="601" height="462" frameX="-18" frameY="0" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10002" x="4928" y="2503" width="601" height="462" frameX="-18" frameY="0" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10003" x="0" y="4039" width="586" height="483" frameX="-8" frameY="-14" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10004" x="0" y="4039" width="586" height="483" frameX="-8" frameY="-14" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10005" x="4774" y="3563" width="589" height="476" frameX="-12" frameY="-11" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10006" x="4774" y="3563" width="589" height="476" frameX="-12" frameY="-11" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10007" x="2996" y="3661" width="588" height="476" frameX="-12" frameY="-12" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10008" x="2996" y="3661" width="588" height="476" frameX="-12" frameY="-12" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10009" x="4774" y="3563" width="589" height="476" frameX="-12" frameY="-11" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10010" x="4774" y="3563" width="589" height="476" frameX="-12" frameY="-11" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10011" x="2996" y="3661" width="588" height="476" frameX="-12" frameY="-12" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10012" x="2996" y="3661" width="588" height="476" frameX="-12" frameY="-12" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missDown instancia 10013" x="4774" y="3563" width="589" height="476" frameX="-12" frameY="-11" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="missLeft instancia 10000" x="5365" y="3563" width="481" height="587" frameX="0" frameY="-41" frameWidth="482" frameHeight="629"/>
+	<SubTexture name="missLeft instancia 10001" x="2563" y="1087" width="629" height="458" frameX="-24" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10002" x="2563" y="1087" width="629" height="458" frameX="-24" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10003" x="637" y="976" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10004" x="637" y="976" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10005" x="4653" y="1047" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10006" x="4653" y="1047" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10007" x="1932" y="1085" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10008" x="1932" y="1085" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10009" x="4653" y="1047" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10010" x="4653" y="1047" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10011" x="1932" y="1085" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10012" x="1932" y="1085" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missLeft instancia 10013" x="4653" y="1047" width="629" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="629" rotated="true" />
+	<SubTexture name="missRight instancia 10000" x="0" y="2494" width="603" height="519" frameX="-4" frameY="-41" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10001" x="1294" y="474" width="645" height="494" frameX="0" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10002" x="1294" y="474" width="645" height="494" frameX="0" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10003" x="5350" y="0" width="502" height="645" frameX="-2" frameY="0" frameWidth="523" frameHeight="645"/>
+	<SubTexture name="missRight instancia 10004" x="5350" y="0" width="502" height="645" frameX="-2" frameY="0" frameWidth="523" frameHeight="645"/>
+	<SubTexture name="missRight instancia 10005" x="0" y="472" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10006" x="0" y="472" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10007" x="647" y="474" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10008" x="647" y="474" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10009" x="0" y="472" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10010" x="0" y="472" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10011" x="647" y="474" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10012" x="647" y="474" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missRight instancia 10013" x="0" y="472" width="645" height="500" frameX="-1" frameY="0" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="missUp instancia 10000" x="0" y="974" width="635" height="470" frameX="-30" frameY="-46" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10001" x="4701" y="0" width="647" height="518" frameX="0" frameY="-27" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10002" x="4701" y="0" width="647" height="518" frameX="0" frameY="-27" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10003" x="0" y="0" width="677" height="470" frameX="-24" frameY="0" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10004" x="0" y="0" width="677" height="470" frameX="-24" frameY="0" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10005" x="679" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10006" x="679" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10007" x="1356" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10008" x="1356" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10009" x="679" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10010" x="679" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10011" x="1356" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10012" x="1356" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="missUp instancia 10013" x="679" y="0" width="675" height="472" frameX="-23" frameY="-2" frameWidth="518" frameHeight="681" rotated="true" />
+	<SubTexture name="singDown instancia 10000" x="5315" y="4719" width="524" height="498" frameX="0" frameY="-15" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="singDown instancia 10001" x="5315" y="4719" width="524" height="498" frameX="0" frameY="-15" frameWidth="498" frameHeight="601" rotated="true" />
+	<SubTexture name="singDown instancia 10002" x="2915" y="4706" width="535" height="489" frameX="-5" frameY="-6" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10003" x="2915" y="4706" width="535" height="489" frameX="-5" frameY="-6" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10004" x="3542" y="4600" width="541" height="480" frameX="-10" frameY="-1" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10005" x="3542" y="4600" width="541" height="480" frameX="-10" frameY="-1" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10006" x="4770" y="4504" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10007" x="4770" y="4504" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10008" x="2370" y="4559" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10009" x="2370" y="4559" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10010" x="2370" y="4559" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10011" x="2370" y="4559" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10012" x="2370" y="4559" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singDown instancia 10013" x="2370" y="4559" width="543" height="476" frameX="-12" frameY="0" frameWidth="498" frameHeight="543" rotated="true" />
+	<SubTexture name="singLeft instancia 10000" x="1182" y="3654" width="588" height="481" frameX="0" frameY="-1" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10001" x="1182" y="3654" width="588" height="481" frameX="0" frameY="-1" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10002" x="3586" y="3665" width="588" height="468" frameX="-14" frameY="-1" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10003" x="3586" y="3665" width="588" height="468" frameX="-14" frameY="-1" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10004" x="591" y="3568" width="589" height="462" frameX="-20" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10005" x="591" y="3568" width="589" height="462" frameX="-20" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10006" x="1814" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10007" x="1814" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10008" x="2405" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10009" x="2405" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10010" x="2405" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10011" x="2405" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10012" x="2405" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singLeft instancia 10013" x="2405" y="3628" width="589" height="461" frameX="-21" frameY="0" frameWidth="482" frameHeight="590" rotated="true" />
+	<SubTexture name="singRight instancia 10000" x="0" y="2494" width="603" height="519" frameX="-3" frameY="-1" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="singRight instancia 10001" x="0" y="2494" width="603" height="519" frameX="-3" frameY="-1" frameWidth="523" frameHeight="645" rotated="true" />
+	<SubTexture name="singRight instancia 10002" x="614" y="2465" width="605" height="506" frameX="-2" frameY="-1" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10003" x="614" y="2465" width="605" height="506" frameX="-2" frameY="-1" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10004" x="614" y="1962" width="606" height="501" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10005" x="614" y="1962" width="606" height="501" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10006" x="4417" y="1984" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10007" x="4417" y="1984" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10008" x="1222" y="2018" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10009" x="1222" y="2018" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10010" x="1222" y="2018" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10011" x="1222" y="2018" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10012" x="1222" y="2018" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singRight instancia 10013" x="1222" y="2018" width="606" height="500" frameX="0" frameY="0" frameWidth="522" frameHeight="606" rotated="true" />
+	<SubTexture name="singUp instancia 10000" x="5344" y="647" width="470" height="636" frameX="-7" frameY="0" frameWidth="478" frameHeight="636"/>
+	<SubTexture name="singUp instancia 10001" x="5344" y="647" width="470" height="636" frameX="-7" frameY="0" frameWidth="478" frameHeight="636"/>
+	<SubTexture name="singUp instancia 10002" x="0" y="1446" width="623" height="472" frameX="-3" frameY="-10" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10003" x="0" y="1446" width="623" height="472" frameX="-3" frameY="-10" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10004" x="4452" y="1510" width="617" height="472" frameX="0" frameY="-15" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10005" x="4452" y="1510" width="617" height="472" frameX="0" frameY="-15" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10006" x="3181" y="1636" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10007" x="3181" y="1636" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10008" x="3799" y="1642" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10009" x="3799" y="1642" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10010" x="3799" y="1642" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10011" x="3799" y="1642" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10012" x="3799" y="1642" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="singUp instancia 10013" x="3799" y="1642" width="616" height="472" frameX="0" frameY="-16" frameWidth="478" frameHeight="636" rotated="true" />
+	<SubTexture name="yeah instancia 10000" x="1221" y="2520" width="600" height="505" frameX="0" frameY="0" frameWidth="505" frameHeight="601" rotated="true" />
+</TextureAtlas>

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="edcuator if you dont believe.png">
+	<!-- Created using the Spritesheet and XML generator -->
+	<!-- https://uncertainprod.github.io/FNF-Spritesheet-XML-generator-Web -->
+	<SubTexture name="Edcuator If you don&apos;t believe00000000" x="860" y="1339" width="211" height="121" frameX="-104" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00010000" x="860" y="1339" width="211" height="121" frameX="-104" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00020000" x="428" y="1629" width="211" height="121" frameX="-104" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00030000" x="428" y="1752" width="211" height="121" frameX="-104" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00040000" x="214" y="1754" width="212" height="119" frameX="-105" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00050000" x="0" y="1627" width="212" height="124" frameX="-100" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00060000" x="641" y="1487" width="212" height="133" frameX="-90" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00070000" x="1291" y="1668" width="212" height="148" frameX="-75" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00080000" x="1077" y="1513" width="212" height="154" frameX="-68" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00090000" x="213" y="1330" width="212" height="157" frameX="-65" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00100000" x="860" y="1179" width="211" height="158" frameX="-64" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00110000" x="647" y="1325" width="211" height="158" frameX="-64" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00120000" x="647" y="1164" width="211" height="159" frameX="-63" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00130000" x="862" y="1017" width="211" height="160" frameX="-62" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00140000" x="1077" y="996" width="211" height="162" frameX="-60" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00150000" x="0" y="1326" width="211" height="164" frameX="-58" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00160000" x="1291" y="869" width="211" height="164" frameX="-56" frameY="-17" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00170000" x="1077" y="830" width="212" height="164" frameX="-53" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00180000" x="216" y="1164" width="212" height="164" frameX="-51" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00190000" x="1077" y="656" width="212" height="172" frameX="-51" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00200000" x="0" y="230" width="212" height="179" frameX="-51" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00210000" x="861" y="443" width="212" height="182" frameX="-53" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00220000" x="0" y="445" width="213" height="185" frameX="-54" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00230000" x="646" y="443" width="213" height="187" frameX="-54" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00240000" x="862" y="656" width="213" height="186" frameX="-55" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00250000" x="215" y="445" width="213" height="184" frameX="-56" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00260000" x="0" y="632" width="213" height="179" frameX="-58" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00270000" x="862" y="844" width="213" height="171" frameX="-61" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00280000" x="432" y="995" width="213" height="165" frameX="-64" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00290000" x="647" y="994" width="213" height="168" frameX="-67" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00300000" x="0" y="1160" width="214" height="164" frameX="-71" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00310000" x="1290" y="1035" width="215" height="161" frameX="-73" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00320000" x="430" y="1328" width="215" height="157" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00330000" x="1507" y="1055" width="215" height="156" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00340000" x="1507" y="1213" width="215" height="155" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00350000" x="1290" y="1356" width="215" height="155" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00360000" x="1507" y="1370" width="215" height="155" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00370000" x="1290" y="1198" width="215" height="156" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00380000" x="1073" y="1320" width="215" height="156" frameX="-75" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00390000" x="860" y="1478" width="215" height="155" frameX="-76" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00400000" x="0" y="990" width="215" height="168" frameX="-64" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00410000" x="430" y="820" width="215" height="173" frameX="-60" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00420000" x="430" y="639" width="214" height="179" frameX="-54" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00430000" x="646" y="632" width="214" height="186" frameX="-48" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00440000" x="430" y="443" width="214" height="194" frameX="-40" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00450000" x="1507" y="655" width="214" height="201" frameX="-33" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00460000" x="1291" y="222" width="207" height="214" frameX="-27" frameY="-15" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="Edcuator If you don&apos;t believe00470000" x="1075" y="442" width="214" height="212" frameX="-22" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00480000" x="1510" y="439" width="215" height="214" frameX="-19" frameY="-15" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="Edcuator If you don&apos;t believe00490000" x="1075" y="224" width="214" height="216" frameX="-18" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00500000" x="1502" y="220" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00510000" x="643" y="224" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00520000" x="1291" y="439" width="217" height="214" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="Edcuator If you don&apos;t believe00530000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00540000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00550000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00560000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00570000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00580000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00590000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00600000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00610000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00620000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00630000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00640000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00650000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00660000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00670000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00680000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00690000" x="214" y="226" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00700000" x="859" y="224" width="214" height="217" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00710000" x="1502" y="0" width="214" height="218" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00720000" x="1287" y="0" width="213" height="220" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00730000" x="643" y="0" width="213" height="222" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00740000" x="214" y="0" width="213" height="224" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00750000" x="858" y="0" width="213" height="222" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00760000" x="1291" y="655" width="214" height="212" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="Edcuator If you don&apos;t believe00770000" x="1073" y="0" width="212" height="222" frameX="-17" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00780000" x="0" y="0" width="212" height="228" frameX="-19" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00790000" x="429" y="0" width="212" height="223" frameX="-23" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00800000" x="430" y="225" width="211" height="213" frameX="-29" frameY="-14" frameWidth="320" frameHeight="240"/>
+	<SubTexture name="Edcuator If you don&apos;t believe00810000" x="1507" y="858" width="213" height="195" frameX="-37" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00820000" x="215" y="631" width="213" height="180" frameX="-45" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00830000" x="0" y="813" width="213" height="175" frameX="-46" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00840000" x="215" y="813" width="213" height="175" frameX="-46" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00850000" x="647" y="820" width="213" height="172" frameX="-50" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00860000" x="217" y="995" width="213" height="167" frameX="-54" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00870000" x="432" y="1162" width="213" height="164" frameX="-58" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00880000" x="1075" y="1160" width="213" height="158" frameX="-64" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00890000" x="1291" y="1513" width="213" height="153" frameX="-69" frameY="-14" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00900000" x="1506" y="1527" width="212" height="149" frameX="-73" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00910000" x="1505" y="1678" width="212" height="144" frameX="-78" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00920000" x="427" y="1487" width="212" height="140" frameX="-83" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00930000" x="213" y="1489" width="212" height="136" frameX="-87" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00940000" x="641" y="1622" width="212" height="131" frameX="-92" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00950000" x="855" y="1635" width="212" height="128" frameX="-96" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00960000" x="1069" y="1669" width="212" height="125" frameX="-99" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00970000" x="214" y="1629" width="212" height="123" frameX="-101" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00980000" x="0" y="1753" width="212" height="122" frameX="-103" frameY="-15" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe00990000" x="0" y="1492" width="211" height="122" frameX="-103" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe01000000" x="641" y="1755" width="211" height="121" frameX="-104" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+	<SubTexture name="Edcuator If you don&apos;t believe01010000" x="860" y="1339" width="211" height="121" frameX="-104" frameY="-16" frameWidth="320" frameHeight="240" rotated="true" />
+</TextureAtlas>

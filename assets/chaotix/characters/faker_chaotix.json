@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "chaotix fake idle"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "chaotix fake left"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "chaotix fake down"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "chaotix fake up"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "chaotix fake right"
+		},
+		{
+			"offsets": [0, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "trans1",
+			"indices": [],
+			"name": "1"
+		},
+		{
+			"offsets": [40, 0],
+			"loop": false,
+			"fps": 24,
+			"anim": "trans2",
+			"indices": [],
+			"name": "2"
+		},
+		{
+			"offsets": [40, 0],
+			"indices": [198],
+			"fps": 24,
+			"anim": "trans3",
+			"loop": true,
+			"name": "2"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": true,
+	"image": "characters/faker_chaotix",
+	"position": [-30, -140],
+	"healthicon": "icon-chaotix-pixel",
+	"flip_x": false,
+	"healthbar_colors": [214, 25, 82],
+	"camera_position": [-320, -70],
+	"sing_duration": 4,
+	"scale": 6,
+	"_editor_isPlayer": false
+}

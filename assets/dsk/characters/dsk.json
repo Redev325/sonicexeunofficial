@@ -1,0 +1,55 @@
+{
+	"animations": [
+		{
+			"offsets": [723, 327],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Left"
+		},
+		{
+			"offsets": [601, 309],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Down"
+		},
+		{
+			"offsets": [597, 489],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Up"
+		},
+		{
+			"offsets": [553, 310],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Right"
+		},
+		{
+			"loop": true,
+			"offsets": [574, 311],
+			"anim": "idle",
+			"fps": 24,
+			"name": "Idle",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/miasma1",
+	"position": [950, 600],
+	"healthicon": "dsk",
+	"flip_x": false,
+	"healthbar_colors": [87, 85, 90],
+	"camera_position": [0, 0],
+	"sing_duration": 8,
+	"scale": 1.3,
+	"_editor_isPlayer": false
+}

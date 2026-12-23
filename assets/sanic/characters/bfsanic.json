@@ -1,0 +1,135 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [0, 0],
+			"anim": "idle-loop",
+			"fps": 24,
+			"name": "idle",
+			"indices": [12, 13, 14, 15]
+		},
+		{
+			"loop": false,
+			"offsets": [331, 196],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [88, -93],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-10, 162],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-10, 18],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "left",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [331, 196],
+			"anim": "singLEFTmiss",
+			"fps": 24,
+			"name": "miss right",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [88, -83],
+			"anim": "singDOWNmiss",
+			"fps": 24,
+			"name": "miss down",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-4, 162],
+			"anim": "singUPmiss",
+			"fps": 24,
+			"name": "miss up",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-6, 18],
+			"anim": "singRIGHTmiss",
+			"fps": 24,
+			"name": "miss left",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [331, 196],
+			"anim": "singLEFTmiss-loop",
+			"fps": 24,
+			"name": "miss right",
+			"indices": [13, 14, 15, 16]
+		},
+		{
+			"loop": true,
+			"offsets": [88, -83],
+			"anim": "singDOWNmiss-loop",
+			"fps": 24,
+			"name": "miss down",
+			"indices": [13, 14, 15, 16]
+		},
+		{
+			"loop": true,
+			"offsets": [-4, 162],
+			"anim": "singUPmiss-loop",
+			"fps": 24,
+			"name": "miss up",
+			"indices": [13, 14, 15, 16]
+		},
+		{
+			"loop": true,
+			"offsets": [-6, 18],
+			"anim": "singRIGHTmiss-loop",
+			"fps": 24,
+			"name": "miss left",
+			"indices": [13, 14, 15, 16]
+		},
+		{
+			"loop": false,
+			"offsets": [114, 255],
+			"anim": "jump",
+			"fps": 24,
+			"name": "jump",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/Bf-sanic",
+	"position": [0, 0],
+	"healthicon": "boyfdaasriend",
+	"flip_x": true,
+	"healthbar_colors": [154, 217, 234],
+	"camera_position": [0, 0],
+	"sing_duration": 5,
+	"scale": 1,
+	"_editor_isPlayer": true
+}

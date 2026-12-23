@@ -1,0 +1,79 @@
+{
+	"animations": [
+		{
+			"offsets": [-2, 89],
+			"loop": true,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "idle"
+		},
+		{
+			"offsets": [247, 96],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left"
+		},
+		{
+			"offsets": [118, 89],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down"
+		},
+		{
+			"offsets": [82, 272],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up"
+		},
+		{
+			"offsets": [11, 165],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "right"
+		},
+		{
+			"offsets": [107, 146],
+			"loop": false,
+			"fps": 24,
+			"anim": "thanos",
+			"indices": [],
+			"name": "chasquido"
+		},
+		{
+			"offsets": [-2, 89],
+			"loop": false,
+			"fps": 24,
+			"anim": "ai",
+			"indices": [],
+			"name": "look"
+		},
+		{
+			"offsets": [89, 249],
+			"loop": false,
+			"fps": 24,
+			"anim": "mispulmones",
+			"indices": [],
+			"name": "respiroo"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/cycleslordx",
+	"position": [-10, 90],
+	"healthicon": "lord-x",
+	"flip_x": false,
+	"healthbar_colors": [60, 60, 88],
+	"camera_position": [0, 0],
+	"sing_duration": 9.4,
+	"scale": 0.9,
+	"_editor_isPlayer": false
+}

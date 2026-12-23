@@ -1,0 +1,87 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [40, 45],
+			"anim": "singLEFTmiss",
+			"fps": 24,
+			"name": "bl",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-67, -37],
+			"anim": "singDOWNmiss",
+			"fps": 24,
+			"name": "bd",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-120, 95],
+			"anim": "singUPmiss",
+			"fps": 24,
+			"name": "bu",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-85, 4],
+			"anim": "singRIGHTmiss",
+			"fps": 24,
+			"name": "br",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [75, -5],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "singDOWN",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [-51, 107],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "singUP",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [105, 81],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"name": "singRIGHT",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [83, 125],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "singLEFT",
+			"indices": []
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/starved_tails",
+	"position": [0, 70],
+	"healthicon": "tailsstarved",
+	"flip_x": true,
+	"healthbar_colors": [255, 157, 0],
+	"camera_position": [-150, -140],
+	"sing_duration": 4,
+	"scale": 1,
+	"_editor_isPlayer": true
+}

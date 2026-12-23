@@ -1,0 +1,103 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"offsets": [0, 0],
+			"anim": "idle",
+			"fps": 24,
+			"name": "idle",
+			"indices": []
+		},
+		{
+			"offsets": [274, 51],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "left"
+		},
+		{
+			"offsets": [77, 5],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "down"
+		},
+		{
+			"offsets": [30, 231],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "up"
+		},
+		{
+			"offsets": [-1, 10],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "right"
+		},
+		{
+			"offsets": [114, -108],
+			"loop": false,
+			"fps": 24,
+			"anim": "tooslow",
+			"indices": [],
+			"name": "too slow"
+		},
+		{
+			"offsets": [-3, 5],
+			"loop": false,
+			"fps": 24,
+			"anim": "getit",
+			"indices": [],
+			"name": "entiendes"
+		},
+		{
+			"offsets": [63, 79],
+			"loop": false,
+			"fps": 24,
+			"anim": "nomoregames",
+			"indices": [],
+			"name": "nomore"
+		},
+		{
+			"offsets": [107, 94],
+			"loop": false,
+			"fps": 24,
+			"anim": "risa",
+			"indices": [],
+			"name": "risa"
+		},
+		{
+			"offsets": [260, 62],
+			"loop": false,
+			"fps": 24,
+			"anim": "lodijo",
+			"indices": [],
+			"name": "yousoyel"
+		},
+		{
+			"offsets": [265, 134],
+			"loop": false,
+			"fps": 24,
+			"anim": "intro",
+			"indices": [],
+			"name": "intro"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/Bratburst",
+	"position": [167, -60],
+	"healthicon": "icon-bratwurst",
+	"flip_x": false,
+	"healthbar_colors": [51, 73, 91],
+	"camera_position": [-210, 110],
+	"sing_duration": 8,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

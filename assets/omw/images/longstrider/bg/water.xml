@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="water.webp">
+<SubTexture name="water0000" x="0" y="0" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0001" x="723" y="0" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0002" x="0" y="170" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0003" x="723" y="170" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0004" x="0" y="340" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0005" x="723" y="340" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0006" x="0" y="0" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0007" x="723" y="0" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0008" x="0" y="170" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0009" x="723" y="170" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0010" x="0" y="340" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+<SubTexture name="water0011" x="723" y="340" width="721" height="168" frameX="0" frameY="-301" frameWidth="721" frameHeight="469" />
+</TextureAtlas>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sunker.webp">
+	<!-- Created with Adobe Animate version 22.0.5.191 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="sunker0000" x="0" y="0" width="115" height="107" frameX="-19" frameY="-35" frameWidth="157" frameHeight="157"/>
+	<SubTexture name="sunker0001" x="0" y="0" width="115" height="107" frameX="-19" frameY="-35" frameWidth="157" frameHeight="157"/>
+	<SubTexture name="sunker0002" x="234" y="0" width="115" height="114" frameX="-17" frameY="-26" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0003" x="234" y="0" width="115" height="114" frameX="-17" frameY="-26" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0004" x="244" y="116" width="123" height="111" frameX="-18" frameY="-19" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0005" x="244" y="116" width="123" height="111" frameX="-18" frameY="-19" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0006" x="117" y="0" width="115" height="107" frameX="-14" frameY="-35" frameWidth="157" frameHeight="157"/>
+	<SubTexture name="sunker0007" x="117" y="0" width="115" height="107" frameX="-14" frameY="-35" frameWidth="157" frameHeight="157"/>
+	<SubTexture name="sunker0008" x="351" y="0" width="115" height="114" frameX="-17" frameY="-26" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0009" x="351" y="0" width="115" height="114" frameX="-17" frameY="-26" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0010" x="0" y="109" width="120" height="113" frameX="-25" frameY="-25" frameWidth="157" frameHeight="157" rotated="true" />
+	<SubTexture name="sunker0011" x="122" y="116" width="120" height="113" frameX="-25" frameY="-25" frameWidth="157" frameHeight="157" rotated="true" />
+</TextureAtlas>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="green.webp">
+	<!-- Created with Adobe Animate version 22.0.7.214 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="green0000" x="0" y="0" width="125" height="112" frameX="0" frameY="-13" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0001" x="0" y="0" width="125" height="112" frameX="0" frameY="-13" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0002" x="0" y="114" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0003" x="0" y="114" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0004" x="0" y="227" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0005" x="0" y="227" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0006" x="0" y="340" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+	<SubTexture name="green0007" x="0" y="340" width="125" height="111" frameX="0" frameY="-14" frameWidth="125" frameHeight="125" />
+</TextureAtlas>

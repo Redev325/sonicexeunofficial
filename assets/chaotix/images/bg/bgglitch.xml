@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="bgglitch.webp">
+<SubTexture name="bgglitch idle0000" x="0" y="0" width="689" height="399" frameX="0" frameY="0" frameWidth="689" frameHeight="399" />
+<SubTexture name="bgglitch idle0001" x="691" y="0" width="689" height="399" frameX="0" frameY="0" frameWidth="689" frameHeight="399" />
+<SubTexture name="bgglitch idle0002" x="0" y="401" width="689" height="399" frameX="0" frameY="0" frameWidth="689" frameHeight="399" />
+<SubTexture name="bgglitch idle0003" x="691" y="401" width="689" height="399" frameX="0" frameY="0" frameWidth="689" frameHeight="399" />
+</TextureAtlas>

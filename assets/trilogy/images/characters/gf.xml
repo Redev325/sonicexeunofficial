@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="gf.webp">
+	<!-- Created with Adobe Animate version 24.0.12.3 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="danceleft instancia 10000" x="798" y="1048" width="390" height="519" frameX="0" frameY="-3" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10001" x="798" y="1048" width="390" height="519" frameX="0" frameY="-3" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10002" x="407" y="526" width="389" height="518" frameX="0" frameY="-4" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10003" x="407" y="526" width="389" height="518" frameX="0" frameY="-4" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10004" x="404" y="1048" width="392" height="519" frameX="0" frameY="-3" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10005" x="404" y="1048" width="392" height="519" frameX="0" frameY="-3" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10006" x="404" y="1048" width="392" height="519" frameX="0" frameY="-3" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10007" x="1197" y="1047" width="394" height="521" frameX="0" frameY="-1" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10008" x="1197" y="1047" width="394" height="521" frameX="0" frameY="-1" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10009" x="1198" y="0" width="395" height="522" frameX="0" frameY="0" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10010" x="1198" y="0" width="395" height="522" frameX="0" frameY="0" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10011" x="798" y="525" width="397" height="521" frameX="0" frameY="-1" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceleft instancia 10012" x="798" y="525" width="397" height="521" frameX="0" frameY="-1" frameWidth="397" frameHeight="522"/>
+	<SubTexture name="danceright instancia 10000" x="0" y="1048" width="402" height="520" frameX="0" frameY="-4" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10001" x="0" y="1048" width="402" height="520" frameX="0" frameY="-4" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10002" x="0" y="526" width="405" height="520" frameX="0" frameY="-4" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10003" x="0" y="526" width="405" height="520" frameX="0" frameY="-4" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10004" x="1198" y="524" width="402" height="521" frameX="0" frameY="-3" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10005" x="1198" y="524" width="402" height="521" frameX="0" frameY="-3" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10006" x="798" y="0" width="398" height="523" frameX="0" frameY="-1" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10007" x="798" y="0" width="398" height="523" frameX="0" frameY="-1" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10008" x="798" y="0" width="398" height="523" frameX="0" frameY="-1" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10009" x="0" y="0" width="398" height="524" frameX="0" frameY="0" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10010" x="0" y="0" width="398" height="524" frameX="0" frameY="0" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10011" x="400" y="0" width="396" height="524" frameX="0" frameY="0" frameWidth="406" frameHeight="524"/>
+	<SubTexture name="danceright instancia 10012" x="400" y="0" width="396" height="524" frameX="0" frameY="0" frameWidth="406" frameHeight="524"/>
+</TextureAtlas>

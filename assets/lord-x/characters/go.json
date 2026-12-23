@@ -1,0 +1,23 @@
+{
+	"animations": [
+		{
+			"offsets": [-416, 789],
+			"loop": false,
+			"fps": 24,
+			"anim": "go",
+			"indices": [],
+			"name": "go"
+		}
+	],
+	"vocals_file": "",
+	"no_antialiasing": false,
+	"image": "characters/go",
+	"position": [-555, -240],
+	"healthicon": "red",
+	"flip_x": false,
+	"healthbar_colors": [39, 39, 184],
+	"camera_position": [-330, -40],
+	"sing_duration": 8,
+	"scale": 1.44,
+	"_editor_isPlayer": false
+}
