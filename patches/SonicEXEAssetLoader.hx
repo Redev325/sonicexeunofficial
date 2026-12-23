@@ -24,9 +24,9 @@ class SonicEXEAssetLoader
 
     public static function loadSongLibrary():Future<AssetLibrary>
     {
-        var loaded:AssetLibrary = Assets.getLibrary("songs");
+        var loaded = Assets.getLibrary("songs");
         if (loaded != null)
-            return Future.withValue(loaded);
+            return Future.withValue(cast loaded);
 
         if (songsFuture == null)
             songsFuture = Assets.loadLibrary("songs");
