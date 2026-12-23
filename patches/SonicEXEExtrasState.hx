@@ -51,11 +51,11 @@ class SonicEXEExtrasState extends MusicBeatState
         add(logo);
 
         // The five original Extras renders are Sparrow animations, not flat images.
-        addRender("3", "characters instancia");
-        addRender("2", "xaf instancia");
-        addRender("1", "cutscene instancia");
-        addRender("5", "oro instancia");
-        addRender("6", "quien instancia");
+        addRender("3", "characters");
+        addRender("2", "xaf");
+        addRender("1", "cutscene");
+        addRender("5", "oro");
+        addRender("6", "quien");
 
         for (i in 0...options.length)
         {
