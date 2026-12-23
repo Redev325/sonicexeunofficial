@@ -155,9 +155,7 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
                 bg.updateHitbox();
                 bg.color = 0xFFB90030;
             case "dagarden":
-                bg = new FlxSprite().loadGraphic(Paths.image("sonicexe-extras/dagarden/sprites/marcogris"));
-                bg.setGraphicSize(FlxG.width, FlxG.height);
-                bg.updateHitbox();
+                bg = new FlxSprite().makeGraphic(FlxG.width, FlxG.height, 0xFF5A0712);
             case "cutscenes":
                 bg = new FlxSprite().loadGraphic(Paths.image("sonicexe-extras/cutscenes/cutscene"));
                 bg.setGraphicSize(FlxG.width, FlxG.height);
@@ -178,18 +176,56 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
         switch (category)
         {
             case "bios": path = "sonicexe-extras/bios/characterbios";
-            case "dagarden": path = "sonicexe-extras/dagarden/sprites/dagarden";
             case "cutscenes": path = "sonicexe-extras/cutscenes/box";
             case "credits": path = "sonicexe-extras/credits/missing_icon";
         }
 
-        if (path.length > 0)
+        if (category == "dagarden")
         {
-            pageLogo = new FlxSprite(34, 28).loadGraphic(Paths.image(path));
-            pageLogo.setGraphicSize(Std.int(category == "dagarden" ? 310 : 280));
+            var marco:FlxSprite = new FlxSprite(0, 0)
+                .loadGraphic(Paths.image("sonicexe-extras/dagarden/sprites/marcogris"));
+            marco.scale.set(0.34, 0.34);
+            marco.updateHitbox();
+            marco.scrollFactor.set();
+            add(marco);
+
+            pageLogo = new FlxSprite(70, 35)
+                .loadGraphic(Paths.image("sonicexe-extras/dagarden/sprites/dagarden"));
+            pageLogo.scale.set(0.34, 0.34);
             pageLogo.updateHitbox();
             pageLogo.scrollFactor.set();
             add(pageLogo);
+        }
+        else if (path.length > 0)
+        {
+            pageLogo = new FlxSprite(34, 28).loadGraphic(Paths.image(path));
+            pageLogo.setGraphicSize(Std.int(category == "bios" ? 280 : 250));
+            pageLogo.updateHitbox();
+            pageLogo.scrollFactor.set();
+            add(pageLogo);
+        }
+
+        if (category == "credits")
+        {
+            var lava:FlxSprite = new FlxSprite(0, FlxG.height - 220);
+            lava.frames = Paths.getSparrowAtlas("sonicexe-extras/credits/lava");
+            lava.animation.addByPrefix("idle", "idle", 24, true);
+            lava.animation.play("idle", true);
+            lava.setGraphicSize(FlxG.width, 245);
+            lava.updateHitbox();
+            lava.alpha = 0.42;
+            lava.scrollFactor.set();
+            add(lava);
+
+            var burst:FlxSprite = new FlxSprite(FlxG.width - 260, 80);
+            burst.frames = Paths.getSparrowAtlas("sonicexe-extras/credits/explosion");
+            burst.animation.addByPrefix("idle", "idle", 24, true);
+            burst.animation.play("idle", true);
+            burst.setGraphicSize(190, 190);
+            burst.updateHitbox();
+            burst.alpha = 0.48;
+            burst.scrollFactor.set();
+            add(burst);
         }
 
         if (category == "bios")
@@ -453,13 +489,26 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
             Achievements.unlock(id, false);
     }
 
+    function hasSongScore(song:String):Bool
+    {
+        var base = Paths.formatToSongPath(song);
+        for (scoreKey in Highscore.songScores.keys())
+        {
+            var score = Highscore.songScores.get(scoreKey);
+            if (score <= 0) continue;
+            if (scoreKey == base || scoreKey.indexOf(base + "-") == 0) return true;
+        }
+        return false;
+    }
+
     function syncDerivedAchievements():Void
     {
-        // Main Story achievement: all four official chapters must have scores.
+        // Main Story achievement: all four official chapters must have scores
+        // on any saved difficulty.
         var storySongs = ["too-slow", "you-cant-run", "triple-trouble", "final-escape"];
         var storyComplete = true;
         for (song in storySongs)
-            if (Highscore.getScore(song, 0) <= 0) storyComplete = false;
+            if (!hasSongScore(song)) storyComplete = false;
         if (storyComplete) unlockAchievement("xeno");
 
         // D.A. Garden achievement is checked against every song imported into
@@ -474,7 +523,7 @@ class SonicEXEExtrasBrowserState extends MusicBeatState
                 var complete = garden != null && garden.length > 0;
                 if (complete)
                     for (songEntry in garden)
-                        if (Highscore.getScore(field(songEntry, "song", ""), 0) <= 0) complete = false;
+                        if (!hasSongScore(field(songEntry, "song", ""))) complete = false;
                 if (complete) unlockAchievement("dagarden");
             }
             catch (error:Dynamic) trace("Could not check D.A. Garden achievement: " + error);
