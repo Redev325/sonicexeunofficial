@@ -758,6 +758,18 @@ jobs:
             '/assets/exe/story/' \
             '/assets/exe/cover/' \
             '/assets/exe/music/story.ogg' \
+            '/assets/exe/extras/extras.webp' \
+            '/assets/exe/extras/boxextras.webp' \
+            '/assets/exe/extras/boxhitbox.webp' \
+            '/assets/exe/extras/select.webp' \
+            '/assets/exe/extras/arrow.webp' \
+            '/assets/exe/extras/disco.webp' \
+            '/assets/exe/extras/EXTRAS RENDERS/' \
+            '/assets/exe/extras/bios/' \
+            '/assets/exe/extras/dagarden/' \
+            '/assets/exe/extras/cutscenes/' \
+            '/assets/exe/extras/credits/' \
+            '/assets/embed/exe/extras/achievements/' \
             '/assets/exe/extras/cutscenes/video.json' \
             '/assets/exe/extras/bios/characters/' \
             '/assets/exe/extras/dagarden/dagarden_order.json' \
