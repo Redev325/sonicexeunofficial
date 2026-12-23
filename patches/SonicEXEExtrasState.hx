@@ -5,8 +5,6 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.text.FlxText.FlxTextBorderStyle;
 import flixel.util.FlxColor;
-import flixel.tweens.FlxTween;
-import flixel.tweens.FlxEase;
 
 class SonicEXEExtrasState extends MusicBeatState
 {
@@ -104,7 +102,6 @@ class SonicEXEExtrasState extends MusicBeatState
         disco.updateHitbox();
         disco.scrollFactor.set();
         add(disco);
-        FlxTween.angle(disco, 0, 360, 5.0, {type: FlxTween.LOOPING, ease: FlxEase.linear});
 
         var description:FlxText = new FlxText(510, FlxG.height - 112, FlxG.width - 550,
             "THE EXEUNOFFICIAL EXTRAS COLLECTION", 17);
@@ -161,6 +158,7 @@ class SonicEXEExtrasState extends MusicBeatState
     override function update(elapsed:Float):Void
     {
         super.update(elapsed);
+        if (disco != null) disco.angle += elapsed * 70;
         if (controls.UI_UP_P) changeSelection(-1);
         if (controls.UI_DOWN_P) changeSelection(1);
         if (controls.ACCEPT) openSelection();
