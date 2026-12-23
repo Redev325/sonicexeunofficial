@@ -113,6 +113,10 @@ jobs:
             "site/assets/shared/weeks/weekList.txt"
             "site/manifest/stage_assets_story_mode.json"
             "site/manifest/stage_assets_sunky.json"
+            # Sunky's atlas is copied as a direct EXE image asset, not an
+            # entry inside stage_assets_sunky.json.
+            "site/assets/exe/images/sunky/sunker.png"
+            "site/assets/exe/images/sunky/sunker.xml"
             "site/assets/shared/data/too-slow/too-slow-hard.json"
             "site/assets/shared/data/too-slow/modchart.hx.txt"
             "site/assets/shared/stages/tooslow-story-mode.json"
@@ -207,7 +211,6 @@ jobs:
                   "slow/flashback/idk.webp", "slow/flashback/plants.webp",
                   "slow/flashback/ground.webp", "slow/flashback/pico_ded.webp",
               ],
-              "stage_assets_sunky": ["Sunky.png", "Sunky.xml"],
           }
 
           failed = False
