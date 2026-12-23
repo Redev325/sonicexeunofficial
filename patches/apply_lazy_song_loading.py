@@ -62,7 +62,7 @@ def patch_loading_state(path: Path) -> None:
     # only through LimeAssets can leave those requests without a usable library.
     method, count = re.subn(
         r"\tstatic function initSongsManifest\(\)\r?\n\t\{.*?\r?\n\t\}",
-        "\tstatic function initSongsManifest()\n\t{\n\t\treturn SonicEXEAssetLoader.loadSongLibrary();\n\t}",
+        "\tstatic function initSongsManifest()\n\t{\n\t\treturn SonicEXEAssetLoader.loadLibraryManifest('songs');\n\t}",
         source,
         count=1,
         flags=re.S,
@@ -229,7 +229,7 @@ def patch_loading_state(path: Path) -> None:
 \t\t\t\tthrow new haxe.Exception("Missing library: " + library);
 
 \t\t\tvar callback = callbacks.add("library:" + library);
-\t\t\tAssets.loadLibrary(library).onComplete(function (_) { callback(); });
+\t\t\tSonicEXEAssetLoader.loadLibraryManifest(library).onComplete(function (_) { callback(); });
 \t\t}
 \t}""",
         """\tfunction checkLibrary(library:String) {
@@ -247,7 +247,7 @@ def patch_loading_state(path: Path) -> None:
 \t\t\tMusicBeatState.sonicEXEDebug("ERROR: stage library failed " + library + ": " + Std.string(error));
 \t\t\tif (library != 'week_assets') {
 \t\t\t\tMusicBeatState.sonicEXEDebug("WARN: retrying legacy week_assets library as fallback");
-\t\t\t\tAssets.loadLibrary('week_assets').onComplete(function (_) {
+\t\t\t\tSonicEXEAssetLoader.loadLibraryManifest('week_assets').onComplete(function (_) {
 \t\t\t\t\tMusicBeatState.sonicEXEDebug("LOADING STATE: legacy week_assets fallback ready");
 \t\t\t\t\tfinish();
 \t\t\t\t}).onError(function (fallbackError) {
