@@ -1,73 +1,86 @@
 package backend;
 
-import openfl.utils.Future;
-import openfl.utils.AssetLibrary;
-import openfl.utils.Assets;
+import haxe.io.Path;
+import lime.app.Future;
+import lime.app.Promise;
+import lime.utils.AssetLibrary;
+import lime.utils.AssetManifest;
+import lime.utils.Assets as LimeAssets;
 
 /**
- * Loads the separate song-audio library after the HTML5 boot preloader.
- * All callers share one Future so previews and gameplay never race the load.
+ * Registers an asset library from its manifest without downloading every file.
+ * Assets are fetched only when the selected song or stage actually requests them.
  */
 class SonicEXEAssetLoader
 {
-    private static var songsFuture:Future<AssetLibrary>;
+    private static var pending:Map<String, Future<AssetLibrary>> = new Map();
 
-    public static function beginSongLibraryLoad():Void
+    public static function loadLibraryManifest(id:String):Future<AssetLibrary>
     {
-        ensureSongLibraryLoaded(
-            function():Void {},
-            function(error:Dynamic):Void {
-                trace("Sonic.EXE song-library background load failed: " + error);
-            }
-        );
-    }
-
-    public static function loadSongLibrary():Future<AssetLibrary>
-    {
-        var loaded = Assets.getLibrary("songs");
+        var loaded = LimeAssets.getLibrary(id);
         if (loaded != null)
-            return Future.withValue(cast loaded);
+            return Future.withValue(loaded);
 
-        if (songsFuture == null)
-            songsFuture = Assets.loadLibrary("songs");
-        return songsFuture;
-    }
+        if (pending.exists(id))
+            return pending.get(id);
 
-    public static function ensureSongLibraryLoaded(
-        onReady:Void->Void,
-        onError:Dynamic->Void
-    ):Void
-    {
-        // A second request may arrive after the background request completed.
-        if (Assets.getLibrary("songs") != null)
+        var promise = new Promise<AssetLibrary>();
+        pending.set(id, promise.future);
+
+        var path = id;
+        var rootPath = null;
+
+        @:privateAccess
+        var libraryPaths = LimeAssets.libraryPaths;
+        if (libraryPaths.exists(id))
         {
-            onReady();
-            return;
+            path = libraryPaths[id];
+            rootPath = Path.directory(path);
+        }
+        else
+        {
+            if (StringTools.endsWith(path, ".bundle"))
+            {
+                rootPath = path;
+                path += "/library.json";
+            }
+            else
+            {
+                rootPath = Path.directory(path);
+            }
+
+            @:privateAccess
+            path = LimeAssets.__cacheBreak(path);
         }
 
-        if (songsFuture == null)
-            songsFuture = Assets.loadLibrary("songs");
-
-        var pending:Future<AssetLibrary> = songsFuture;
-        pending.onComplete(function(_)
+        AssetManifest.loadFromFile(path, rootPath).onComplete(function(manifest)
         {
-            if (Assets.getLibrary("songs") == null)
+            if (manifest == null)
             {
-                if (songsFuture == pending)
-                    songsFuture = null;
-                onError("OpenFL completed the request without registering the songs library.");
+                pending.remove(id);
+                promise.error("Cannot parse asset manifest for library \"" + id + "\"");
                 return;
             }
 
-            if (songsFuture == pending)
-                songsFuture = null;
-            onReady();
-        });
-        pending.onError(function(error)
+            var library = AssetLibrary.fromManifest(manifest);
+            if (library == null)
+            {
+                pending.remove(id);
+                promise.error("Cannot open library \"" + id + "\"");
+                return;
+            }
+
+            @:privateAccess
+            LimeAssets.libraries.set(id, library);
+            library.onChange.add(LimeAssets.onChange.dispatch);
+            pending.remove(id);
+            promise.completeWith(Future.withValue(library));
+        }).onError(function(error)
         {
-            if (songsFuture == pending)
-                songsFuture = null;
-            onError(error);
+            pending.remove(id);
+            promise.error("There is no asset library with an ID of \"" + id + "\": " + Std.string(error));
         });
+
+        return promise.future;
     }
 }
