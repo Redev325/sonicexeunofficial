@@ -1,1 +1,2 @@
 # sonicexeunnoficial
+(12/31/26) NOTE EVERYTHING IS STILL UNFINISHED
