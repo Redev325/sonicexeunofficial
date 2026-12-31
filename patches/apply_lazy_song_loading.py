@@ -229,7 +229,7 @@ def patch_loading_state(path: Path) -> None:
 \t\t\t\tthrow new haxe.Exception("Missing library: " + library);
 
 \t\t\tvar callback = callbacks.add("library:" + library);
-\t\t\tSonicEXEAssetLoader.loadLibraryManifest(library).onComplete(function (_) { callback(); });
+\t\t\tAssets.loadLibrary(library).onComplete(function (_) { callback(); });
 \t\t}
 \t}""",
         """\tfunction checkLibrary(library:String) {
